@@ -130,7 +130,7 @@
 | border-radius / padding | 10px / 5px |
 | 寬度 | 最窄 200px，再寬就跟著最寬的一項走，不設上限。[Menu Item](menu-item.md) 的說明一行最多約 16 個字，超過就換行，不會把選單撐寬 |
 | z-index / 定位 | 9999 起遞增（浮層定位服務以 inline style 指定，下限 9999、每開一個 portal +1；元件 CSS 的 z-index:1000 被 inline 蓋掉、不生效）/ position:fixed; portal 到 document.body，anchor 追蹤為事件驅動（非 rAF 輪詢） |
-| 進場動畫 | opacity 0→1 + scale 0.97→1，150ms ease-out |
+| 進出場動畫 | 打開：opacity 0→1 + scale 0.9→1，150ms var(--ease-enter)；關閉：1→0 + 1→0.9，100ms var(--ease-exit)。縮放原點在觸發點那一側，面板翻到上方時跟著翻；減少動態只淡入淡出。規則見動效指南「彈出元件的進出場」 |
 | 父層需求 | 無（portal 模式下父層無定位需求） |
 
 ### 內容元件規範
