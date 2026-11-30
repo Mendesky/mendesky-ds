@@ -9,22 +9,22 @@ export const DS_MOTION: MotionDoc = {
     {
       name: 'Micro',
       duration: '150ms',
-      desc: 'hover · focus · toggle · checkbox · icon 旋轉',
+      desc: 'hover · focus · toggle · checkbox · icon 旋轉 · 彈出元件打開（關閉 100ms）',
       examples: [
         'button hover',
         'checkbox check',
         'icon spin',
         'focus ring',
+        'dropdown open',
       ],
     },
     {
       name: 'Component',
       duration: '300ms',
-      desc: '原子元件：toast · tooltip · dropdown · 小 modal',
+      desc: '原子元件：toast · tooltip · 小 modal',
       examples: [
         'toast appear',
         'tooltip show',
-        'dropdown open',
         'small modal',
       ],
     },
