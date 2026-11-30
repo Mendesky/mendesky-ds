@@ -139,7 +139,7 @@ DS 提供現成的工具 class <ComponentLink id="ds-collapse" />。它是 Compo
 
 ## 彈出元件的進出場
 
-動作選單、下拉選單、搜尋下拉、日期選擇器、變數插入面板這類「按一下才跳出來」的面板，叫做彈出元件。
+<ComponentLink id="action-menu" />、<ComponentLink id="select" />、<ComponentLink id="autocomplete" />、<ComponentLink id="date-picker" />，以及 <ComponentLink id="template-editor" /> 裡插入變數的面板，這類「按一下或打字才跳出來」的面板，叫做彈出元件。
 它們打開時從觸發點那一側展開，關閉時縮回觸發點。使用者看得出面板是從哪個按鈕來的、收回哪裡去。
 
 | | 時長 | 曲線 | 變化 |
@@ -147,7 +147,7 @@ DS 提供現成的工具 class <ComponentLink id="ds-collapse" />。它是 Compo
 | 打開 | 150ms | `var(--ease-enter)` | 透明度 0 → 1，縮放 0.9 → 1 |
 | 關閉 | 100ms | `var(--ease-exit)` | 透明度 1 → 0，縮放 1 → 0.9 |
 
-- 關閉比打開快。使用者已經決定離開，面板不該讓他等。
+- 關閉比打開快。使用者已經決定離開，面板不該讓他等。100ms 不在[時長分級](#時長分級)的四級裡，只用在這裡。
 - 縮放的原點放在觸發點那一側。面板往下開時，原點在面板上緣外、對齊觸發點的中線；下方空間不夠、面板翻到上方時，原點改到面板下緣外。
 - 使用者在系統設了「減少動態」時，只淡入淡出，不縮放。
 - 關閉動畫播放期間，面板已經點不到，報讀軟體也讀不到。
@@ -156,9 +156,10 @@ DS 提供現成的工具 class <ComponentLink id="ds-collapse" />。它是 Compo
 
 上面五個元件都已經內建這組動畫，使用端不用另外寫。
 
-關閉動畫要多做一個設定。元件關閉時已經銷毀，Angular 17 預設會在元件銷毀時把它的樣式從頁面拿掉，留在畫面上的面板會變成沒有樣式的內容。所以使用端要在應用程式的 providers 把這個設定關掉，元件才會播關閉動畫：
+關閉動畫要多做一個設定。動作選單、下拉選單、自動完成、日期選擇器的面板，關閉時元件已經銷毀。Angular 17 預設在元件銷毀時把它的樣式從頁面拿掉，留在畫面上縮回的面板會變成沒有樣式的內容。所以使用端要在應用程式的 providers 把這個設定關掉，元件才會播關閉動畫：
 
 ```ts
+import { ApplicationConfig } from '@angular/core';
 import { REMOVE_STYLES_ON_COMPONENT_DESTROY } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
@@ -168,9 +169,11 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-沒有設定時，打開照樣有動畫，關閉時面板直接消失，畫面不會壞。
+元件看這個設定決定播不播：沒有設定時，打開照樣有動畫，關閉時面板直接消失，畫面不會壞。
 
-變數插入面板關閉時元件還在，一般關閉不需要這個設定也會播；只有整個編輯器被銷毀、面板剛好開著時才需要。
+這是整個應用程式的設定，不只影響 DS 元件。設成 `false` 後，每一種元件的樣式第一次用到時放進頁面，之後就一直留著，不會在元件銷毀時拿掉。樣式的數量以元件種類為上限，不會隨著開關次數變多。
+
+變數面板關閉時元件還在，一般關閉不需要這個設定也會播；只有整個範本編輯器被銷毀、面板剛好開著時才需要。
 
 ### 其他框架
 
