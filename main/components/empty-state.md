@@ -6,8 +6,8 @@
 
 ## 部位
 
-1. **插圖**：空狀態才有。200 × 158 px 的插圖，放大鏡一直左右擺動。
-2. **文字**：空狀態才有。插圖下方的灰色說明，內容是 message；message 是空字串時不顯示。
+1. **插圖**：空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動。
+2. **文字**：空狀態才有。插圖下方的灰色說明，內容是 message；message 是空字串時不顯示。只有文字時（illustration 設為 false），文字是這一塊唯一的內容，顏色改用 `--text/body`（#686868），白底對比達到 4.5:1。
 3. **圖示**：錯誤版本才有。24 px 的 `Alert-Info` 圖示，顏色是 `--icon/warning`（#cc5252）。
 4. **標題**：錯誤版本才有。寫哪一塊沒載入，字型 `noto-14-medium`，顏色 `--text/title`。
 5. **說明**：錯誤版本才有，選填。寫下一步怎麼做，字型 `noto-12-regular`，顏色 `--text/body`。說明是這個區塊唯一的下一步指示，顏色要讓白底對比達到 4.5:1，不用更淡的 `--text/body-light`。
@@ -19,6 +19,7 @@
 | 狀態 | 長怎樣、什麼時候出現 |
 | --- | --- |
 | 空狀態 | 預設。顯示插圖和 message。 |
+| 只有文字 | illustration 設為 false。不顯示插圖，只顯示 message。 |
 | 錯誤 | variant 是 error。圖示、標題、說明、重試鈕由上往下置中排列。重試鈕可以按，按下送出 retry 事件。 |
 | 重試中 | variant 是 error，retrying 設為「正在重試」。重試鈕顯示載入圈和「重試中」，按了沒有反應。圖示、標題、說明不變。retrying 改回來時，重試鈕恢復可以按。 |
 
@@ -146,6 +147,7 @@ variant（empty／error）· message · title · description · retryText · ret
 ## 注意事項
 
 - 可以放入任意自訂內容（按鈕、含 inline CTA 的訊息段落等）。兩種版本都可以放，放入的內容顯示在最下方。
+- 選單、彈窗裡的清單這類放不下插圖的小區塊，把 illustration 設為 false，只留一行 message。錯誤版本不受這個設定影響。
 - 錯誤版本不顯示插圖和 message，改顯示紅色圖示、標題（title）、說明（description）和重試鈕。title 預設是「載入失敗」，description 預設不顯示，重試鈕的文字（retryText）預設是「重試」。
 - 重試鈕只在使用端接了 retry 事件時才出現。重讀也不會成功的地方不要接，畫面就不會出現按了沒用的按鈕。
 - retrying 設為「正在重試」時，重試鈕顯示載入圈和「重試中」，再按也不會送出 retry。區塊維持錯誤版本，不換回骨架或載入畫面。
