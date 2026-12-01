@@ -147,6 +147,7 @@ DS 的圖示是線條畫法：在 24×24 格線上線寬 2px，端點和轉角�
 這幾類不用撐到 20px，但仍要置中、線寬 2px：
 
 - 箭頭與符號：`DownArrow`、`UpArrow`、`LeftArrow`、`RightArrow`、`Expand`、`Fold`、`ArrowUpRight`、`Enter-Into-Right`、`Plus`、`Minus`、`Cross`、`No-X-Cancel`、`More`、`DragDrop`、`Sort`、`Done-OK`。
+  - 其中 `More`（三個實心圓點）與 `Sort`（兩個實心三角形）本來就是實心，只要置中，不看線寬。
 - 編輯器工具列的文字符號：`Italic`、`Underline`、`Strikethrough`、`Heading`、`TextColor`、`BulletList`、`OrderedList`、`TableCells`。
 
 這幾個不套用規則：
@@ -157,6 +158,8 @@ DS 的圖示是線條畫法：在 24×24 格線上線寬 2px，端點和轉角�
 - 刻意加粗：`Bold`。
 
 `src/icons/icons.spec.ts` 會把每個圖示畫出來，量置中、留邊、大小與線寬，不符合就失敗。所以新增圖示後先跑 `npm test`，再跟要並排的那幾個圖示擺在一起看一次。測試只量數字，兩個大小都合格的圖示放在一起，仍可能一個看起來比較大。
+
+要新增例外時，同時改 `icons.spec.ts` 的清單和這一節：完全不套用規則的放 `EXEMPT`，不用撐到 20px 的符號放 `GLYPH`，實心、不看線寬的放 `SOLID`。
 
 來源圖示不符合規則時，依情況改：
 

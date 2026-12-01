@@ -249,7 +249,7 @@ export const ICON_REGISTRY: Record<string, string> = {
 
   // Menu：原本是三條實心粗條（約 3.4px），比其他圖示粗。2026-12-01 換成 Lucide menu（衍生自 Feather，MIT）的 2px 三條線，
   //    寬度從 16px 拉到 18px（連線寬 20px），符合「實際大小 20～22px」。
-  'Menu': `<line x1="3" y1="5.5" x2="21" y2="5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="18.5" x2="21" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  'Menu': `<line fill="none" x1="3" y1="5.5" x2="21" y2="5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line fill="none" x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line fill="none" x1="3" y1="18.5" x2="21" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
 
   'Dashboard': `<g transform="matrix(0.9167 0 0 0.9167 1 1)"><svg viewBox="0 0 21.9561 21.9551" width="24" height="24" preserveAspectRatio="xMidYMid meet"><path d="M10.125 0C11.2152 0.0145121 12 0.947381 12 1.95508V9.95508H20C21.075 9.95508 22.0657 10.8485 21.9463 12.0527C21.3948 17.613 16.7049 21.9551 11 21.9551C4.92487 21.9551 0 17.0302 0 10.9551C0 5.25019 4.34205 0.560241 9.90234 0.00878906L10.125 0ZM2 10.9551C2 15.9256 6.02944 19.9551 11 19.9551C15.6323 19.9551 19.4465 16.4545 19.9434 11.9551H10V2.01074C5.50057 2.5076 2 6.32275 2 10.9551Z" fill="currentColor"/>
     <path d="M11.707 11.6621L5.20703 18.1621L3.79297 16.748L10.293 10.248L11.707 11.6621Z" fill="currentColor"/>
