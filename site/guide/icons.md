@@ -129,9 +129,43 @@ DS 的圖示是線條畫法：在 24×24 格線上線寬 2px，端點和轉角�
 
 - 從 Figma 複製下來的圖示，線條通常已經轉成填色的外框。量一下外框內外兩條邊的距離，要是 2px。
 - 要從第三方補圖示，先找 Lucide。Lucide 預設就是 2px、圓端點，放進來不用調。線條屬性寫在每個元素上，`FolderArchive` 是現成的例子。
-- Heroicons outline 的線寬是 1.5px，會比旁邊的圖示細。registry 裡還有一些 1.5px 的舊圖示，例如編輯器工具列那組和 `UserGroup`，新加的不要照著做。
+- Heroicons outline 的線寬是 1.5px，會比旁邊的圖示細。從 Heroicons 取圖示時，把 `stroke-width` 改成 `2`。
 
-大小也一樣要對齊。線條的中心線要留在中間 20×20 的範圍裡，也就是四邊各空 2px；連同線寬，畫出來最大大約 22×22。之前 `Key` 畫滿整個 24×24，放在側欄就比旁邊的圖示大一號。反過來也會出事：Lucide 0.460.0 的喇叭寬 20px、高只有 15px，沒有超出範圍，放在側欄卻小一截。所以放進來之前，跟要並排的那幾個圖示擺在一起看一次，光量數字看不出這種差別。
+大小也一樣要對齊。之前 `Key` 畫滿整個 24×24，放在側欄就比旁邊的圖示大一號。反過來也會出事：Lucide 0.460.0 的喇叭寬 20px、高只有 15px，沒有超出範圍，放在側欄卻小一截。
+
+### 大小、線寬、留邊的規則
+
+每個圖示都要符合下面四條。數字指畫出來的樣子，也就是連同線寬一起量。
+
+| 項目 | 規則 |
+|---|---|
+| 置中 | 圖形在 24×24 格子裡置中，誤差 0.5px 以內 |
+| 留邊 | 四邊至少空 1px，也就是畫出來不超出中間 22×22；線條中心線留在中間 20×20 |
+| 大小 | 最長的一邊 20～22px。圓形大約 22px，正方形的框大約 20px |
+| 線寬 | 2px |
+
+這幾類不用撐到 20px，但仍要置中、線寬 2px：
+
+- 箭頭與符號：`DownArrow`、`UpArrow`、`LeftArrow`、`RightArrow`、`Expand`、`Fold`、`ArrowUpRight`、`Enter-Into-Right`、`Plus`、`Minus`、`Cross`、`No-X-Cancel`、`More`、`DragDrop`、`Sort`、`Done-OK`。
+  - 其中 `More`（三個實心圓點）與 `Sort`（兩個實心三角形）本來就是實心，只要置中，不看線寬。
+- 編輯器工具列的文字符號：`Italic`、`Underline`、`Strikethrough`、`Heading`、`TextColor`、`BulletList`、`OrderedList`、`TableCells`。
+
+這幾個不套用規則：
+
+- 品牌 logo：`M365Color`、`M365`、`Line`。
+- 元件專用：`CheckBox`、`CheckedBox`、`CheckBoxOn`、`CheckBoxMixed`、`Round-Circle`、`Round-Circle-Selected`。
+- 刻意偏一邊：`Sort-Asc`、`Sort-Desc`（排序箭頭分在上下半）、`Alerts`（紅點在右上）。
+- 刻意加粗：`Bold`。
+
+`src/icons/icons.spec.ts` 會把每個圖示畫出來，量置中、留邊、大小與線寬，不符合就失敗。所以新增圖示後先跑 `npm test`，再跟要並排的那幾個圖示擺在一起看一次。測試只量數字，兩個大小都合格的圖示放在一起，仍可能一個看起來比較大。
+
+要新增例外時，同時改 `icons.spec.ts` 的清單和這一節：完全不套用規則的放 `EXEMPT`，不用撐到 20px 的符號放 `GLYPH`，實心、不看線寬的放 `SOLID`。
+
+來源圖示不符合規則時，依情況改：
+
+- 第三方線條圖示（例如 Lucide）：改座標，或在外層包 `<g transform="translate(x y)">` 移到正中間。
+- 從 Figma 複製、線條已經轉成填色外框的圖示：外層包 `<g transform="matrix(s 0 0 s x y)">` 縮放並置中。縮小後線條會變細，要在外框加同色描邊補回 2px，例如縮成 0.9 倍時補 `stroke="currentColor" stroke-width="0.22"`。registry 裡 2026-12-01 校正過的圖示都是這樣做的。
+- 圖示帶實心色塊，或線條本來就比 2px 粗時，縮放補不回來，要換成線條版。例如 `Crown`、`CustomerDevelopment`、`AddressBook`、`Menu` 已經換成 Lucide。
 
 ### 第三方來源要標註授權
 
