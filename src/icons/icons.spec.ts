@@ -134,3 +134,94 @@ describe('ICON_REGISTRY — 2px 線條', () => {
     });
   }
 });
+
+/**
+ * 大小、置中、線寬（全部圖示）
+ *
+ * 背景：2026-12-01 量過全部圖示，實際大小從 12 到 24px 都有、15 個沒置中、16 個線寬 1.5px，
+ * 側欄一排並在一起時大小、粗細都不一。全部校正後，這裡把規則鎖給之後新增的圖示：
+ * - 圖形置中（±0.5px），而且不超出中間 22×22（四邊至少空 1px，線條中心線空 2px）。
+ * - 實際大小（最長邊）20～22px。箭頭、加減號、打勾、文字編輯符號這類「符號」不撐大，只檢查置中與線寬。
+ * - 線寬 2px。量法：把圖示畫到畫布上，用距離轉換估線寬（尖角會讓數字略高，例如 Send 量到 2.33，所以上限給 2.35）。
+ * 量的是畫出來的像素，所以描邊、填色外框、transform 都一起算進去。
+ */
+describe('ICON_REGISTRY — 大小、置中、線寬', () => {
+  // 完全不檢查：品牌色 logo、元件專用（核取方塊、單選）、刻意不置中（排序箭頭、紅點鈴鐺）、刻意加粗（粗體符號）
+  const EXEMPT = new Set([
+    'M365Color', 'M365', 'Line',
+    'CheckBox', 'CheckedBox', 'CheckBoxOn', 'CheckBoxMixed', 'Round-Circle', 'Round-Circle-Selected',
+    'Sort-Asc', 'Sort-Desc', 'Alerts', 'Bold',
+  ]);
+  // 符號：不撐大，只檢查置中與線寬
+  const GLYPH = new Set([
+    'DownArrow', 'UpArrow', 'LeftArrow', 'RightArrow', 'Expand', 'Fold', 'ArrowUpRight', 'Enter-Into-Right',
+    'Plus', 'Minus', 'Cross', 'No-X-Cancel', 'More', 'DragDrop', 'Sort', 'Done-OK',
+    'Italic', 'Underline', 'Strikethrough', 'Heading', 'TextColor', 'BulletList', 'OrderedList', 'TableCells',
+  ]);
+  // 本來就是實心點或實心三角形的符號，不檢查線寬
+  const SOLID = new Set(['Sort', 'More']);
+
+  const S = 480; // 畫成 20 倍（倍數小，線寬會估得偏高）
+  const K = S / 24;
+
+  async function ink(name: string) {
+    const xml = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 24 24" fill="none">${ICON_REGISTRY[name].replace(/currentColor/g, '#000')}</svg>`;
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = S;
+    const g = canvas.getContext('2d')!;
+    g.drawImage(img, 0, 0);
+    const px = g.getImageData(0, 0, S, S).data;
+    const on = new Uint8Array(S * S);
+    let x0 = S, y0 = S, x1 = -1, y1 = -1, n = 0;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      if (px[(y * S + x) * 4 + 3] > 127) { on[y * S + x] = 1; n++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }
+    // 距離轉換（3-4 chamfer）：一條寬 W 的線，裡面每一點到邊的平均距離約 W/4
+    const d = new Float32Array(S * S);
+    for (let i = 0; i < S * S; i++) d[i] = on[i] ? 1e9 : 0;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = y * S + x; if (!d[i]) continue; let v = d[i];
+      if (x > 0) v = Math.min(v, d[i - 1] + 3);
+      if (y > 0) { v = Math.min(v, d[i - S] + 3); if (x > 0) v = Math.min(v, d[i - S - 1] + 4); if (x < S - 1) v = Math.min(v, d[i - S + 1] + 4); }
+      d[i] = v;
+    }
+    let sum = 0;
+    for (let y = S - 1; y >= 0; y--) for (let x = S - 1; x >= 0; x--) {
+      const i = y * S + x; if (!d[i]) continue; let v = d[i];
+      if (x < S - 1) v = Math.min(v, d[i + 1] + 3);
+      if (y < S - 1) { v = Math.min(v, d[i + S] + 3); if (x < S - 1) v = Math.min(v, d[i + S + 1] + 4); if (x > 0) v = Math.min(v, d[i + S - 1] + 4); }
+      d[i] = v; sum += v;
+    }
+    return {
+      left: x0 / K, top: y0 / K, right: (x1 + 1) / K, bottom: (y1 + 1) / K,
+      cx: (x0 + x1 + 1) / 2 / K, cy: (y0 + y1 + 1) / 2 / K,
+      size: Math.max(x1 - x0 + 1, y1 - y0 + 1) / K,
+      weight: (4 * (sum / n) / 3) / K,
+    };
+  }
+
+  const names = Object.keys(ICON_REGISTRY).filter(n => !EXEMPT.has(n));
+
+  for (const name of names) {
+    it(`${name} 置中、不超出 22×22${GLYPH.has(name) ? '' : '、大小 20～22px'}${SOLID.has(name) ? '' : '、線寬 2px'}`, async () => {
+      const m = await ink(name);
+      expect(Math.abs(m.cx - 12), '水平置中').toBeLessThanOrEqual(0.5);
+      expect(Math.abs(m.cy - 12), '垂直置中').toBeLessThanOrEqual(0.5);
+      expect(m.left, '左邊至少空 1px').toBeGreaterThanOrEqual(0.9);
+      expect(m.top, '上面至少空 1px').toBeGreaterThanOrEqual(0.9);
+      expect(m.right, '右邊至少空 1px').toBeLessThanOrEqual(23.1);
+      expect(m.bottom, '下面至少空 1px').toBeLessThanOrEqual(23.1);
+      if (!GLYPH.has(name)) {
+        expect(m.size, '最長邊至少 20px').toBeGreaterThanOrEqual(19.5);
+        expect(m.size, '最長邊最多 22px').toBeLessThanOrEqual(22.5);
+      }
+      if (!SOLID.has(name)) {
+        expect(m.weight, '線寬約 2px').toBeGreaterThanOrEqual(1.8);
+        expect(m.weight, '線寬約 2px').toBeLessThanOrEqual(2.35);
+      }
+    });
+  }
+});
