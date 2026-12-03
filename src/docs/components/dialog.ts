@@ -9,7 +9,7 @@ export const dialogSpec: ComponentSpec = {
   anatomy: [
     { name: '遮罩', description: '蓋住整個畫面，黑色 20% 加模糊（數值見下方 Dual-Blur 表）。對話框搬到頁面最外層顯示，不會被外層 modal 蓋住。點遮罩不會關閉對話框。' },
     { name: '卡片', description: '在畫面正中，寬 320 px，圓角 10 px，白色 80% 加模糊。畫面太窄時左右至少各留 16 px；內容太高時卡片裡面捲動，上下至少各留 24 px。' },
-    { name: '標題列', description: '左邊是圓圈裡一個 i 的圖示，Warning、Normal 都是同一個，顏色跟標題一樣。接著是 `header`，16 px、字重 500，不換行。下面一條分隔線。' },
+    { name: '標題列', description: '左邊是 24 px 的圖示，顏色跟標題一樣：Warning 是圓圈裡一個驚嘆號（`Alert-Info`），Normal 是圓圈裡一個 i。對話框開著時換 `propClass`，圖示跟著換，位置不動。接著是 `header`，16 px、字重 500，不換行。下面一條分隔線。' },
     { name: '內容', description: '`content`，16 px，行高 22 px。只當純文字顯示，HTML 標籤會照原樣出現；字串裡的換行會照樣換行。' },
     { name: '按鈕列', description: '取消鈕在左、確認鈕在右，兩顆一樣寬。Warning 的確認鈕是紅色，左邊帶 `confirmIcon`，預設是垃圾桶；Normal 的確認鈕是藍色，沒有圖示，`confirmIcon` 不起作用。`showCancel` 設成 false 時只剩確認鈕，佔滿整列。' },
   ],
@@ -31,6 +31,7 @@ export const dialogSpec: ComponentSpec = {
     screenReader: [
       '對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。',
       '讀取中的確認鈕沒有名稱：文字被拿掉，轉圈不念。',
+      '標題列的圖示不念：驚嘆號、i 都只給眼睛看。`header`、`content` 也沒連到卡片（見第一條），進入對話框時不會自動念出來，使用者要自己往下讀才聽得到。',
     ],
     aria: ['卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。'],
   },
