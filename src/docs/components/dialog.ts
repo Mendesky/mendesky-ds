@@ -6,6 +6,42 @@ export const dialogSpec: ComponentSpec = {
   group: '浮層元件',
   when: '不可逆操作前確認（刪除、封存），或錯誤提示 alert（showCancel:false）。禁止自刻 modal 做確認。title 顏色固定使用 --text/title (#1c1c2e)，禁止 hardcode hex。Warning 只代表「紅色嚴重度」、不等於「刪除動作」：trash 圖示已與 propClass 解耦，僅真正刪除/移除實體才保留預設 Trash-Del，告知型 alert 與非刪除確認（取消封存、復原、送出、匯入）一律 confirmIcon=""。',
   notes: [],
+  anatomy: [
+    { name: '遮罩', description: '蓋住整個畫面，黑色 20% 加模糊（數值見下方 Dual-Blur 表）。對話框搬到頁面最外層顯示，不會被外層 modal 蓋住。點遮罩不會關閉對話框。' },
+    { name: '卡片', description: '在畫面正中，寬 320 px，圓角 10 px，白色 80% 加模糊。畫面太窄時左右至少各留 16 px；內容太高時卡片裡面捲動，上下至少各留 24 px。' },
+    { name: '標題列', description: '左邊是圓圈裡一個 i 的圖示，Warning、Normal 都是同一個，顏色跟標題一樣。接著是 `header`，16 px、字重 500，不換行。下面一條分隔線。' },
+    { name: '內容', description: '`content`，16 px，行高 22 px。只當純文字顯示，HTML 標籤會照原樣出現；字串裡的換行會照樣換行。' },
+    { name: '按鈕列', description: '取消鈕在左、確認鈕在右，兩顆一樣寬。Warning 的確認鈕是紅色，左邊帶 `confirmIcon`，預設是垃圾桶；Normal 的確認鈕是藍色，沒有圖示，`confirmIcon` 不起作用。`showCancel` 設成 false 時只剩確認鈕，佔滿整列。' },
+  ],
+  states: [
+    { name: '打開', description: '`isOpen` 設成 true。遮罩和卡片在 0.3 秒內淡入，卡片同時從下方 12 px 往上、從 96% 放大到原尺寸。' },
+    { name: '關閉', description: '`isOpen` 設成 false。卡片在 0.25 秒內淡出、往下 8 px，遮罩一起淡出，結束後才從畫面移除。' },
+    { name: '讀取中', description: '`loading` 設成 true。確認鈕的文字和圖示換成轉圈，按鈕停用，點了不送出；取消鈕照常可按，Esc 也照常有作用。' },
+  ],
+  a11y: {
+    keyboard: [
+      'Esc 等於按取消，送出 `cancel`。疊了好幾層對話框時，只有最上層回應。',
+      'Tab、Shift+Tab 只在對話框裡循環，不會跑到後面的頁面。',
+    ],
+    focus: [
+      '打開時焦點移到對話框的第一顆按鈕：有取消鈕就是取消鈕，沒有就是確認鈕。',
+      '關閉後焦點回到打開前的元素。那個元素已經不在頁面上時（例如刪除確認把那一列刪掉了），焦點會掉到頁面最上面，鍵盤使用者要從頭找回來。',
+      '讀取中的確認鈕是真的停用：焦點原本在確認鈕上的話，會掉到頁面最上面。',
+    ],
+    screenReader: [
+      '對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。',
+      '讀取中的確認鈕沒有名稱：文字被拿掉，轉圈不念。',
+    ],
+    aria: ['卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。'],
+  },
+  dos: [
+    { text: '在 `cancel` 和 `confirm` 裡把 `isOpen` 設回 false。對話框自己不會關：按按鈕、按 Esc 都只送出事件。' },
+    { text: '確認後會把打開它的那一列刪掉時（例如刪除確認），關掉後自己把焦點移到合理的地方，例如下一列。打開前的元素不在了，焦點會掉到頁面最上面。' },
+  ],
+  donts: [
+    { text: '`showCancel` 設成 false 時只接 `confirm`。按 Esc 仍會送出 `cancel`，沒接的話 Esc 關不掉對話框。' },
+    { text: '標題寫太長。標題不換行，超出卡片的部分會被切掉；長的說明放 `content`。' },
+  ],
   customTables: [
     {
       title: 'Dual-Blur 視覺規格',
