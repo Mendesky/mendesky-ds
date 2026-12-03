@@ -16,7 +16,7 @@ export const dialogSpec: ComponentSpec = {
   states: [
     { name: '打開', description: '`isOpen` 設成 true。遮罩和卡片在 0.3 秒內淡入，卡片同時從下方 12 px 往上、從 96% 放大到原尺寸。' },
     { name: '關閉', description: '`isOpen` 設成 false。卡片在 0.25 秒內淡出、往下 8 px，遮罩一起淡出，結束後才從畫面移除。' },
-    { name: '讀取中', description: '`loading` 設成 true。確認鈕的文字和圖示換成轉圈，按鈕停用；取消鈕照常可按，Esc 也照常有作用。' },
+    { name: '讀取中', description: '`loading` 設成 true。確認鈕的文字和圖示換成轉圈，按鈕停用，點了不送出；取消鈕照常可按，Esc 也照常有作用。' },
   ],
   a11y: {
     keyboard: [
@@ -25,16 +25,18 @@ export const dialogSpec: ComponentSpec = {
     ],
     focus: [
       '打開時焦點移到對話框的第一顆按鈕：有取消鈕就是取消鈕，沒有就是確認鈕。',
-      '關閉後焦點回到打開前的元素。',
+      '關閉後焦點回到打開前的元素。那個元素已經不在頁面上時（例如刪除確認把那一列刪掉了），焦點會掉到頁面最上面，鍵盤使用者要從頭找回來。',
+      '讀取中的確認鈕是真的停用：焦點原本在確認鈕上的話，會掉到頁面最上面。',
     ],
     screenReader: [
       '對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。',
+      '讀取中的確認鈕沒有名稱：文字被拿掉，轉圈不念。',
     ],
     aria: ['卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。'],
   },
   dos: [
     { text: '在 `cancel` 和 `confirm` 裡把 `isOpen` 設回 false。對話框自己不會關：按按鈕、按 Esc 都只送出事件。' },
-    { text: '確認後要等後端回應時，把 `loading` 設成 true。確認鈕停用，不會被連按送出兩次。' },
+    { text: '確認後會把打開它的那一列刪掉時（例如刪除確認），關掉後自己把焦點移到合理的地方，例如下一列。打開前的元素不在了，焦點會掉到頁面最上面。' },
   ],
   donts: [
     { text: '`showCancel` 設成 false 時只接 `confirm`。按 Esc 仍會送出 `cancel`，沒接的話 Esc 關不掉對話框。' },
