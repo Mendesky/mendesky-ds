@@ -11,7 +11,7 @@ export const dividerSpec = {
     states: [
         { name: '水平', description: '`display` 是 Row，預設就是這個。線橫跨整個寬度，上下各留 2 px。' },
         { name: '水平、有標籤', description: '上下的留白加大到 6 px，線改成疊在標籤後面，從標籤兩側露出來。' },
-        { name: '垂直', description: '`display` 是 Column。整塊固定 4 px 寬、40 px 高，不會跟著旁邊的內容拉長。垂直線沒有標籤，打開 `showLabel` 也不會顯示。' },
+        { name: '垂直', description: '`display` 是 Column。整塊固定 4 px 寬、40 px 高，上下各留 2 px，所以線本身是 36 px，不會跟著旁邊的內容拉長。垂直線沒有標籤，打開 `showLabel` 也不會顯示。' },
     ],
     a11y: {
         screenReader: [
@@ -22,7 +22,7 @@ export const dividerSpec = {
     },
     donts: [
         { text: '打開 `showLabel` 卻沒給 `labelText`。標籤會顯示預設的「上滑顯示更多」，這句話多半跟你的畫面沒關係。' },
-        { text: '拿垂直線去分隔比 40 px 高的內容。它固定 40 px 高，旁邊的內容再高，線也不會跟著拉長。' },
+        { text: '拿垂直線去分隔比 40 px 高的內容。整塊固定 40 px 高、線本身 36 px，旁邊的內容再高，線也不會跟著拉長。' },
     ],
     customTables: [],
 };

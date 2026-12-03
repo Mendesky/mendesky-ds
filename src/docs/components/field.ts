@@ -34,9 +34,6 @@ export const fieldSpec: ComponentSpec = {
       '標題元素有自動產生的 id。直接寫在欄位裡的 #input、#date-picker 沒設 ariaLabel 時，用 aria-labelledby 指向它，#date-picker 同時指向選擇器上的文字；欄位標了必填時，兩者都輸出 aria-required="true"。標題是空的或只有空白時，就不會連過去。',
     ],
   },
-  dos: [
-    { text: '單位、上限、「可複選」這類補充寫進 `hint`，標題只寫欄位名稱。直接放在裡面的 #input 會拿整個標題當報讀名稱，標題裡塞了單位，報讀軟體每次都會連單位一起念。' },
-  ],
   donts: [
     { text: '沒有標題卻設了 `required`。必填標記畫在標題列上，標題是空的，整列都不顯示，畫面上就看不出這格必填。' },
   ],

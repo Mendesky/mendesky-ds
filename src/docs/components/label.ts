@@ -9,7 +9,7 @@ export const labelSpec: ComponentSpec = {
   anatomy: [
     { name: '外框', description: '圓角 4 px 的小框，底色和框線由 `color` 決定。內距看 `size`，L 最大，XS 和 XXS 最小；XXS 的字另外縮成 12 px 中粗，是放在欄位標題旁邊那種小標記的尺寸。' },
     { name: '左側圖示', description: '16 px。開 `showLeftIcon` 顯示內建的打勾；給了 `leftIconName` 就改畫那個圖示，不用另外開 `showLeftIcon`。顏色跟著文字走。' },
-    { name: '編號', description: '開 `showNumberedList` 才有，是文字前面一個 16 px 的深灰小圓，裡面固定寫「01」。' },
+    { name: '編號', description: '開 `showNumberedList` 才有，是文字前面一個 16 px 的小圓，裡面固定寫「01」。白底上是深灰圓白字；小圓會跟底色混色，放在有色底上看起來會更深。' },
     { name: '文字', description: '`text` 的內容，預設是「Label」。文字色跟著 `color` 一起決定，不用自己設。' },
     { name: '右側圖示', description: '開 `showRightIcon` 才有，是三個點的圖示，顏色跟著文字走。' },
   ],
@@ -20,8 +20,8 @@ export const labelSpec: ComponentSpec = {
   ],
   a11y: {
     screenReader: [
-      '只念出 `text`，不會說這是一個標籤，也不念顏色。有編號時，「01」也會念出來。',
-      '用 `leftIconName` 放的圖示不念。',
+      '念出 `text`，不會說這是一個標籤，也不念顏色。有編號時，「01」也會念出來。',
+      '用 `leftIconName` 放的圖示不念。內建的打勾（`showLeftIcon`）和三個點（`showRightIcon`）沒有標成不念，也沒有名稱，報讀軟體會不會把它們念成一張圖，要看瀏覽器和報讀軟體。',
       '文字被截斷時，報讀軟體還是會念出完整的文字，看畫面的人卻只看得到「…」。',
     ],
     aria: ['外框和文字都是沒有語意的元素，沒有 `role`，也沒有任何 `aria-*` 屬性。'],

@@ -21,7 +21,7 @@ export const inputSpec: ComponentSpec = {
     { name: '有值', description: '有值但沒有焦點時，框線比預設深一階。' },
     { name: '焦點', description: '外框亮起 2 px 的藍色焦點框，滑鼠點進去也一樣。有值時清除鈕會出現。' },
     { name: '錯誤', description: '`errorMessage` 有值。框線、輸入的字和提示文字都變紅，跳出錯誤訊息；這時聚焦也不會出現藍色焦點框。' },
-    { name: '停用', description: '設了 `disabled`。灰底，字和提示文字都變成很淡的灰色，滑鼠移上去會變成禁止的游標。這時就算有 `errorMessage`，也不顯示錯誤的樣子和錯誤訊息。' },
+    { name: '停用', description: '設了 `disabled`。灰底，輸入的字變淡，跟提示文字同一個灰色，滑鼠移到文字區會變成禁止的游標。這時就算有 `errorMessage`，也不顯示錯誤的樣子和錯誤訊息。' },
     { name: '唯讀', description: '設了 `readonly`。跟停用一樣是灰底，但字維持正常的顏色，看得清楚；可以選取、複製，不能改，也沒有清除鈕。' },
   ],
   a11y: {
