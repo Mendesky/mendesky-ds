@@ -31,7 +31,7 @@ export const dialogSpec: ComponentSpec = {
     screenReader: [
       '對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。',
       '讀取中的確認鈕沒有名稱：文字被拿掉，轉圈不念。',
-      '標題列的圖示不念：驚嘆號、i 都只給眼睛看。要讓報讀軟體知道這是警告，寫在 `header` 或 `content` 的文字裡。',
+      '標題列的圖示不念：驚嘆號、i 都只給眼睛看。`header`、`content` 也沒連到卡片（見第一條），進入對話框時不會自動念出來，使用者要自己往下讀才聽得到。',
     ],
     aria: ['卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。'],
   },
