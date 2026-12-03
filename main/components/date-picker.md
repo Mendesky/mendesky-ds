@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.0）
+### Angular（v0.21.8）
 
 `app-date-picker`
 
 mode: year|month|period|day · size: S|M|L · minYear maxYear · [maxDate] [clearable] [emptyLabel] · ariaLabel · month/period/day 模式點標題年份展開年份清單快速跳年 · CVA 控制 value
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.0/components/?path=/docs/date-picker--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/date-picker--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -104,6 +104,7 @@ mode: year|month|period|day · size: S|M|L · minYear maxYear · [maxDate] [clea
 
 #### Angular 注意事項
 
+- 打開時面板從觸發鈕那一側放大淡入（150ms），關閉時縮回觸發鈕再消失（100ms）；使用者設了減少動態時只淡入淡出，不縮放。關閉動畫要使用端在 app.config 的 providers 加 { provide: REMOVE_STYLES_ON_COMPONENT_DESTROY, useValue: false }（從 @angular/platform-browser 匯入）：Angular 17 預設在元件銷毀時拿掉它的樣式，沒設的話關閉就直接消失，不播動畫。這是整個應用程式的設定：設成 false 後，每種元件的樣式第一次用到就一直留在頁面上（數量以元件種類為上限）。縮回的 100ms 裡面板還在頁面上，點不到、報讀軟體讀不到，id 與 data-testid 已經拿掉；e2e 用 class 或標籤找面板時，要排除 .ds-overlay-leaving。
 - app-date-picker 實作 ControlValueAccessor，支援 ngModel。
 - 鍵盤怎麼操作、焦點落在哪、報讀念什麼，都以本體規格的無障礙段為準。接下來三條只補 Angular 才有的部分。
 - 面板開著時，Esc 由元件掛在 document 捕獲階段的監聽先接住，不再往外傳。外層在冒泡階段寫的 Esc 處理（例如在 document 上聽 keydown.escape）收不到，所以外層的視窗不會跟著關。

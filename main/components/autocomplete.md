@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.0）
+### Angular（v0.21.8）
 
 `app-autocomplete`
 
 size: S|M|L · placeholder options: AutocompleteOption[] value errorMessage errorPosition: top|bottom · [disabled] [singleSelect] [clearable] · (selectionChange)
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.0/components/?path=/docs/autocomplete--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/autocomplete--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -44,3 +44,7 @@ size: S|M|L · placeholder options: AutocompleteOption[] value errorMessage erro
   ></app-autocomplete>
 </app-field>
 ```
+
+#### Angular 注意事項
+
+- 打開時面板從觸發鈕那一側放大淡入（150ms），關閉時縮回觸發鈕再消失（100ms）；使用者設了減少動態時只淡入淡出，不縮放。關閉動畫要使用端在 app.config 的 providers 加 { provide: REMOVE_STYLES_ON_COMPONENT_DESTROY, useValue: false }（從 @angular/platform-browser 匯入）：Angular 17 預設在元件銷毀時拿掉它的樣式，沒設的話關閉就直接消失，不播動畫。這是整個應用程式的設定：設成 false 後，每種元件的樣式第一次用到就一直留在頁面上（數量以元件種類為上限）。縮回的 100ms 裡面板還在頁面上，點不到、報讀軟體讀不到，id 與 data-testid 已經拿掉；e2e 用 class 或標籤找面板時，要排除 .ds-overlay-leaving。

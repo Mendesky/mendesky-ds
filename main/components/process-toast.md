@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.0）
+### Angular（v0.21.8）
 
 `app-process-toast`
 
 type: success|error|loading · message [duration] · size: S|M · action?: {label,onClick} · (dismissed)
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.0/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -96,12 +96,13 @@ restoreAttachment = () => {
 - （2026-08-13 使用者拍板）位置以實作為準：bottom 為 calc(24px + var(--dock/h, 48px) + 16px)、right 為 24px。原文件的固定 32px 會讓 toast 壓在底部工具列上；動態值在工具列高度變化時自動跟隨。
 - undo 語意：使用者操作當下 API 已經成功寫入，toast 自動消失不代表「提交」，只是 UX 計時結束；onClick 的職責是呼叫還原 / undelete API。詳見 ds-patterns.js 的 action.confirm-destructive → reversibleToast。
 - 防重點：actionFired 一次性旗標擋下重複觸發；toast 被外部 dismiss 或元件 destroy 時清除 timer。
+- （2026-12-03）action 按鈕的行高：S 寫 1.4，跟訊息文字一樣；M 維持 normal。S 不寫的話，按鈕字比訊息字低 1～1.75px（Chromium 實測：macOS 1.25～1.5px、Linux 1.0～1.75px）；寫了 1.4 之後差距在 0.75px 以內。M 不要加 1.4：加了之後按鈕字反而比訊息字高 1.0～1.5px；維持 normal 差距在 0.5px 以內，最接近對齊。Safari 沒有量。
 
 ## 對照表
 
 ### 視覺規格
 
-| 屬性 | M（預設） | S |
+| 屬性 | M | S（預設） |
 | --- | --- | --- |
 | 寬度 | 333px | 260px |
 | 高度 | 56px | 40px |
@@ -109,11 +110,11 @@ restoreAttachment = () => {
 | gap | 16px | 10px |
 | border-radius | 10px | 8px |
 | Icon | [Icon](icon.md) size="36"；loading 時是 [Spinner](spinner.md) size="36" | [Icon](icon.md) size="24"；loading 時是 [Spinner](spinner.md) size="24" |
-| 訊息文字 | 16px / medium / white | 14px / medium / white |
+| 訊息文字 | 16px / medium / white · 行高 1.4 | 14px / medium / white · 行高 1.4 |
 | 陰影 | 0px 0px 20px rgba(0,0,0,0.2) | 同 M |
 | success 背景 | #74ae3e（全色填滿） | 同 M |
 | error 背景 | #cc5252（全色填滿） | 同 M |
-| action 按鈕 | 右側文字按鈕 · 14px / 600 / 白 · flex-shrink: 0 | 13px / 600 · msg flex-shrink: 1 讓出空間 |
+| action 按鈕 | 右側文字按鈕 · 14px / 600 / 白 · 行高 normal · flex-shrink: 0 | 13px / 600 · 行高 1.4（跟訊息文字一樣）· msg flex-shrink: 1 讓出空間 |
 
 ### 定位規範
 

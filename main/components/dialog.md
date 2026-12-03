@@ -34,13 +34,13 @@
 
 ## 用法
 
-### Angular（v0.21.0）
+### Angular（v0.21.8）
 
 `app-dialog`
 
 [isOpen] header content propClass: Warning|Normal confirmText confirmIcon showCancel cancelText loading · (cancel) (confirm)
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.0/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -49,7 +49,7 @@
 | `isOpen` | `boolean` |  | 控制顯示/隱藏 |
 | `header` | `string` |  | 標題文字 |
 | `content` | `string` |  | 內容說明文字 |
-| `propClass` | `'Warning' \| 'Normal'` |  | Warning：紅色危險按鈕；Normal：藍色主要按鈕。注意 Warning 僅控制顏色，圖示由 confirmIcon 決定 |
+| `propClass` | `'Warning' \| 'Normal'` |  | Warning：紅色危險按鈕，標題圖示是圓圈驚嘆號（Alert-Info）；Normal：藍色主要按鈕，標題圖示是圓圈 i。confirmIcon 只用在 Warning 的確認鈕；Normal 的確認鈕沒有圖示 |
 | `confirmText` | `string` |  | 確認按鈕文字 |
 | `confirmIcon` | `string` | `'Trash-Del'` | Warning 按鈕的 leftIcon。預設垃圾桶供刪除類使用；告知型/非刪除確認 dialog 傳 "" 移除圖示（紅色仍保留） |
 | `showCancel` | `boolean` | `true` | 是否顯示取消（次要）按鈕；設為 false 可做單按鈕 alert 模式 |

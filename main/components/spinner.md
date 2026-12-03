@@ -31,13 +31,13 @@
 
 ## 用法
 
-### Angular（v0.21.0）
+### Angular（v0.21.8）
 
 `app-spinner`
 
 size: 12|16|24|36 · label · [decorative]
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.0/components/?path=/docs/spinner--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/spinner--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -109,5 +109,5 @@ size: 12|16|24|36 · label · [decorative]
 | --- | --- | --- | --- |
 | 12 | 12 px | 1.5 px | 開關、XXS 到 S 的按鈕 |
 | 16 | 16 px | 2 px | 圖示按鈕、M 按鈕、文字旁的提示 |
-| 24 | 24 px | 2.5 px | L 按鈕、小尺寸的 [Process Toast](process-toast.md) |
-| 36 | 36 px | 3 px | [Process Modal](process-modal.md)、一般尺寸的 [Process Toast](process-toast.md) |
+| 24 | 24 px | 2.5 px | L 按鈕、S 的 [Process Toast](process-toast.md) |
+| 36 | 36 px | 3 px | [Process Modal](process-modal.md)、M 的 [Process Toast](process-toast.md) |
