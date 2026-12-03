@@ -14,8 +14,8 @@ export const processToastSpec = {
             title: '視覺規格',
             columns: [
                 '屬性',
-                'M（預設）',
-                'S',
+                'M',
+                'S（預設）',
             ],
             rows: [
                 [
