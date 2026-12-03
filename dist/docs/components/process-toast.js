@@ -7,14 +7,15 @@ export const processToastSpec = {
         '（2026-08-13 使用者拍板）位置以實作為準：bottom 為 calc(24px + var(--dock/h, 48px) + 16px)、right 為 24px。原文件的固定 32px 會讓 toast 壓在底部工具列上；動態值在工具列高度變化時自動跟隨。',
         'undo 語意：使用者操作當下 API 已經成功寫入，toast 自動消失不代表「提交」，只是 UX 計時結束；onClick 的職責是呼叫還原 / undelete API。詳見 ds-patterns.js 的 action.confirm-destructive → reversibleToast。',
         '防重點：actionFired 一次性旗標擋下重複觸發；toast 被外部 dismiss 或元件 destroy 時清除 timer。',
+        '（2026-12-03）action 按鈕的行高：S 寫 1.4，跟訊息文字一樣；M 維持 normal。S 不寫的話，按鈕字比訊息字低 1～1.75px（Chromium 實測：macOS 1.25～1.5px、Linux 1.0～1.75px）；寫了 1.4 之後差距在 0.75px 以內。M 不要加 1.4：加了之後按鈕字反而比訊息字高 1.0～1.5px；維持 normal 差距在 0.5px 以內，最接近對齊。Safari 沒有量。',
     ],
     customTables: [
         {
             title: '視覺規格',
             columns: [
                 '屬性',
-                'M（預設）',
-                'S',
+                'M',
+                'S（預設）',
             ],
             rows: [
                 [
@@ -49,8 +50,8 @@ export const processToastSpec = {
                 ],
                 [
                     '訊息文字',
-                    '16px / medium / white',
-                    '14px / medium / white',
+                    '16px / medium / white · 行高 1.4',
+                    '14px / medium / white · 行高 1.4',
                 ],
                 [
                     '陰影',
@@ -69,8 +70,8 @@ export const processToastSpec = {
                 ],
                 [
                     'action 按鈕',
-                    '右側文字按鈕 · 14px / 600 / 白 · flex-shrink: 0',
-                    '13px / 600 · msg flex-shrink: 1 讓出空間',
+                    '右側文字按鈕 · 14px / 600 / 白 · 行高 normal · flex-shrink: 0',
+                    '13px / 600 · 行高 1.4（跟訊息文字一樣）· msg flex-shrink: 1 讓出空間',
                 ],
             ],
         },
