@@ -225,3 +225,39 @@ describe('ICON_REGISTRY — 大小、置中、線寬', () => {
     });
   }
 });
+
+/**
+ * 元件規格（src/docs/components/icon.ts 的「圖形」）寫明：圖示的顏色跟著外層的文字色走，
+ * 只有 Alerts 的小紅點與 M365Color 的四色標誌例外。這裡鎖住「例外只有這兩個」。
+ */
+describe('ICON_REGISTRY — 顏色跟著外層文字色', () => {
+  // Alerts 只放行右上角那一個紅點；M365Color 是四色標誌，整個放行。
+  const ALLOWED_FIXED: Record<string, string[] | 'any'> = {
+    Alerts: ['var(--button/error,#cc5252)'],
+    M365Color: 'any',
+  };
+  const fixedColors = (svg: string) =>
+    [...svg.matchAll(/\b(?:fill|stroke)\s*=\s*(["'])(.*?)\1/g)]
+      .map((m) => m[2])
+      .filter((v) => v !== 'currentColor' && v !== 'none');
+
+  it('除了 Alerts 的紅點與 M365Color，所有圖示的 fill、stroke 只用 currentColor 或 none', () => {
+    const offenders = Object.entries(ICON_REGISTRY).flatMap(([name, svg]) => {
+      const allowed = ALLOWED_FIXED[name];
+      if (allowed === 'any') return [];
+      return fixedColors(svg)
+        .filter((v) => !(allowed ?? []).includes(v))
+        .map((v) => `${name}: ${v}`);
+    });
+    expect(offenders).toEqual([]);
+  });
+
+  it('Alerts 剛好一處固定顏色；M365Color 有固定顏色（例外清單不是多寫的）', () => {
+    expect(fixedColors(ICON_REGISTRY['Alerts'])).toEqual(['var(--button/error,#cc5252)']);
+    expect(fixedColors(ICON_REGISTRY['M365Color']).length).toBeGreaterThan(0);
+  });
+
+  it('單引號寫的屬性也抓得到（防止換寫法就漏掉）', () => {
+    expect(fixedColors(`<path fill='#123456'/>`)).toEqual(['#123456']);
+  });
+});
