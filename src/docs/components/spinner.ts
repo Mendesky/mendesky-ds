@@ -16,7 +16,7 @@ export const spinnerSpec: ComponentSpec = {
       rows: [
         ['12', '12 px', '1.5 px', '開關、XXS 到 S 的按鈕'],
         ['16', '16 px', '2 px', '圖示按鈕、M 按鈕、文字旁的提示'],
-        ['24', '24 px', '2.5 px', 'L 按鈕、S 的 #process-toast（預設尺寸）'],
+        ['24', '24 px', '2.5 px', 'L 按鈕、S 的 #process-toast'],
         ['36', '36 px', '3 px', '#process-modal、M 的 #process-toast'],
       ],
     },

@@ -52,8 +52,8 @@ export const processToastSpec: ComponentSpec = {
         ],
         [
           '訊息文字',
-          '16px / medium / white',
-          '14px / medium / white',
+          '16px / medium / white · 行高 1.4',
+          '14px / medium / white · 行高 1.4',
         ],
         [
           '陰影',
