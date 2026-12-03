@@ -28,8 +28,8 @@ export const iconBtnSpec = {
     anatomy: [
         { name: '外框', description: '按鈕本身。大部分外觀是圓形；Block、Block-Transparent、PrimaryFilled 是 4 px 圓角的方形。大小跟著 `size`：12 是 24 px、16- 是 20 px、16 是 32 px（CardBtn 是 28 px）、24 是 44 px、32 是 60 px、36 是 68 px、48 是 88 px。Block 和 Block-Transparent 不固定大小，貼著圖示。' },
         { name: '圖示', description: '放進按鈕的 #icon，圖示區是 `size` 的 px 見方。圖示的顏色跟著按鈕的文字色，滑過、按下時按鈕換色，圖示跟著換。' },
-        { name: '轉圈', description: '設了 `loading` 才有，取代圖示。大小見上面的說明。' },
-        { name: '提示', description: '設了 `tooltip` 才有。滑鼠停在按鈕上 0.3 秒後出現，預設在按鈕上方。設了 `shortcutHint` 會接在後面，例如「新增（⌘N）」。' },
+        { name: '轉圈', description: '設了 `loading` 才有，取代圖示。大小跟著 `size`，見注意事項裡載入中那一則。' },
+        { name: '提示', description: '設了 `tooltip` 或 `shortcutHint` 才有。滑鼠停在按鈕上 0.3 秒後出現，預設在按鈕上方。兩個都設時，`shortcutHint` 放在括號裡接在後面，例如「新增（N）」；只設 `shortcutHint` 時只顯示它。' },
     ],
     states: [
         { name: '啟用', description: '設了 `active`。Normal、CardBtnPdSmall、Icon+Text 變成綠底白色圖示；其他外觀設了也不會變色。' },
@@ -40,17 +40,17 @@ export const iconBtnSpec = {
         keyboard: ['載入中按 Enter 或空白鍵不會觸發。'],
         focus: [
             '載入中焦點留在按鈕上。如果改用停用，焦點所在的按鈕一停用，焦點就會掉到頁面最上面，鍵盤使用者要從頭找回來。',
-            '用鍵盤移到按鈕上，提示不會出現；只有滑鼠停在上面才會。',
+            '用鍵盤移到按鈕上，提示不會出現。',
         ],
         screenReader: [
             '載入中會念出按鈕名稱，再念「忙碌中」「無法使用」。轉圈是裝飾用，不另外念。',
-            '要讓報讀軟體念出在等什麼，設 `loadingLabel`（例如「產生 PDF 中…」）。載入中時這段文字會主動念出來；載入結束就清空。只改 tooltip 不夠：tooltip 只在滑鼠滑過時出現，換字也不會被念出來。',
+            '要讓報讀軟體念出在等什麼，設 `loadingLabel`（例如「產生 PDF 中…」）。載入中時這段文字會主動念出來；載入結束就清空。只改 tooltip 不夠：用鍵盤移到按鈕上 tooltip 不會出現，換字也不會被念出來。',
         ],
         motion: ['載入轉圈跟 #spinner 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。'],
         aria: ['載入中時內層按鈕加 `aria-busy="true"` 與 `aria-disabled="true"`，不加原生 `disabled`，焦點才留得住。同時設了 `disabled` 時，以 `disabled` 為準。', '`loadingLabel` 放在按鈕外面一個一直存在的 `role="status"` 區域裡，視覺上隱藏。放在按鈕裡面不行：按鈕裡的內容只會被當成按鈕名稱，不會被當成狀態念出。區域要一直存在，內容改變時報讀軟體才會念。'],
     },
     dos: [
-        { text: '可以切換開和關的按鈕（例如粗體）設 `toggle`，報讀軟體才會念出它現在按下了沒。只設 `active` 只有顏色變。' },
+        { text: '可以切換開和關的按鈕（例如粗體）設 `toggle`，報讀軟體才會念出它現在按下了沒；只設 `active` 只有顏色變。外觀要選 Normal、CardBtnPdSmall 或 Icon+Text：只有這三種設了 `active` 會變色，其他外觀開和關看起來一樣。' },
     ],
     donts: [
         { text: '只設 `tooltip`，沒設 `ariaLabel`。tooltip 不會變成按鈕的名稱，圖示本身也不念，按鈕就沒有名稱，報讀軟體念不出它要做什麼；用鍵盤移過來的人也看不到 tooltip。兩個都設，用同一句話。' },
