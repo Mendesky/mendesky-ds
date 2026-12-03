@@ -4,5 +4,32 @@ export const labelSpec = {
     group: '展示元件',
     when: '狀態、分類標籤。禁止用 div 自刻 badge。Badge 只放文字，不加 icon。**放在 ghost 按鈕裡用 White（白底灰框），不用 GreyOutline**：GreyOutline 是透明底，滑過時灰字疊在深灰底上看不清。**放在 #menu-item 裡用 LightWhite**：選項滑過、按下或選中時底色變深，LightWhite 的字會自動變成淺色，不用自己寫樣式。**Purple / GreenOutline** 用來區分兩種類別（例如「推薦」與「精選」）；GreenOutline 的字重 600 由這一格提供，呼叫端不要自己補 CSS。**Salmon90** 是深一階的鮭魚色（Color/Salmon/90）：同一個畫面上已經有 Salmon、又要再表示另一種意思時用它，兩者靠深淺分開。KanbanDraft/Opened/DealClosed/Archiving/Archived 五色為 CornflowerBlue 漸層（淺→深對應流程階段），SSOT 來自 Figma 17248:269232（看板列表的 status pill 專用）。**text 綁使用者自由輸入的欄位時必須明示 wrap 設為 true（折行）或 truncate 設為 true 並加 tooltip（省略），不可留預設 nowrap** — 預設 nowrap 讓 min-content ＝ 整串寬、chip 在 flex 容器內不可收縮，長值會撐破容器或被祖先 overflow:hidden 靜默裁掉。',
     notes: [],
+    anatomy: [
+        { name: '外框', description: '圓角 4 px 的小框，底色和框線由 `color` 決定。內距看 `size`，L 最大，XS 和 XXS 最小；XXS 的字另外縮成 12 px 中粗，是放在欄位標題旁邊那種小標記的尺寸。' },
+        { name: '左側圖示', description: '16 px。開 `showLeftIcon` 顯示內建的打勾；給了 `leftIconName` 就改畫那個圖示，不用另外開 `showLeftIcon`。顏色跟著文字走。' },
+        { name: '編號', description: '開 `showNumberedList` 才有，是文字前面一個 16 px 的深灰小圓，裡面固定寫「01」。' },
+        { name: '文字', description: '`text` 的內容，預設是「Label」。文字色跟著 `color` 一起決定，不用自己設。' },
+        { name: '右側圖示', description: '開 `showRightIcon` 才有，是三個點的圖示，顏色跟著文字走。' },
+    ],
+    states: [
+        { name: '單行', description: '預設的樣子。文字不換行，整串文字多長，標籤就多寬。標籤不能點，沒有滑過或停用的樣子。' },
+        { name: '換行', description: '設了 `wrap`。標籤最寬到外層的寬度，放不下的字換到下一行。' },
+        { name: '截斷', description: '設了 `truncate`。標籤最寬到外層的寬度，放不下的字變成「…」。' },
+    ],
+    a11y: {
+        screenReader: [
+            '只念出 `text`，不會說這是一個標籤，也不念顏色。有編號時，「01」也會念出來。',
+            '用 `leftIconName` 放的圖示不念。',
+            '文字被截斷時，報讀軟體還是會念出完整的文字，看畫面的人卻只看得到「…」。',
+        ],
+        aria: ['外框和文字都是沒有語意的元素，沒有 `role`，也沒有任何 `aria-*` 屬性。'],
+    },
+    dos: [
+        { text: '`text` 放的是使用者自己輸入的內容時，記得設 `wrap` 或 `truncate`。不設的話標籤會照著整串文字撐寬，長一點就把外層撐破，或被外層裁掉一截。用 `truncate` 的話，再配一個能看到全文的提示。' },
+    ],
+    donts: [
+        { text: '只靠顏色表達意思，例如紅色代表有問題、綠色代表沒問題，文字卻都寫「狀態」。報讀軟體不念顏色，分不清紅綠的人也看不出差別，文字本身就要說得出是哪一種。' },
+        { text: '打開 `showNumberedList` 想顯示序號。小圓裡固定寫「01」，元件沒有屬性可以改這個數字。' },
+    ],
     customTables: [],
 };

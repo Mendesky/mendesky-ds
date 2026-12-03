@@ -225,3 +225,29 @@ describe('ICON_REGISTRY — 大小、置中、線寬', () => {
     });
   }
 });
+
+/**
+ * 元件規格（src/docs/components/icon.ts 的「圖形」）寫明：圖示的顏色跟著外層的文字色走，
+ * 只有 Alerts 的小紅點與 M365Color 的四色標誌例外。這裡鎖住「例外只有這兩個」。
+ */
+describe('ICON_REGISTRY — 顏色跟著外層文字色', () => {
+  const FIXED_COLOR_ICONS = ['Alerts', 'M365Color'];
+  const fixedColors = (svg: string) =>
+    [...svg.matchAll(/\b(?:fill|stroke)="([^"]*)"/g)]
+      .map((m) => m[1])
+      .filter((v) => v !== 'currentColor' && v !== 'none');
+
+  it('除了 Alerts、M365Color，所有圖示的 fill、stroke 只用 currentColor 或 none', () => {
+    const offenders = Object.entries(ICON_REGISTRY)
+      .filter(([name]) => !FIXED_COLOR_ICONS.includes(name))
+      .filter(([, svg]) => fixedColors(svg).length > 0)
+      .map(([name]) => name);
+    expect(offenders).toEqual([]);
+  });
+
+  it('Alerts、M365Color 確實有固定顏色（例外清單不是多寫的）', () => {
+    for (const name of FIXED_COLOR_ICONS) {
+      expect(fixedColors(ICON_REGISTRY[name]).length, name).toBeGreaterThan(0);
+    }
+  });
+});

@@ -6,6 +6,22 @@ export const inputSpec = {
     notes: [
         'Suffix icon（eye toggle、clear 等）統一使用 size="16"，不可用其他尺寸。',
     ],
+    anatomy: [
+        { name: '外框', description: '白底、1 px 灰框、圓角 8 px。高度看 `size`：L 40、M 36（預設）、S 32 px。' },
+        { name: '輸入文字', description: '使用者打的字。還沒有值時顯示 `placeholder`，顏色比輸入的字淡；沒給 `placeholder` 時顯示「Placeholder」。' },
+        { name: '眼睛按鈕', description: '`type` 是 password 才有，在框內右側，按一下在明文和遮罩之間切換。' },
+        { name: '清除鈕', description: '在框內右側，只在輸入框有焦點、又有值的時候出現；密碼欄和唯讀欄不會有。用滑鼠按下去就清空，焦點留在輸入框裡。' },
+        { name: '錯誤訊息', description: '`errorMessage` 有值時，在外框下方跳出一個紅底白字的提示框，`errorPosition` 設 top 就改在上方。提示框浮在頁面最上層，不會擠動下面的版面。停用時不顯示。' },
+    ],
+    states: [
+        { name: '預設', description: '白底灰框。' },
+        { name: '滑過', description: '框線變深一點。有焦點、有錯誤或停用時，滑過不會變。' },
+        { name: '有值', description: '有值但沒有焦點時，框線比預設深一階。' },
+        { name: '焦點', description: '外框亮起 2 px 的藍色焦點框，滑鼠點進去也一樣。有值時清除鈕會出現。' },
+        { name: '錯誤', description: '`errorMessage` 有值。框線、輸入的字和提示文字都變紅，跳出錯誤訊息；這時聚焦也不會出現藍色焦點框。' },
+        { name: '停用', description: '設了 `disabled`。灰底，字和提示文字都變成很淡的灰色，滑鼠移上去會變成禁止的游標。這時就算有 `errorMessage`，也不顯示錯誤的樣子和錯誤訊息。' },
+        { name: '唯讀', description: '設了 `readonly`。跟停用一樣是灰底，但字維持正常的顏色，看得清楚；可以選取、複製，不能改，也沒有清除鈕。' },
+    ],
     a11y: {
         keyboard: [
             'Tab 移到輸入框。密碼欄的眼睛按鈕接在輸入框後面，也在 Tab 順序裡，按 Enter 或空白鍵切換顯示明文或遮罩。輸入框停用或唯讀時，眼睛按鈕照樣可以按。',
