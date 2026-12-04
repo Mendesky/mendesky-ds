@@ -21,13 +21,13 @@ export const buttonSpec = {
         { name: '說明', description: '`description` 會顯示在文字下方，可以不放。加了它，整顆按鈕會改成靠左對齊，文字換成較深的標題色，說明是較淺的灰色，圖示則維持按鈕原本的顏色；滑過時，文字和說明都換回按鈕的文字色。版面也會跟著變：左側的圖示和標籤跑到文字上面一行，右側的標籤、圖示和快速鍵提示排到說明下面一行，所以按鈕可能不只兩行。' },
         { name: '右側標籤', description: '文字右邊的小標籤，用 `rightLabel` 放，可以不放。' },
         { name: '右側圖示', description: '用 `rightIcon` 放，可以不放。顏色規則跟左側圖示一樣。' },
-        { name: '快速鍵提示', description: '`shortcut` 只是一段提示文字，按鈕不會幫你綁快速鍵。選單裡的選項要用 #menu-item，它沒有快速鍵提示。' },
+        { name: '快速鍵提示', description: '`shortcut` 只是一段提示，按鈕不會幫你綁快速鍵；不傳或傳空字串就不顯示。每個鍵畫成一個框：框高 16px、圓角 3px、框距 2px，字色跟按鈕文字一樣，框線是文字色的 30%。字串裡有「+」就用「+」拆，`Ctrl+Shift+P` 是 Ctrl、Shift、P 三框；沒有「+」時 ⌘ ⇧ ⌥ ⌃ 各自一框，其餘的字合成一框，`⌘N` 是 ⌘、N 兩框；其他字串整段一框。XXS 放不下框，直接顯示原字串。選單裡的選項要用 #menu-item，它沒有快速鍵提示。' },
         { name: '載入轉圈', description: '只在 `loading` 時出現，畫出來的是 #spinner，大小跟按鈕內建的圖示一樣：XXS、XS、S 是 12，M 是 16，L 是 24。這時按鈕上只剩轉圈和 `loadingText`，其他部位都會先藏起來。' },
     ],
     states: [
-        { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。' },
-        { name: '滑過', description: 'filled 的底色會深一階。tonal、outlined、ghost 會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變綠。elevated 則是浮起來，多一層陰影。' },
-        { name: '按下', description: '底色再深一階。有兩個例外：outlined 的 neutral 和 elevated 會變成藍底配淺色字，elevated 的陰影也會消失；outlined 的 success 則從白底變成實心綠底配淺色字。' },
+        { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。' },
+        { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階。tonal、outlined、ghost 會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變綠。elevated 則是浮起來，多一層陰影。' },
+        { name: '按下', description: '底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。有兩個例外：outlined 的 neutral 和 elevated 會變成深藍底配淺色字，elevated 的陰影也會消失；outlined 的 success 則從白底變成實心綠底配淺色字。' },
         { name: '焦點', description: '用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。' },
         { name: '停用', description: '設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。' },
         { name: '停用但可點', description: '`disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。' },
@@ -38,6 +38,7 @@ export const buttonSpec = {
         focus: ['用鍵盤移過來時，外圍會出現焦點框，樣式跟 DS 其他元件共用同一套。'],
         screenReader: [
             '報讀軟體會念出按鈕上的文字，再告訴使用者這是按鈕。圖示不會念。',
+            '快速鍵提示的框只給眼睛看，報讀軟體不念框，念的是 `shortcut` 的原字串，跟拆成框之前一樣。',
             '只放圖示、沒有文字的按鈕，名稱只能靠 `ariaLabel`。沒設的話報讀軟體念不出它叫什麼，開發模式下 console 會警告。',
             '一旦設了 `ariaLabel`，報讀軟體就只念它，按鈕上的文字和載入中的 `loadingText` 都不念。所以有文字的按鈕，除非文字單獨看不出意思，不然不用設。',
             '設了 `ariaPressed`，會念出現在是按下還是沒按下。`ariaCurrent` 只要不是 false，就會念出這是目前這一項。',
@@ -143,7 +144,7 @@ export const buttonSpec = {
                 [
                     '一般往下推進 / 搜尋 / 主要動作',
                     'filled / primary',
-                    '藍底實心，主要動作視覺重量最高',
+                    '深藍底實心配白字，主要動作視覺重量最高',
                     '下一步、套用、登入、查詢',
                 ],
                 [
