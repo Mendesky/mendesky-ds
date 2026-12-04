@@ -28,8 +28,8 @@ export const buttonSpec: ComponentSpec = {
   ],
   states: [
     { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。' },
-    { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階。tonal、outlined、ghost 會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變綠。elevated 則是浮起來，多一層陰影。' },
-    { name: '按下', description: '底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。有兩個例外：outlined 的 neutral 和 elevated 會變成深藍底配淺色字，elevated 的陰影也會消失；outlined 的 success 則從白底變成實心綠底配淺色字。' },
+    { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變綠。elevated 則是浮起來，多一層陰影。' },
+    { name: '按下', description: '底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。tonal、outlined、ghost 的 primary，加上 outlined 的 neutral 和 elevated，這五種按下也是 #0f4a67 配白字，elevated 的陰影會消失。outlined 的 success 從白底變成實心綠底配淺色字。' },
     { name: '焦點', description: '用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。' },
     { name: '停用', description: '設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。' },
     { name: '停用但可點', description: '`disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。' },
