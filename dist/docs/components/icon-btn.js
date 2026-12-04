@@ -22,7 +22,7 @@ export const iconBtnSpec = {
         },
         {
             type: 'info',
-            content: '頁面上主要的新增入口（例如頁首的新增鈕）用實心主色：propClass 設為 PrimaryFilled，主色底、白色圖示、圓角方形，size 搭配 12（圖示 12 px，按鈕 24×24）。它只有圖示，一律要設 `ariaLabel`，用滑過時提示的同一句話，報讀軟體才念得出這顆按鈕要做什麼。',
+            content: '頁面上主要的新增入口（例如頁首的新增鈕）用實心主色：propClass 設為 PrimaryFilled，深藍底配白色圖示、圓角方形，size 搭配 12（圖示 12 px，按鈕 24×24）。顏色跟 #button 的主要按鈕（filled primary）一樣：平常 #1a6489（6.51:1），滑過變淺成 #287ea9（4.52:1），按下變深成 #0f4a67（9.56:1）。沒有元件可用的地方（例如空狀態裡的 [+]）用全域 class `.app-action-cta-btn`，外觀相同。它只有圖示，一律要設 `ariaLabel`，用滑過時提示的同一句話，報讀軟體才念得出這顆按鈕要做什麼。',
         },
     ],
     anatomy: [
@@ -32,6 +32,7 @@ export const iconBtnSpec = {
         { name: '提示', description: '設了 `tooltip` 或 `shortcutHint` 才有。滑鼠停在按鈕上 0.3 秒後出現，預設在按鈕上方。兩個都設時，`shortcutHint` 放在括號裡接在後面，例如「新增（N）」；只設 `shortcutHint` 時只顯示它。' },
     ],
     states: [
+        { name: '滑過、按下', description: '各外觀滑過、按下會換底色或圖示色。PrimaryFilled 滑過時底色變淺成 #287ea9、按下變深成 #0f4a67，圖示一直是白色，不用透明度淡化。' },
         { name: '啟用', description: '設了 `active`。Normal、CardBtnPdSmall、Icon+Text 變成綠底白色圖示；其他外觀設了也不會變色。' },
         { name: '停用', description: '設了 `disabled`。整顆淡成一半（PrimaryFilled 淡到 40%），滑鼠移上去是禁止的游標，點了沒反應，滑過也不變色。' },
         { name: '載入中', description: '設了 `loading`，#spinner 取代圖示。按鈕不會變淡：停用時整顆按鈕淡成一半，轉圈的對比會掉到 3:1 以下。點了沒反應，點擊也不會傳到外層；滑過不變色。tooltip 照常顯示，可以把它改成「產生 PDF 中…」這類說明；tooltip 打開時換字，畫面上的 tooltip 會跟著換。' },
