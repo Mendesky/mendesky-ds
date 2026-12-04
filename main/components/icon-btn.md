@@ -15,6 +15,7 @@
 
 | 狀態 | 長怎樣、什麼時候出現 |
 | --- | --- |
+| 滑過、按下 | 各外觀滑過、按下會換底色或圖示色。PrimaryFilled 滑過時底色變淺成 #287ea9、按下變深成 #0f4a67，圖示一直是白色，不用透明度淡化。 |
 | 啟用 | 設了 `active`。Normal、CardBtnPdSmall、Icon+Text 變成綠底白色圖示；其他外觀設了也不會變色。 |
 | 停用 | 設了 `disabled`。整顆淡成一半（PrimaryFilled 淡到 40%），滑鼠移上去是禁止的游標，點了沒反應，滑過也不變色。 |
 | 載入中 | 設了 `loading`，[Spinner](spinner.md) 取代圖示。按鈕不會變淡：停用時整顆按鈕淡成一半，轉圈的對比會掉到 3:1 以下。點了沒反應，點擊也不會傳到外層；滑過不變色。tooltip 照常顯示，可以把它改成「產生 PDF 中…」這類說明；tooltip 打開時換字，畫面上的 tooltip 會跟著換。 |
@@ -134,4 +135,4 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 - 支援 :focus-visible focus ring（使用 `--focus-ring-*` tokens），僅鍵盤操作時顯示。
 - 拿來打開選單時（例如 More），跟 [Button](button.md) 一樣設 `ariaHaspopup` 和 `ariaExpanded`，報讀軟體才知道它會打開選單、選單現在開著沒有。這兩個屬性落在裡面那顆按鈕上，Safari 關閉選單後也是靠這兩個屬性一起認出觸發鈕，少一個就認不出來。細節見 [Action Menu](action-menu.md) 的無障礙說明。
 - 按下去要等結果時（例如等後端產生 PDF），打開 `loading`，不要自己把轉圈放進按鈕。載入中時 [Spinner](spinner.md) 取代圖示，大小跟著 `size`：12 用 12 px；16- 與 16 用 16 px；24 與 32 用 24 px；36 與 48 用 36 px。放進按鈕的圖示比這個小時，用 `loadingSize` 指定轉圈大小，轉圈才不會比原本的圖示大。有文字標籤的外觀保留文字。
-- 頁面上主要的新增入口（例如頁首的新增鈕）用實心主色：propClass 設為 PrimaryFilled，主色底、白色圖示、圓角方形，size 搭配 12（圖示 12 px，按鈕 24×24）。它只有圖示，一律要設 `ariaLabel`，用滑過時提示的同一句話，報讀軟體才念得出這顆按鈕要做什麼。
+- 頁面上主要的新增入口（例如頁首的新增鈕）用實心主色：propClass 設為 PrimaryFilled，深藍底配白色圖示、圓角方形，size 搭配 12（圖示 12 px，按鈕 24×24）。顏色跟 [Button](button.md) 的主要按鈕（filled primary）一樣：平常 #1a6489（6.51:1），滑過變淺成 #287ea9（4.52:1），按下變深成 #0f4a67（9.56:1）。沒有元件可用的地方（例如空狀態裡的 [+]）用全域 class `.app-action-cta-btn`，外觀相同。它只有圖示，一律要設 `ariaLabel`，用滑過時提示的同一句話，報讀軟體才念得出這顆按鈕要做什麼。
