@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.8）
+### Angular（v0.21.9）
 
 `app-process-toast`
 
 type: success|error|loading · message [duration] · size: S|M · action?: {label,onClick} · (dismissed)
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.9/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -41,7 +41,7 @@ interface ToastAction {
 }
 ```
 
-**配合 @if 控制顯示（M，預設）**
+**配合 @if 控制顯示（S，預設）**
 
 ```html
 @if (showToast) {
@@ -54,14 +54,14 @@ interface ToastAction {
 }
 ```
 
-**S 小尺寸（輕量通知）**
+**M 大尺寸**
 
 ```html
 @if (showToast) {
   <app-process-toast
     type="success"
     message="已儲存"
-    size="S"
+    size="M"
     [duration]="2000"
     (dismissed)="showToast = false"
   ></app-process-toast>

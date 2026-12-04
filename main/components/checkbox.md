@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.8）
+### Angular（v0.21.9）
 
 `app-checkbox`
 
 [checked] [indeterminate] · size: s|m|l · label · ariaLabel · [disabled] · (checkedChange) · CVA（ngModel）
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.8/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.9/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
