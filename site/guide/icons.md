@@ -109,6 +109,27 @@
 
 圖示加在本體 repo（mendesky-ds）的 `src/icons/icons.ts`。本體發新版、框架套件跟著升級後，使用端升級框架套件就能用新名稱。
 
+### 去哪裡找圖示
+
+總覽裡沒有合用的圖示時，照這個順序找：
+
+1. **Figma**：設計稿裡已經畫好的圖示，照下面的步驟從 Figma 複製。
+2. **Lucide**（[Lucide 網站](https://lucide.dev/icons/)）：Figma 沒有時先找這裡。Lucide 預設就是 2px 線寬、圓端點，跟 DS 的圖示一樣，線寬不用調。
+3. **Heroicons**（[Heroicons 網站](https://heroicons.com/)）：Lucide 也沒有時才用，而且要選 Outline，不要選 Solid。Heroicons outline 的線寬是 1.5px，取來後要把 `stroke-width` 改成 `2`。
+
+不管從哪裡取，都只複製那一個圖示的 SVG，不安裝圖示套件（見[不要安裝其他圖示庫](#不要安裝其他圖示庫)）。從 Lucide、Heroicons 取的圖示要標註授權，做法見[第三方來源要標註授權](#第三方來源要標註授權)。
+
+### 步驟
+
+第 2 步只有 Figma 的圖示要做；Lucide、Heroicons 的圖示在網站上複製 SVG，接著做第 3 步。
+
+第三方圖示做第 3 步時要多一件事：線條屬性有一部分寫在外層的 `<svg>` 上，只取內層的元素會把它們一起丟掉，加進 registry 後就變成實心色塊。
+
+- Lucide：`fill="none"`、`stroke="currentColor"`、`stroke-width`、`stroke-linecap`、`stroke-linejoin` 全都在外層。
+- Heroicons：`fill="none"`、`stroke="currentColor"`、`stroke-width` 在外層，`stroke-linecap`、`stroke-linejoin` 已經寫在每個 `path` 上。
+
+把外層的這幾個屬性搬到每個元素上，Heroicons 的 `stroke-width` 同時改成 `2`。`FolderArchive` 是現成的例子。
+
 1. 先在[圖示總覽](#查名稱)確認沒有同樣意思的圖示。
 2. 在 Figma 選取圖示，按右鍵，選 Copy/Paste as → Copy as SVG。
 3. 只取 `<svg>` 內層的元素（`path`、`circle`、`rect` 等）。
