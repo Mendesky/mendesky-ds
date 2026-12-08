@@ -1001,9 +1001,14 @@ export const DS_TOKENS: TokenGroup[] = [
     palette: true,
     tokens: [
       {
+        name: '--color\\/red\\/100',
+        value: '#812e2e',
+        desc: 'Red 85 疊 36% 黑，配白字對比 8.88:1。紅底 toast 按鈕按下',
+      },
+      {
         name: '--color\\/red\\/90',
         value: '#a53b3b',
-        desc: 'Red 85 疊 18% 黑，配白字對比 6.39:1。預留給紅底 toast 滑過，目前還沒有元件用到',
+        desc: 'Red 85 疊 18% 黑，配白字對比 6.39:1。紅底 toast 按鈕滑過、鍵盤焦點',
       },
       {
         name: '--color\\/red\\/85',
