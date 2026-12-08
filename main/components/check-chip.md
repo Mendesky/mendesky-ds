@@ -81,6 +81,6 @@ text size: s|m|xs · theme: default|transparent|transparent-grey · CVA 控制 s
 
 | Theme | 未選中 | 選中 | 適用場景 |
 | --- | --- | --- | --- |
-| default | 灰底（#e7e7e7） | 綠底白字（#74ae3e） | 表單多選主要用途 |
+| default | 灰底（#e7e7e7） | 綠底白字（--button/success #538227） | 表單多選主要用途 |
 | transparent | 透明 | 綠字，無底色 | 輕量標籤、緊湊篩選 |
 | transparent-grey | 透明 | 深灰底白字（#7d7d7d） | 次要篩選、灰色系場景 |

@@ -51,7 +51,7 @@ propClass: Down|Top|Left|Right · styles: Default|Dark · text
 | --- | --- | --- |
 | Default | #ffffff（白色） | #686868（--text/body） |
 | Grey | #939393（--button/neutral） | #ffffff |
-| Warning | #cc5252（--icon/warning） | #ffffff |
+| Warning | #c94848（--icon/warning） | #ffffff |
 
 ### 方向說明（propClass）
 

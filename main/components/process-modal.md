@@ -48,7 +48,7 @@ type: running|congratulation · message [isOpen] · (dismissed)
 |  | running | congratulation |
 | --- | --- | --- |
 | 尺寸 | 333 × 72px | 333 × 104px |
-| 背景 | #ffffff | --button/success #74ae3e |
+| 背景 | #ffffff | --button/success #538227 |
 | 圓角 | 10px | 10px |
 | 陰影 | 0 0 20px rgba(0,0,0,0.2) | 0 0 20px rgba(0,0,0,0.2) |
 | 左側 | [Spinner](spinner.md) size="36" | 彩帶慶祝插圖 |

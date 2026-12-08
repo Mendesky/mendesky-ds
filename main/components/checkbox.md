@@ -88,5 +88,5 @@ checked indeterminate · size: s|m|l · label · ariaLabel · disabled · @check
 ## 注意事項
 
 - 點擊後元件會先自己清掉 indeterminate，之後以呼叫端傳入的值為準。
-- 顏色：沒有＝text/body；全有、部分＝Color/Green/80。不用 button/success（#74ae3e），因為白色勾放在上面只有 2.67:1，達不到 WCAG 1.4.11 的 3:1。
+- 顏色：沒有＝text/body；全有、部分＝Color/Green/80。不用 Color/Green/70（#74ae3e），因為白色勾放在上面只有 2.67:1，達不到 WCAG 1.4.11 的 3:1。
 - 圖示與 [Check Chip](check-chip.md) 共用同一組 registry：CheckBox／CheckBoxOn／CheckBoxMixed。
