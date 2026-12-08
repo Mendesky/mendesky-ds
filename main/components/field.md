@@ -28,13 +28,13 @@
 
 ## 用法
 
-### Angular（v0.21.9）
+### Angular（v0.21.13）
 
 `app-field`
 
 label hint [required] [emphasis]
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.9/components/?path=/docs/field--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.13/components/?path=/docs/field--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
