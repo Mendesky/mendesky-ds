@@ -100,7 +100,7 @@ this.toast.show({ type: 'success', message: '已儲存' });
 - 整個 app 只在 app root 掛一次 <ComponentLink id="toast-container" />。要顯示 toast 就呼叫 toast 服務的 `show()`。不要自建 toast 堆疊，否則兩套堆疊會互相遮蓋。
 - 停留時間由類型決定，不用自己傳：成功與載入中 3 秒；錯誤與帶 action 的 5 秒。
 - 只有帶 action 的 toast 可以點。其他 toast 不接收點擊，避免擋住底下的按鈕。
-- 訊息最多顯示兩行，超過的部分會直接被截掉，不會報錯。
+- 訊息最多顯示兩行；電腦上（視窗 768px 以上）帶 action 的 toast 會加寬，最多三行。超過的部分會直接被截掉，不會報錯。
 - 同一件事的「進行中 → 完成」用一顆 toast 原地轉換。不同的事各自一顆，依序堆疊。
 
 ::: code-group
