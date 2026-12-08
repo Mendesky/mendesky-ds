@@ -131,19 +131,19 @@
 
   /* Error */
   .select-wrap--error .select-box {
-    border-color: var(--border\/error, #cc5252);
+    border-color: var(--border\/error, #c94848);
   }
 
   .select-wrap--error .select-field {
-    color: var(--border\/error, #cc5252);
+    color: var(--border\/error, #c94848);
 
     &::placeholder {
-      color: var(--border\/error, #cc5252);
+      color: var(--border\/error, #c94848);
     }
   }
 
   .select-wrap--error .select-field--placeholder {
-    color: var(--border\/error, #cc5252);
+    color: var(--border\/error, #c94848);
   }
 
   /* Disabled */

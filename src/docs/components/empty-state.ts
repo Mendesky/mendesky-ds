@@ -35,7 +35,7 @@ export const emptyStateSpec: ComponentSpec = {
   anatomy: [
     { name: '插圖', description: '空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動。' },
     { name: '文字', description: '空狀態才有。插圖下方的灰色說明，內容是 message；message 是空字串時不顯示。只有文字時（illustration 設為 false），文字是這一塊唯一的內容，顏色改用 `--text/body`（#686868），白底對比達到 4.5:1。' },
-    { name: '圖示', description: '錯誤版本才有。24 px 的 `Alert-Info` 圖示，顏色是 `--icon/warning`（#cc5252）。' },
+    { name: '圖示', description: '錯誤版本才有。24 px 的 `Alert-Info` 圖示，顏色是 `--icon/warning`（#c94848）。' },
     { name: '標題', description: '錯誤版本才有。寫哪一塊沒載入，字型 `noto-14-medium`，顏色 `--text/title`。' },
     { name: '說明', description: '錯誤版本才有，選填。寫下一步怎麼做，字型 `noto-12-regular`，顏色 `--text/body`。說明是這個區塊唯一的下一步指示，顏色要讓白底對比達到 4.5:1，不用更淡的 `--text/body-light`。' },
     { name: '重試鈕', description: '錯誤版本、而且使用端接了 retry 事件時才有。#button 的外框樣式（outlined）、中性色（neutral）、S 尺寸，左邊是 `Refresh` 圖示。' },
