@@ -30,7 +30,7 @@ export const processModalSpec = {
                 [
                     '背景',
                     '#ffffff',
-                    '--button/success #74ae3e',
+                    '--button/success #538227',
                 ],
                 [
                     '圓角',
