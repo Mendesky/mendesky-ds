@@ -112,6 +112,11 @@ export const processToastSpec: ComponentSpec = {
           '2px 框畫在按鈕內側（outline-offset -4px）；成功、失敗白框加滑過的底色；loading 藍框 #3a9ccd、底不變',
           '同 M',
         ],
+        [
+          '強制色彩（Windows 高對比）',
+          '底色、陰影被系統換掉，toast 加 1px 系統文字色（CanvasText）外框，看得出邊緣；用 outline，不佔版面',
+          '同 M',
+        ],
       ],
     },
     {
