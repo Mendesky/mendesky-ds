@@ -34,7 +34,7 @@ export const tooltipsSpec = {
                 ],
                 [
                     'Warning',
-                    '#cc5252（--icon/warning）',
+                    '#c94848（--icon/warning）',
                     '#ffffff',
                 ],
             ],

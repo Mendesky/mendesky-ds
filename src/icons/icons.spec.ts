@@ -233,7 +233,7 @@ describe('ICON_REGISTRY — 大小、置中、線寬', () => {
 describe('ICON_REGISTRY — 顏色跟著外層文字色', () => {
   // Alerts 只放行右上角那一個紅點；M365Color 是四色標誌，整個放行。
   const ALLOWED_FIXED: Record<string, string[] | 'any'> = {
-    Alerts: ['var(--button/error,#cc5252)'],
+    Alerts: ['var(--button/error,#c94848)'],
     M365Color: 'any',
   };
   const fixedColors = (svg: string) =>
@@ -253,7 +253,7 @@ describe('ICON_REGISTRY — 顏色跟著外層文字色', () => {
   });
 
   it('Alerts 剛好一處固定顏色；M365Color 有固定顏色（例外清單不是多寫的）', () => {
-    expect(fixedColors(ICON_REGISTRY['Alerts'])).toEqual(['var(--button/error,#cc5252)']);
+    expect(fixedColors(ICON_REGISTRY['Alerts'])).toEqual(['var(--button/error,#c94848)']);
     expect(fixedColors(ICON_REGISTRY['M365Color']).length).toBeGreaterThan(0);
   });
 

@@ -78,6 +78,11 @@ export const DS_TOKENS: TokenGroup[] = [
         value: '#ffffff',
         desc: '純白邊框（毛玻璃浮層，如 action-menu）',
       },
+      {
+        name: '--border\\/error',
+        value: '#c94848',
+        desc: '欄位錯誤態（Color/Red/85）：輸入框、下拉選單的框線，以及框裡的文字和 placeholder，白底上對比 4.66:1',
+      },
     ],
   },
   {
@@ -177,8 +182,8 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--button\\/success',
-        value: '#74ae3e',
-        desc: '成功綠',
+        value: '#538227',
+        desc: '成功綠（Color/Green/85），配白字對比 4.58:1',
       },
       {
         name: '--button\\/success-light',
@@ -187,13 +192,13 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--button\\/success-dark-hover',
-        value: '#5a8c2c',
-        desc: '成功綠深 hover',
+        value: '#446b20',
+        desc: '成功綠滑過（Green 85 疊 18% 黑），配白字對比 6.23:1',
       },
       {
         name: '--button\\/success-darker-actived',
-        value: '#426a1c',
-        desc: '成功綠深 active',
+        value: '#355319',
+        desc: '成功綠按下（Green 85 疊 36% 黑），配白字對比 8.74:1',
       },
       {
         name: '--button\\/warning',
@@ -202,8 +207,8 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--button\\/error',
-        value: '#cc5252',
-        desc: '錯誤色',
+        value: '#c94848',
+        desc: '錯誤色（Color/Red/85），配白字對比 4.66:1',
       },
     ],
   },
@@ -263,7 +268,7 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--label\\/warning',
-        value: '#cc5252',
+        value: '#c94848',
         desc: '警告/危險',
       },
       {
@@ -309,7 +314,7 @@ export const DS_TOKENS: TokenGroup[] = [
     tokens: [
       {
         name: '--badge\\/unread',
-        value: '#cc5252',
+        value: '#c94848',
         desc: '未讀徽章（#badge）。與 --button/error 同值但語意不同：未讀不是錯誤也不是警告，獨立成 token 才能日後分開調',
       },
     ],
@@ -335,7 +340,7 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--icon\\/warning',
-        value: '#cc5252',
+        value: '#c94848',
         desc: '警告 icon',
       },
     ],
@@ -982,6 +987,23 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--color\\/green\\/10',
         value: '#f7fff1',
+      },
+    ],
+  },
+  {
+    group: '色票 — Red',
+    desc: 'Palette: Red',
+    palette: true,
+    tokens: [
+      {
+        name: '--color\\/red\\/90',
+        value: '#a53b3b',
+        desc: 'Red 85 疊 18% 黑，配白字對比 6.39:1。預留給紅底 toast 滑過，目前還沒有元件用到',
+      },
+      {
+        name: '--color\\/red\\/85',
+        value: '#c94848',
+        desc: '錯誤紅，--button/error 等 token 的值，配白字對比 4.66:1',
       },
     ],
   },

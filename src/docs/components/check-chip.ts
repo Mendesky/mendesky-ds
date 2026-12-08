@@ -46,7 +46,7 @@ export const checkChipSpec: ComponentSpec = {
         [
           'default',
           '灰底（#e7e7e7）',
-          '綠底白字（#74ae3e）',
+          '綠底白字（--button/success #538227）',
           '表單多選主要用途',
         ],
         [
