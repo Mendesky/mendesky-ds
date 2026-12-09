@@ -7,8 +7,8 @@ export const actionMenuSpec: ComponentSpec = {
   when: '右鍵或 More 按鈕展開的浮層，有兩種用法。當選單用時，每一項都放 #menu-item。放了 #menu-item 才是選單：報讀軟體會念出「選單」和 `ariaLabel` 設的名稱，鍵盤與焦點也改照選單的規則走，規則寫在下面的無障礙說明。當篩選面板這類一般浮層用時，裡面放 #button、#check-chip、輸入框，鍵盤與焦點照一般浮層的規則走（見下方無障礙說明），不會被念成選單。兩種都不要自己手刻 `<button>`、`<div>` 當選項。選項要等資料回來才知道有哪些時（例如要先查使用者的權限），設 `loading`：選單先打開、顯示骨架列，內容回來再換上 #menu-item；載入中的外框也算選單。',
   notes: [
     '（2026-08-13 使用者拍板）卡片底色與邊框以實作為準：底色 rgba(255,255,255,0.45)（不是 0.72）、邊框用 --border/white 純白（不是 0.85 半透明）。已寫進上方視覺規格表，勿再視為漂移回報。',
-    '（2026-04 更新，2026-12 修訂）元件自動 portal 到 document.body，父層不再需要 position:relative。使用 position:fixed 定位，解決 transform/overflow:hidden 容器裁切問題。anchor 追蹤由浮層定位服務以事件驅動完成（document capture-phase scroll、window resize、trigger 和面板自己的 ResizeObserver、visualViewport 變化），非 rAF 輪詢；rAF 用於 attach 後的初始定位與同幀節流，載入完成的高度補間（0.3 秒）期間也每一幀重算一次。面板自己變了大小、觸發鈕沒動時（內容晚到、篩選後變矮），留在現在開的那一側，這一側放不下才換到另一側，不會在觸發鈕上下來回跳。右邊界用扣掉捲軸的視窗寬度夾，頁面有佔寬度的捲軸時，沒固定寬度的面板不會被擠窄。context-menu 模式（attachAtPoint）不追蹤捲動。',
-    'autoCloseOnAction=true（預設）：適合點選即執行的 More 操作選單，點任何選項後自動關閉。放了 #menu-item 的選單只有點到可以用的選項才關，點到分隔線、空白處或停用的選項都不會關。設了 `opensPanel` 的 #menu-item 點了也不會關，選單留著，旁邊打開面板。面板用另一個 #action-menu、以 `fixedMode` 的固定座標打開時，把打開它的那一項傳給面板的 `ancestorAnchorEl`：點面板裡面不會關掉這個選單，再按一次那一項時，面板也不會先被當成點外面關掉。要再按一次就關掉，那一項的點擊要切換面板開關（開著就關），不能每次都只打開：只打開的話，再按一次面板不會關，還會重新打開一次。',
+    '（2026-04 更新，2026-12 修訂）元件自動 portal 到 document.body，父層不再需要 position:relative。使用 position:fixed 定位，解決 transform/overflow:hidden 容器裁切問題。anchor 追蹤由浮層定位服務以事件驅動完成（document capture-phase scroll、window resize、trigger 和面板自己的 ResizeObserver、visualViewport 變化），非 rAF 輪詢；rAF 用於 attach 後的初始定位與同幀節流，載入完成的高度補間（0.3 秒）期間也每一幀重算一次。面板自己變了大小、觸發鈕沒動時（內容晚到、篩選後變矮），留在現在開的那一側，這一側放不下、另一側放得下才換到另一側，不會在觸發鈕上下來回跳；上下兩側都放不下時留在這一側、夾在視窗內，這時會蓋住觸發鈕。右邊界用扣掉捲軸的視窗寬度夾，頁面有佔寬度的捲軸時，沒固定寬度的面板不會被擠窄。context-menu 模式（attachAtPoint）不追蹤捲動。',
+    'autoCloseOnAction=true（預設）：適合點選即執行的 More 操作選單，點任何選項後自動關閉。放了 #menu-item 的選單只有點到可以用的選項才關，點到分隔線、空白處或停用的選項都不會關。設了 `opensPanel` 的 #menu-item 點了也不會關，選單留著，旁邊打開面板。設了 `keepMenuOpen` 的 #menu-item（載入失敗的「重試」）點了也不會關。面板用另一個 #action-menu、以 `fixedMode` 的固定座標打開時，把打開它的那一項傳給面板的 `ancestorAnchorEl`：點面板裡面不會關掉這個選單，再按一次那一項時，面板也不會先被當成點外面關掉。要再按一次就關掉，那一項的點擊要切換面板開關（開著就關），不能每次都只打開：只打開的話，再按一次面板不會關，還會重新打開一次。',
     'autoCloseOnAction=false：適合含輸入欄、多選 chip、套用按鈕的複雜篩選面板，讓使用者操作完再手動關閉',
     '不需要在父層自己偵測外部點擊：浮層定位服務以 capture-phase pointerdown 偵測，點到外部時元件送出 closeMenu 事件，父層接這個事件關閉選單',
   ],
@@ -21,7 +21,7 @@ export const actionMenuSpec: ComponentSpec = {
     { name: '打開', description: '從錨點那一側放大淡入，0.15 秒。系統開了「減少動態」只淡入。' },
     { name: '關閉', description: '縮回錨點那一側再消失，0.1 秒。縮回的時候點不到、報讀軟體也讀不到，底下的按鈕照常點得到。縮回要使用端另外設定才會播，見動效指南「彈出元件的進出場」；沒設定時關閉直接消失。' },
     { name: '載入中', description: '`loading` 為 true：外框照常打開，裡面是 `loadingRows` 條骨架列。一列骨架約等於一個單行選項（32 px），帶說明的選項算 2 列，分隔線不用算。上下方向先用骨架的高度決定。強制色彩模式下骨架畫成系統灰的實心條。' },
-    { name: '內容回來', description: '`loading` 變回 false：高度從骨架補間到內容，0.3 秒、--ease-enter，選項淡入 0.15 秒；減少動態時直接換上。內容比骨架矮就留在原本那一側；比骨架高、那一側放不下，就換到另一側，不會蓋住觸發鈕。' },
+    { name: '內容回來', description: '`loading` 變回 false：高度從骨架補間到內容，0.3 秒、--ease-enter，選項淡入 0.15 秒；減少動態時直接換上。內容比骨架矮就留在原本那一側；比骨架高、那一側放不下、另一側放得下，就換到另一側，不會蓋住觸發鈕；上下兩側都放不下時留在原本那一側、夾在視窗內，這時會蓋住觸發鈕。`loading` 設回 false 的同一次畫面更新，要放進至少一項 #menu-item：沒放的話外框就不是選單了，沒有角色、也不再接得住焦點，焦點沒有選項可以移過去。' },
     { name: '載入失敗', description: '只放一項「重試」，說明寫「可用操作載入失敗」，並設 #menu-item 的 `keepMenuOpen`：按了選單不關，使用端把 `loading` 設回 true，選單回到骨架。' },
   ],
   dos: [
@@ -52,11 +52,11 @@ export const actionMenuSpec: ComponentSpec = {
     ],
     screenReader: [
       '放了 #menu-item 的選單，或 `loading` 為 true 的選單，報讀軟體會念出「選單」和它的名稱。名稱來自 `ariaLabel`，用畫面上看得到的字，例如「排序」「每頁顯示筆數」。載入中名稱後面加「，載入中」，外框也標 aria-busy="true"，骨架列不念；沒設 `ariaLabel` 時載入中念「載入中」。',
-      '沒放 #menu-item、也不在載入中的浮層不會被念成選單：元件不會幫外框加角色，`ariaLabel` 也不會輸出，報讀軟體照裡面每個元件自己的角色念。這種浮層要名稱時，例如拿它當 #menu-item 旁邊的面板，外框直接寫 role="dialog" 和 aria-label 屬性，元件不會拿掉它們。',
+      '沒放 #menu-item、也不在載入中的浮層不會被念成選單：元件不會幫外框加角色，`ariaLabel` 也不會輸出，報讀軟體照裡面每個元件自己的角色念。這種浮層要名稱時，例如拿它當 #menu-item 旁邊的面板，外框直接寫 role="dialog" 和 aria-label 屬性，元件不會拿掉它們。這種面板設了 `loading` 也一樣：載入中保留使用端寫的 role 和 aria-label，報讀軟體照樣念成對話框，只另外標 aria-busy="true"；載入完 role、aria-label 都還在。',
       '打開選單的按鈕要讓報讀軟體知道它會打開選單、選單現在開著沒有。用 #button 或 #icon-btn 當觸發鈕時，設 `ariaHaspopup` 和 `ariaExpanded`。',
     ],
     aria: [
-      '放了 #menu-item 或 `loading` 為 true 時，外框是 role="menu"，`ariaLabel` 輸出成 aria-label，外框也加上 tabindex="-1"；載入中另外加 aria-busy="true"。兩者都不是時元件不會加這些；使用端自己寫在外框上的 role、aria-label 屬性照樣保留。',
+      '放了 #menu-item 或 `loading` 為 true 時，外框是 role="menu"，`ariaLabel` 輸出成 aria-label，外框也加上 tabindex="-1"；載入中另外加 aria-busy="true"。兩者都不是時元件不會加這些；使用端自己寫在外框上的 role、aria-label 屬性照樣保留。使用端自己寫了 role 的外框（例如旁邊面板的 role="dialog"）：沒放 #menu-item、只是在載入中時，保留使用端的 role 和 aria-label，只加 aria-busy="true" 和 tabindex="-1"；載入完 tabindex 還原成使用端原本的值，原本沒寫就拿掉。',
       '選單裡的分隔線要標 role="separator"。',
       '打開選單的按鈕標 aria-haspopup="menu"，再用 aria-expanded 跟著選單開關變。',
     ],
