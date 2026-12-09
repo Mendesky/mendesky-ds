@@ -4,6 +4,7 @@
 //   - 10 個 token（8 色、fallback、text-default）配白字都 ≥ 4.5:1，而且 core.scss 行尾註解、tokens.ts 的 desc 寫的對比跟算出來的一樣（小數 2 位）。
 //   - tokens.ts 的色值跟 core.scss 一樣。
 //   - core.scss 註解寫的色差（8 色之間、text-default 跟 8 色）跟算出來的一樣。
+//   - avatar.ts 規格寫的滑過白字下限，等於 10 色疊 30% 黑後的最小對比。
 // 色差用 CIEDE2000；色盲模擬用 Machado 2009 嚴重度 1 的矩陣，在線性 sRGB 上乘，超出 0～1 的截掉。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -109,6 +110,17 @@ test('tokens.ts 的色值和白字對比跟 core.scss 一樣', () => {
     assert.equal(m[1].toUpperCase(), tokens[n].hex, `tokens.ts 的 --color-avatar-${n} 是 ${m[1]}，core.scss 是 ${tokens[n].hex}`);
     assert.equal(m[2], f2(whiteContrast(tokens[n].hex)), `tokens.ts 的 --color-avatar-${n} 寫白字 ${m[2]}`);
   }
+});
+
+test('規格寫的滑過白字下限，等於 10 色疊 30% 黑後算出來的最小值', () => {
+  const spec = readFileSync(path.join(root, 'src/docs/components/avatar.ts'), 'utf8');
+  const m = spec.match(/滑過時白字 ([\d.]+):1 以上/);
+  assert.ok(m, 'avatar.ts 的「滑過」沒寫「滑過時白字 X:1 以上」');
+  // 疊 30% 黑：每個通道乘 0.7 後四捨五入成 8 位元，跟瀏覽器混色後的值同一個量級
+  const hover = (h) => '#' + hx(h).map((c) => Math.round(c * 255 * 0.7).toString(16).padStart(2, '0')).join('');
+  const min = Math.min(...NAMES.map((n) => whiteContrast(hover(tokens[n].hex))));
+  assert.ok(min >= 4.5, `滑過時最低白字只有 ${f2(min)}`);
+  assert.equal(m[1], f2(min), `規格寫滑過白字 ${m[1]}:1 以上，算出來的最小值是 ${f2(min)}`);
 });
 
 test('core.scss 註解寫的色差等於算出來的', () => {
