@@ -36,13 +36,13 @@
 
 ## 用法
 
-### Angular（v0.21.14）
+### Angular（v0.21.17）
 
 `app-avatar`
 
 propClass: Text|Thumb|Icon · [size]: 28|36|44|56|64|96|128|240 · src text textMode: 'first'|'lastTwo' iconName [clickable] ariaLabel
 
-[在範例網站看全部 10 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/?path=/docs/avatar--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 12 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/avatar--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -56,7 +56,7 @@ propClass: Text|Thumb|Icon · [size]: 28|36|44|56|64|96|128|240 · src text text
 | `iconName` | `string` |  | Icon 模式：icon 名稱 |
 | `clickable` | `boolean` | `false` | 可點擊：根元素改為 <button>（鍵盤可聚焦、Enter／空白鍵觸發、鍵盤聚焦時顯示主色外框），含 hover／press 效果。點擊綁在外層 (click) 即可（v0.1.8 起） |
 | `ariaLabel` | `string` | `''` | 給報讀軟體的名稱；未提供時用 text。可點擊時是按鈕的名稱；不可點擊時，lastTwo 的文字頭像和有給 text 的照片頭像用它當頭像的名稱；其他不可點擊的頭像不用它，照片頭像只給 ariaLabel、沒給 text 時報讀念不到名稱 |
-| `bgColor` | `string` | `''` | 自訂背景色（Text／Icon 模式，以及 Thumb 改顯示文字時）；有值時覆蓋預設底色 |
+| `bgColor` | `string` | `''` | 自訂背景色（Text／Icon 模式，以及 Thumb 改顯示文字時）；有值時覆蓋預設底色（Text 預設 --color-avatar-text-default #2E7F8B）。依人選色用本體 @mendesky/ds 的 getAvatarColorByUserId(userId)（回傳 --color-avatar-1～8；沒有 id 時回傳 AVATAR_COLOR_FALLBACK，即 --color-avatar-fallback），配白字都過 4.5:1 |
 
 #### 程式碼範例
 

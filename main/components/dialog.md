@@ -34,19 +34,19 @@
 
 ## 用法
 
-### Angular（v0.21.14）
+### Angular（v0.21.17）
 
 `app-dialog`
 
 [isOpen] header content propClass: Warning|Normal confirmText confirmIcon showCancel cancelText loading · (cancel) (confirm)
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
-| `isOpen` | `boolean` |  | 控制顯示/隱藏 |
+| `isOpen` | `boolean` |  | 控制顯示/隱藏。變成 false 後播淡出，淡出期間畫面停在關閉當下的標題、內文與按鈕；使用端在關閉同一刻清掉或換掉綁進來的值也不會閃。重新打開（含淡出中重開）才跟著新的值。淡出期間按確認鈕、取消鈕都不送出事件 |
 | `header` | `string` |  | 標題文字 |
 | `content` | `string` |  | 內容說明文字 |
 | `propClass` | `'Warning' \| 'Normal'` |  | Warning：紅色危險按鈕，標題圖示是圓圈驚嘆號（Alert-Info）；Normal：藍色主要按鈕，標題圖示是圓圈 i。confirmIcon 只用在 Warning 的確認鈕；Normal 的確認鈕沒有圖示 |
@@ -55,8 +55,8 @@
 | `showCancel` | `boolean` | `true` | 是否顯示取消（次要）按鈕；設為 false 可做單按鈕 alert 模式 |
 | `cancelText` | `string` | `'取消並關閉'` | 取消（次要）按鈕文字。預設「取消並關閉」維持既有外觀；可依情境覆寫（如 wizard 取消新建確認改「繼續新建」） |
 | `loading` | `boolean` | `false` | 確認按鈕顯示 loading spinner（API 飛行中），同時 disabled；取消按鈕不受影響 |
-| `(cancel)` | `EventEmitter<void>` |  | 取消/關閉事件 |
-| `(confirm)` | `EventEmitter<void>` |  | 確認事件 |
+| `(cancel)` | `EventEmitter<void>` |  | 取消/關閉事件（取消鈕、Esc）。淡出期間不送出 |
+| `(confirm)` | `EventEmitter<void>` |  | 確認事件。淡出期間不送出 |
 
 #### 程式碼範例
 

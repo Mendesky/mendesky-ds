@@ -35,9 +35,9 @@
 - 跟這組單選不同類的動作，例如排序選單裡的「還原預設」，放在最後一列，上面用一條分隔線隔開，分隔線標成 role="separator"。
 - 刪除、封存這類危險動作，`tone` 設成 `danger`，文字也要寫清楚會做什麼，不要只靠紅色讓人看出危險。
 - 選項暫時不能用時設 `disabled`。停用的選項在選單裡鍵盤還停得到，用報讀軟體的人也聽得到有這一項。
-- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/iframe.html?id=menu-item--disabled&viewMode=story)）
-- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
-- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/iframe.html?id=menu-item--details&viewMode=story)）
+- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/iframe.html?id=menu-item--disabled&viewMode=story)）
+- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
+- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/iframe.html?id=menu-item--details&viewMode=story)）
 - 要在文字後面標出類型或狀態，就把 [Label](label.md) 放進自訂內容。顏色設成 LightWhite 的標籤，底色變深時會自動變成淺色字，不用自己寫滑過、選中的樣式；GreyOutline、Transparent 這類灰字標籤不會跟著變，疊在深色底上會看不清楚。
 
 ### 不要這樣做
@@ -54,13 +54,13 @@
 
 ## 用法
 
-### Angular（v0.21.14）
+### Angular（v0.21.17）
 
 `app-menu-item`
 
-label（必填）· description · icon · tone: neutral|danger · [disabled] · [selected]: boolean|null（null＝一般動作）· opensPanel: 'dialog'|null · [panelOpen] · [details]: string[]（補充說明面板） · (itemClick) · 文字後面可投影 app-label
+label（必填）· description · icon · tone: neutral|danger · [disabled] · [selected]: boolean|null（null＝一般動作）· opensPanel: 'dialog'|null · [panelOpen] · [keepMenuOpen]（點了不關選單） · [details]: string[]（補充說明面板） · (itemClick) · 文字後面可投影 app-label
 
-[在範例網站看全部 10 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 10 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -74,6 +74,7 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 | `selected` | `boolean \| null` | `null` | 不設（null）是一般動作；設成 true／false 就是一組單選裡的一個值，true 是選中（深藍實心底）。在 app-action-menu 裡輸出 role="menuitemradio" 與 aria-checked；在選單外輸出 aria-pressed。 |
 | `opensPanel` | `MenuItemPanel \| null` | `null` | 點了會在旁邊打開面板時設 'dialog'（面板裡是按鈕、輸入框這類一般內容）。右邊加 RightArrow 箭頭，內層按鈕輸出 aria-haspopup 與 aria-expanded。在 app-action-menu 裡點了不關選單，焦點留在這一項；焦點在上面時按右方向鍵也會發 itemClick。面板已經開著時按右方向鍵不發，改成把焦點移進面板（面板要用 fixedMode 加固定座標打開、ancestorAnchorEl 指回這一項）。 |
 | `panelOpen` | `boolean` | `false` | 旁邊的面板開著沒。設了 opensPanel 才有作用：輸出成 aria-expanded，true 時跟滑過一樣亮著（危險項目是淺紅底）。面板開關由使用端自己管。 |
+| `keepMenuOpen` | `boolean` | `false` | 放在 app-action-menu 裡時，點了（或按 Enter、空白鍵）不關選單。用在按了之後選單內容會換掉、要留在選單裡的項目，例如載入失敗時的「重試」：使用端在 itemClick 裡把動作選單的 loading 設回 true，選單回到骨架。一般動作不要設，執行完就該關。放在選單外沒有作用。DS v0.21.18 起。 |
 | `details` | `readonly string[] \| null` | `null` | 補充說明，每一個字串是一條，只能是純文字。滑過這一項，或用鍵盤移到這一項時，選單右邊出現一塊面板，標題是 label，下面列出每一條；用滑鼠點開選單時不會自己出現。滑鼠移出選單時面板留著，滑過沒有 details 的項目才收起來，選單關掉就消失。內層按鈕的 aria-describedby 另外指向藏起來的條列文字，接在 description 後面念。只在 app-action-menu 裡有作用；設了 opensPanel 時不生效。null 或空陣列不顯示。 |
 | `(itemClick)` | `EventEmitter<void>` |  | 點一下，或焦點在上面時按 Enter、空白鍵就會觸發；停用時不觸發。 |
 
