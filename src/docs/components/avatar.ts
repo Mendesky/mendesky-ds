@@ -45,7 +45,7 @@ export const avatarSpec: ComponentSpec = {
   states: [
     { name: '平常', description: '照片、文字或圖示填滿整個圓。' },
     { name: '照片載入中、沒有照片、照片載入失敗', description: '照片頭像有給名字時顯示文字，跟文字頭像一樣。照片載完才換成照片。' },
-    { name: '滑過', description: '可點擊時才有。照片放大 1.2 倍（圓的大小不變，超出的部分裁掉）；文字和圖示頭像蓋上一層 30% 的黑色；圖示頭像的底色同時變深成 #686868。' },
+    { name: '滑過', description: '可點擊時才有。照片放大 1.2 倍（圓的大小不變，超出的部分裁掉）；文字頭像的底色蓋上一層 30% 的黑色，字畫在黑色層上面、維持白色（色盤 10 色滑過時白字 7.94～11.59:1）；圖示頭像整個蓋上一層 30% 的黑色，底色同時變深成 #686868。' },
     { name: '按下', description: '可點擊時才有。外框加 1 px 淺灰（#e7e7e7）邊。' },
     { name: '鍵盤焦點', description: '可點擊時才有。用鍵盤移到頭像上，外面出現 2 px 主色（#3a9ccd）焦點框，跟頭像隔 2 px。' },
   ],
@@ -67,6 +67,7 @@ export const avatarSpec: ComponentSpec = {
   dos: [
     { text: '顯示同事、客戶這類人名時用 `lastTwo`：中文名的最後兩個字比第一個字（多半是姓）更認得出是誰。' },
     { text: '照片頭像一起給完整名字：照片還沒載完或載不到時會顯示名字，不會是破圖。' },
+    { text: '依人給不同底色時，用公開的工具函式 `getAvatarColorByUserId(userId)` 取色，傳給 `bgColor`：同一個人每次拿到同一色（`--color-avatar-1`～`8`），沒有 id 時拿到 `AVATAR_COLOR_FALLBACK`（`--color-avatar-fallback`）。不要自己寫死色碼，換版時才會跟著新色盤。' },
   ],
   donts: [
     { text: '自己先把名字切成一兩個字再傳進來。這樣 `lastTwo` 去括號、英文名取字首的規則用不到，報讀軟體也只念得出切過的字。傳完整名字，讓頭像自己取字。公開的工具函式 `getInitialFromName` 也是先把名字切成第一個字，是給還沒改用 `textMode` 的舊寫法；新寫法不要先用它切，把完整名字直接傳給 `text`。' },
