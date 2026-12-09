@@ -19,7 +19,7 @@ export const actionMenuSpec = {
         { name: '打開', description: '從錨點那一側放大淡入，0.15 秒。系統開了「減少動態」只淡入。' },
         { name: '關閉', description: '縮回錨點那一側再消失，0.1 秒。縮回的時候點不到、報讀軟體也讀不到，底下的按鈕照常點得到。縮回要使用端另外設定才會播，見動效指南「彈出元件的進出場」；沒設定時關閉直接消失。' },
         { name: '載入中', description: '`loading` 為 true：外框照常打開，裡面是 `loadingRows` 條骨架列。一列骨架約等於一個單行選項（32 px），帶說明的選項算 2 列，分隔線不用算。上下方向先用骨架的高度決定。強制色彩模式下骨架畫成系統灰的實心條。' },
-        { name: '內容回來', description: '`loading` 變回 false：高度從骨架補間到內容，0.3 秒、--ease-enter，選項淡入 0.15 秒；減少動態時直接換上。內容比骨架矮就留在原本那一側；比骨架高、那一側放不下、另一側放得下，就換到另一側，不會蓋住觸發鈕；上下兩側都放不下時留在原本那一側、夾在視窗內，這時會蓋住觸發鈕。`loading` 設回 false 的同一次畫面更新，要放進至少一項 #menu-item：沒放的話外框就不是選單了，沒有角色、也不再接得住焦點，焦點沒有選項可以移過去。' },
+        { name: '內容回來', description: '`loading` 變回 false：高度從骨架補間到內容，0.3 秒、--ease-enter，選項淡入 0.15 秒；減少動態時直接換上。內容比骨架矮就留在原本那一側；比骨架高、那一側放不下、另一側放得下，就換到另一側，不會蓋住觸發鈕；上下兩側都放不下時會夾在視窗內、蓋住觸發鈕：減少動態時留在原本那一側；有補間時每一幀都用當下的高度重新判斷，另一側的空間比這一側大的話，高度長到這一側放不下、另一側還放得下時會先換過去，最後停在那一側夾住，補間途中方向會跳一次。`loading` 設回 false 的同一次畫面更新，要放進至少一項 #menu-item：沒放的話外框就不是選單了，沒有角色、也不再接得住焦點，焦點沒有選項可以移過去。' },
         { name: '載入失敗', description: '只放一項「重試」，說明寫「可用操作載入失敗」，並設 #menu-item 的 `keepMenuOpen`：按了選單不關，使用端把 `loading` 設回 true，選單回到骨架。' },
     ],
     dos: [
@@ -50,11 +50,11 @@ export const actionMenuSpec = {
         ],
         screenReader: [
             '放了 #menu-item 的選單，或 `loading` 為 true 的選單，報讀軟體會念出「選單」和它的名稱。名稱來自 `ariaLabel`，用畫面上看得到的字，例如「排序」「每頁顯示筆數」。載入中名稱後面加「，載入中」，外框也標 aria-busy="true"，骨架列不念；沒設 `ariaLabel` 時載入中念「載入中」。',
-            '沒放 #menu-item、也不在載入中的浮層不會被念成選單：元件不會幫外框加角色，`ariaLabel` 也不會輸出，報讀軟體照裡面每個元件自己的角色念。這種浮層要名稱時，例如拿它當 #menu-item 旁邊的面板，外框直接寫 role="dialog" 和 aria-label 屬性，元件不會拿掉它們。這種面板設了 `loading` 也一樣：載入中保留使用端寫的 role 和 aria-label，報讀軟體照樣念成對話框，只另外標 aria-busy="true"；載入完 role、aria-label 都還在。',
+            '沒放 #menu-item、也不在載入中的浮層不會被念成選單：元件不會幫外框加角色，`ariaLabel` 也不會輸出，報讀軟體照裡面每個元件自己的角色念。這種浮層要名稱時，例如拿它當 #menu-item 旁邊的面板，外框直接寫 role="dialog" 和 aria-label 屬性，元件不會拿掉它們。這種面板設了 `loading` 也一樣：載入中保留使用端寫的 role 和 aria-label，報讀軟體照樣念成對話框，只另外標 aria-busy="true"；載入完 role、aria-label 都還在。外框同時設了 `ariaLabel` 的話，載入中名稱是「{ariaLabel}，載入中」，載入完才還原成使用端寫的 aria-label。',
             '打開選單的按鈕要讓報讀軟體知道它會打開選單、選單現在開著沒有。用 #button 或 #icon-btn 當觸發鈕時，設 `ariaHaspopup` 和 `ariaExpanded`。',
         ],
         aria: [
-            '放了 #menu-item 或 `loading` 為 true 時，外框是 role="menu"，`ariaLabel` 輸出成 aria-label，外框也加上 tabindex="-1"；載入中另外加 aria-busy="true"。兩者都不是時元件不會加這些；使用端自己寫在外框上的 role、aria-label 屬性照樣保留。使用端自己寫了 role 的外框（例如旁邊面板的 role="dialog"）：沒放 #menu-item、只是在載入中時，保留使用端的 role 和 aria-label，只加 aria-busy="true" 和 tabindex="-1"；載入完 tabindex 還原成使用端原本的值，原本沒寫就拿掉。',
+            '放了 #menu-item 或 `loading` 為 true 時，外框是 role="menu"，`ariaLabel` 輸出成 aria-label，外框也加上 tabindex="-1"；載入中另外加 aria-busy="true"。兩者都不是時元件不會加這些；使用端自己寫在外框上的 role、aria-label 屬性照樣保留。使用端自己寫了 role 的外框（例如旁邊面板的 role="dialog"）：沒放 #menu-item、只是在載入中時，保留使用端的 role 和 aria-label（設了 `ariaLabel` 時，載入中名稱一樣換成「{ariaLabel}，載入中」，載入完還原），只加 aria-busy="true" 和 tabindex="-1"；載入完 tabindex 還原成使用端原本的值，原本沒寫就拿掉。',
             '選單裡的分隔線要標 role="separator"。',
             '打開選單的按鈕標 aria-haspopup="menu"，再用 aria-expanded 跟著選單開關變。',
         ],
