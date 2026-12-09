@@ -26,8 +26,8 @@
 
 ### 可以這樣做
 
-- 同一區有幾個頁面時，最後一節帶同區頁面，用切換選單取代頁面上方的分頁。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.13/components/iframe.html?id=breadcrumb--with-switch&viewMode=story)）
-- 每一節的圖示跟 [Side Nav](side-nav.md) 同一個區、同一個頁面用同一顆。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.13/components/iframe.html?id=breadcrumb--default&viewMode=story)）
+- 同一區有幾個頁面時，最後一節帶同區頁面，用切換選單取代頁面上方的分頁。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/iframe.html?id=breadcrumb--with-switch&viewMode=story)）
+- 每一節的圖示跟 [Side Nav](side-nav.md) 同一個區、同一個頁面用同一顆。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/iframe.html?id=breadcrumb--default&viewMode=story)）
 
 ### 不要這樣做
 
@@ -37,13 +37,13 @@
 
 ## 用法
 
-### Angular（v0.21.13）
+### Angular（v0.21.14）
 
 `app-breadcrumb`
 
 [items] · [siblings] · ariaLabel · (navigate)
 
-[在範例網站看全部 3 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.13/components/?path=/docs/breadcrumb--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 3 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/?path=/docs/breadcrumb--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

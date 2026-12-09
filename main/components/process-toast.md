@@ -6,23 +6,23 @@
 
 ## 用法
 
-### Angular（v0.21.13）
+### Angular（v0.21.14）
 
 `app-process-toast`
 
 type: success|error|loading · message [duration] · size: S|M · action?: {label,onClick} · (dismissed)
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.13/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
 | `type` | `'success' \| 'error' \| 'loading'` | `'error'` | Toast 類型：success 綠勾 / error 紅 / loading 中性白底 + 旋轉 spinner（進行中）；決定背景色與 icon |
-| `message` | `string` | `''` | 顯示訊息（單行） |
+| `message` | `string` | `''` | 顯示訊息。最多兩行，超過的部分直接截掉；桌面（768px 以上）有 action 的 toast 最多三行 |
 | `duration` | `number` | `3000 / 5000` | 自動消失毫秒數。caller 未指定時：有 action → 5000，沒 action → 3000 |
-| `size` | `'S' \| 'M'` | `'S'` | 尺寸：S 為預設輕量小尺寸（260×40px），M 為大尺寸（333×56px） |
-| `action` | `ToastAction` | `undefined` | 選填的 undo 按鈕。提供時於右側顯示文字按鈕；按下呼叫 onClick（通常是呼叫還原 API）並關閉 toast；toast 自動消失代表使用者未反悔，不觸發 onClick |
+| `size` | `'S' \| 'M'` | `'S'` | 尺寸：S 為預設輕量小尺寸（260×40px；桌面 768px 以上有 action 時寬 320px），M 為大尺寸（333×56px） |
+| `action` | `ToastAction` | `undefined` | 選填的 undo 按鈕。提供時於右側顯示文字按鈕：延伸到 toast 右緣、上下貼齊，跟訊息之間一條直線；滑過、按下會變深，鍵盤焦點的框畫在按鈕裡面。按下呼叫 onClick（通常是呼叫還原 API）並關閉 toast；toast 自動消失代表使用者未反悔，不觸發 onClick |
 | `stackMode` | `boolean` | `false` | true 時改為 position:static、寬度填滿容器，位置交給所屬容器排版（app-toast-container 堆疊多顆時用，手機版只吃寬度與掉落動畫）；false 時自身 position:fixed 置中定位（單獨使用） |
 | `(dismissed)` | `EventEmitter<void>` |  | 退場動畫結束後觸發，用於從 DOM 移除元件 |
 | `requestHide` | `boolean` | `false` | 設為 true 時從外部觸發離場動畫（ToastService 用它控制消失時機） |

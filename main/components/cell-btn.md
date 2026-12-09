@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.13）
+### Angular（v0.21.14）
 
 `app-cell-btn`
 
 [text] [selected] [disabled] [empty] · (cellClick)
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.13/components/?path=/docs/cell-btn--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.14/components/?path=/docs/cell-btn--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
