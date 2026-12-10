@@ -37,7 +37,7 @@ export const resultListSpec: ComponentSpec = {
   ],
   anatomy: [
     { name: '清單', description: '所有列的外框，四周留 8 px。沒有列可以畫、或狀態不是平常時，清單藏起來，位置讓給狀態區。' },
-    { name: '群組標題', description: '在那一組的第一列上面，沒給標題的群組沒有這一塊。有兩種外觀：預設是 12 px 的字，顏色跟列的名稱一樣，組與組之間隔 8 px；加強（groupAppearance 設 heading）是 14 px 粗體、`--text/title` 的字，標題下一條 `--border/primary-dark` 的分隔線，組與組之間隔 16 px。加強的標題不加底色：淺灰底跟選中的列同色，會被看成選中。' },
+    { name: '群組標題', description: '在那一組的第一列上面，沒給標題的群組沒有這一塊。有兩種外觀：預設是 12 px 的字，顏色跟列的名稱一樣，組與組之間隔 10 px；加強（groupAppearance 設 heading）是 14 px 粗體、`--text/title` 的字，標題下一條 `--border/primary-dark` 的分隔線，組與組之間隔 18 px。這兩個距離都是列與列原本的 2 px 再加 8 px 或 16 px；有標題的組跟沒標題的組相鄰時也一樣隔開，兩個沒標題的組相鄰則中間不留距離，看起來像同一組。加強的標題不加底色：淺灰底跟選中的列同色，會被看成選中。' },
     { name: '列', description: '一筆結果。高度至少 32 px，上下 8 px、左右 12 px 的留白，圓角 4 px；列與列隔 2 px。' },
     { name: '列的內容', description: '預設是圖示（16 px，有給才有）、名稱（14 px）、說明（12 px，有給才有）。頁面給了自己的列內容時，這一塊整個換掉。' },
     { name: '狀態區', description: '載入中是轉圈加一行字；沒有結果是放大鏡圖示加一行字；載入失敗是紅色圖示、標題、說明和重試鈕。' },
