@@ -36,13 +36,13 @@
 
 ## 用法
 
-### Angular（v0.21.17）
+### Angular（v0.21.19）
 
 `app-avatar`
 
 propClass: Text|Thumb|Icon · [size]: 28|36|44|56|64|96|128|240 · src text textMode: 'first'|'lastTwo' iconName [clickable] ariaLabel
 
-[在範例網站看全部 12 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/avatar--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 12 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/avatar--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

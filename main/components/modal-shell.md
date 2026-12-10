@@ -8,8 +8,8 @@
 
 ### 可以這樣做
 
-- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/iframe.html?id=modal-shell--default&viewMode=story)）
-- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/iframe.html?id=modal-shell--search&viewMode=story)）
+- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/iframe.html?id=modal-shell--default&viewMode=story)）
+- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/iframe.html?id=modal-shell--search&viewMode=story)）
 - 多步驟這類會換標題的對話框，每一步的標題都可以標，只要同一時間只存在一個。
 
 ### 不要這樣做
@@ -19,19 +19,19 @@
 
 ## 用法
 
-### Angular（v0.21.17）
+### Angular（v0.21.19）
 
 `app-modal-shell`
 
 [isOpen] width maxHeight variant: default|search|floating-right · overflowVisible · darkBackdrop · canDismiss · ariaLabel · ariaLabelledBy · (backdropClick) · (escapePress) · <ng-content>（標題加 appModalTitle）
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
-| `isOpen` | `boolean` | `false` | 控制顯示 / 隱藏；false 時觸發 leave 動畫後移除 DOM |
+| `isOpen` | `boolean` | `false` | 控制顯示 / 隱藏；false 時觸發 leave 動畫（0.45 秒）後移除 DOM。淡出期間：焦點留在原位；卡片裡的按鍵全部攔下，卡片裡的處理收不到，也不會冒泡到頁面的快速鍵。會攔的：一般按鍵（Enter、空白、Tab、方向鍵、字元、Esc、Backspace、Delete）不送出也不生效；Ctrl／Cmd＋V、X、Z、Shift＋Z、Y、Backspace、Delete、空白、Enter 不生效；macOS 上 Ctrl＋H、D、K、T、O（文字欄位的編輯鍵）也不生效。放行的：其他 Ctrl／Cmd 組合鍵照樣是瀏覽器的快速鍵（頁面收不到）；macOS 以外的 Ctrl＋H、D、K、T、O 是瀏覽器快速鍵，也放行。焦點已經在頁面上時不攔。輸入法組字時的按鍵也會攔下，但選字確定後送進輸入框的文字攔不住。關閉後焦點：開窗滿 0.45 秒才關的，淡出結束時還給那一刻的焦點元素（通常是開窗按鈕）；那一刻焦點已在卡片裡、或不滿 0.45 秒就關時，焦點在卡片裡的話卡片拿掉後落在 body，焦點不在卡片裡（例如還停在開窗按鈕）就不動。父層在淡出中把焦點移到別處，淡出結束時仍會被拉回那個元素（cdkTrapFocus 的現有行為） |
 | `width` | `string` | `'580px'` | 卡片寬度（任何 CSS 長度值） |
 | `maxHeight` | `string` | `'88vh'` | 卡片最大高度 |
 | `variant` | `'default' \| 'search' \| 'floating-right'` | `'default'` | default：垂直置中；search：上方對齊 14vh；floating-right：右下角浮層（dock 上方 84px），backdrop 透明 pointer-events: none |

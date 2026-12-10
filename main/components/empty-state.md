@@ -40,21 +40,21 @@
 
 ## 用法
 
-### Angular（v0.21.17）
+### Angular（v0.21.19）
 
 `app-empty-state`
 
 variant（empty／error）· message · [illustration]（false＝只有文字）· title · description · retryText · retrying · (retry) · ng-content default slot（投影 CTA 按鈕或自訂內容）
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
 | `variant` | `'empty' \| 'error'` | `'empty'` | empty 顯示插圖與 message；error 是內容讀取失敗，改顯示紅色圖示、標題、說明與重試鈕 |
-| `message` | `string` | `'目前無資料'` | 插圖下方文字；空字串時不顯示。只有 empty 版本顯示 |
-| `illustration` | `boolean` | `true` | empty 版本是否顯示插圖。放不下插圖的小區塊（選單、彈窗裡的清單）設 false，只留一行 message，文字改用 --text/body 讓白底對比達到 4.5:1。error 版本不受影響。靜態寫 illustration="false" 也算 false |
+| `message` | `string` | `'目前無資料'` | 插圖下方文字，顏色 --text/body（白底 5.57:1），有插圖、只有文字都一樣；空字串時不顯示。只有 empty 版本顯示 |
+| `illustration` | `boolean` | `true` | empty 版本是否顯示插圖。放不下插圖的小區塊（選單、彈窗裡的清單）設 false，只留一行 message。error 版本不受影響。靜態寫 illustration="false" 也算 false |
 | `title` | `string` | `'載入失敗'` | error 版本的標題：寫哪一塊沒載入 |
 | `description` | `string` | `''` | error 版本的說明：寫下一步；空字串時不顯示 |
 | `retryText` | `string` | `'重試'` | error 版本重試鈕的文字 |

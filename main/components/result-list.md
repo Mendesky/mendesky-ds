@@ -42,13 +42,13 @@
 
 ## 用法
 
-### Angular（v0.21.17）
+### Angular（v0.21.19）
 
 `app-result-list`
 
-ariaLabel（必填） · groups: ResultListGroup[] · state: ready|loading|empty|error · listId · [(activeId)] · [autoActivateFirst] [wrap] · itemTemplate · loadingText emptyText errorTitle errorDescription retryText [showRetry] announcement · (itemSelect) (activeOptionIdChange) (retry) · handleKeydown() resetActive()
+ariaLabel（必填） · groups: ResultListGroup[] · state: ready|loading|empty|error · listId · [(activeId)] · [autoActivateFirst] [wrap] · itemTemplate · loadingText emptyText errorTitle errorDescription retryText [showRetry] announcement · groupAppearance: default|heading · (itemSelect) (activeOptionIdChange) (retry) · handleKeydown() resetActive()
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/result-list--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/result-list--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -69,6 +69,7 @@ ariaLabel（必填） · groups: ResultListGroup[] · state: ready|loading|empty
 | `retryText` | `string` | `'重試'` | 重試鈕的字。 |
 | `showRetry` | `boolean \| null` | `null` | 載入失敗時要不要畫重試鈕。不設（null）就看有沒有綁 (retry)。自己包一層、把 retry 轉出去的元件，用它告訴清單外面有沒有人聽。 |
 | `announcement` | `string \| null` | `null` | ready 時報讀軟體念的字。不設念「找到 N 筆」（N 是畫出來的列數）；你只列出一部分時自己寫，例如「找到 54 筆，先列出前 20 筆」；設空字串就不念。 |
+| `groupAppearance` | `'default' \| 'heading'` | `'default'` | 群組標題的外觀。default 是 12px 灰字的小標題；heading 是 14px 粗體深色字，標題下一條分隔線，組與組之間隔 18px（default 是 10px；都含列與列原本的 2px）。組多、每組列也多，使用者要先看組再找列時用 heading；只改有標題的群組，列、鍵盤、報讀都一樣。 |
 | `(activeIdChange)` | `EventEmitter<string \| null>` |  | 選中的項目 id 改變。 |
 | `(activeOptionIdChange)` | `EventEmitter<string \| null>` |  | 選中那一列在畫面上的 id 改變；沒選中是 null。把它設到輸入框的 aria-activedescendant。 |
 | `(itemSelect)` | `EventEmitter<ResultListItem>` |  | 選了一列：選中時按 Enter，或點那一列。 |
@@ -110,6 +111,19 @@ onKeydown(event: KeyboardEvent): void {
   [groups]="[
     { id: 'recent', label: '最近開啟', items: recentItems },
     { id: 'all', label: '全部', items: allItems },
+  ]"
+  (itemSelect)="open($event)">
+</app-result-list>
+```
+
+**加強的群組標題：依類別整份攤開的清單**
+
+```html
+<app-result-list ariaLabel="檔案" groupAppearance="heading" [wrap]="true"
+  [groups]="[
+    { id: 'docs', label: '文件', items: docItems },
+    { id: 'sheets', label: '試算表', items: sheetItems },
+    { id: 'images', label: '圖片', items: imageItems },
   ]"
   (itemSelect)="open($event)">
 </app-result-list>

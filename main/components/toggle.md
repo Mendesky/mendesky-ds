@@ -16,13 +16,13 @@
 
 ## 用法
 
-### Angular（v0.21.17）
+### Angular（v0.21.19）
 
 `app-toggle`
 
 [checked] [disabled] · ariaLabel · (checkedChange)
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.17/components/?path=/docs/toggle--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/toggle--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
