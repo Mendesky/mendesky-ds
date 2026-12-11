@@ -36,6 +36,13 @@ type: running|congratulation · message [isOpen] · (dismissed)
 ></app-process-modal>
 ```
 
+## 無障礙
+
+### 網頁和 APP 都要做到
+
+- **動態**：congratulation 的 8 片彩帶一直來回晃動：往下 6 px、轉 20 度、變淡，1.8 秒一趟，只是裝飾。使用者在系統裡開了「減少動態」時不晃，停在原本畫的樣子。
+- **動態**：running 的轉圈跟 [Spinner](spinner.md) 一樣：0.8 秒轉一圈；開了「減少動態」改成 2.4 秒轉一圈。
+
 ## 注意事項
 
 - running 狀態不可關閉（系統處理中阻擋操作）；congratulation 點擊背景會送出 dismissed 事件。
