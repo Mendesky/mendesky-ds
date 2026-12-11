@@ -48,7 +48,7 @@ export const iconBtnSpec = {
             '要讓報讀軟體念出在等什麼，設 `loadingLabel`（例如「產生 PDF 中…」）。載入中時這段文字會主動念出來；載入結束就清空。只改 tooltip 不夠：用鍵盤移到按鈕上 tooltip 不會出現，換字也不會被念出來。',
         ],
         motion: ['載入轉圈跟 #spinner 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。'],
-        aria: ['載入中時內層按鈕加 `aria-busy="true"` 與 `aria-disabled="true"`，不加原生 `disabled`，焦點才留得住。同時設了 `disabled` 時，以 `disabled` 為準。', '`loadingLabel` 放在按鈕外面一個一直存在的 `role="status"` 區域裡，視覺上隱藏。放在按鈕裡面不行：按鈕裡的內容只會被當成按鈕名稱，不會被當成狀態念出。區域要一直存在，內容改變時報讀軟體才會念。'],
+        aria: ['載入中時內層按鈕加 `aria-busy="true"` 與 `aria-disabled="true"`，不加原生 `disabled`，焦點才留得住。同時設了 `disabled` 時，以 `disabled` 為準。', '設了 `loadingLabel` 才在按鈕外面放一個 `role="status"` 區域，視覺上隱藏；沒設就不放。放了之後區域一直留著，載入中填字、結束清空，內容改變時報讀軟體才會念。放在按鈕裡面不行：按鈕裡的內容只會被當成按鈕名稱，不會被當成狀態念出。'],
     },
     dos: [
         { text: '可以切換開和關的按鈕（例如粗體）設 `toggle`，報讀軟體才會念出它現在按下了沒；只設 `active` 只有顏色變。外觀要選 Normal 或 CardBtnPdSmall：只有這兩種設了 `active` 會變色，其他外觀開和關看起來一樣。' },

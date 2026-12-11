@@ -4,7 +4,7 @@ export const buttonSpec: ComponentSpec = {
   id: 'button',
   name: 'Button',
   group: '互動元件',
-  when: '畫面上能點的操作都用它，不要自己寫原生的 `<button>`。只有選單裡的選項例外，那裡改用 #menu-item，要在選項文字後面放標籤也是放在 #menu-item 裡。打開 `loading` 後，#spinner 會取代圖示，按鈕變成灰色的停用狀態，點了也沒反應。如果不給 `text`、自己放內容，**裡面的文字顏色一定要繼承按鈕**，寫 `color: inherit`。寫死顏色的話，ghost 和 elevated 在滑過、按下時的文字色會套不上。之前就出過這種事：ghost 滑過後變成深灰底配黑字。',
+  when: '畫面上能點的操作都用它，不要自己寫原生的 `<button>`。只有選單裡的選項例外，那裡改用 #menu-item，要在選項文字後面放標籤也是放在 #menu-item 裡。打開 `loading` 後，#spinner 會取代圖示，按鈕換成灰底；點擊、Enter、空白鍵都不會觸發，焦點留在按鈕上。如果不給 `text`、自己放內容，**裡面的文字顏色一定要繼承按鈕**，寫 `color: inherit`。寫死顏色的話，ghost 和 elevated 在滑過、按下時的文字色會套不上。之前就出過這種事：ghost 滑過後變成深灰底配黑字。',
   notes: [
     {
       type: 'info',
@@ -24,7 +24,7 @@ export const buttonSpec: ComponentSpec = {
     { name: '右側標籤', description: '文字右邊的小標籤，用 `rightLabel` 放，可以不放。' },
     { name: '右側圖示', description: '用 `rightIcon` 放，可以不放。顏色規則跟左側圖示一樣。' },
     { name: '快速鍵提示', description: '`shortcut` 只是一段提示，按鈕不會幫你綁快速鍵；不傳或傳空字串就不顯示。每個鍵畫成一個框：框高 16px、圓角 3px、框距 2px，字色跟按鈕文字一樣，框線是文字色的 30%。字串裡有「+」就用「+」拆，`Ctrl+Shift+P` 是 Ctrl、Shift、P 三框；用「+」拆出空的一段時整段一框，`Ctrl++` 是一框。沒有「+」時 ⌘ ⇧ ⌥ ⌃ 各自一框，其餘的字合成一框，`⌘K` 是 ⌘、K 兩框；其他字串整段一框。範例和實際使用都不要用瀏覽器攔走的組合（⌘N、⌘T、⌘W），見 #keyboard-help。XXS 放不下框，直接顯示原字串。選單裡的選項要用 #menu-item，它沒有快速鍵提示。' },
-    { name: '載入轉圈', description: '只在 `loading` 時出現，畫出來的是 #spinner，大小跟按鈕內建的圖示一樣：XXS、XS、S 是 12，M 是 16，L 是 24。這時按鈕上只剩轉圈和 `loadingText`，其他部位都會先藏起來。' },
+    { name: '載入轉圈', description: '只在 `loading` 時出現，畫出來的是 #spinner，大小跟按鈕內建的圖示一樣：XXS、XS、S 是 12，M 是 16，L 是 24。這時畫面上只剩轉圈和 `loadingText`。沒給 `loadingText` 時，文字、標籤、說明、快速鍵提示、自己放的內容都還在按鈕裡，只是看不見，名稱跟載入前一樣；左右圖示則拿掉。' },
   ],
   states: [
     { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。成功按鈕（filled success）是綠底 #538227 配白字，對比 4.58:1。危險按鈕不論 filled 或 ghost，紅底上一律是白字；filled danger 平常的底色 #ff7373 配白字只有 2.64:1，不到 4.5:1，這是已知問題。ghost danger 平常沒有底色，字是 #c94848，白底上對比 4.66:1。' },
@@ -33,11 +33,14 @@ export const buttonSpec: ComponentSpec = {
     { name: '焦點', description: '用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。' },
     { name: '停用', description: '設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。' },
     { name: '停用但可點', description: '`disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。' },
-    { name: '載入中', description: '設了 `loading` 會換成停用的灰底，轉圈和文字是深灰色。有給 `loadingText` 就顯示它，沒給就只剩轉圈，其他部位都不顯示。這段時間點了沒反應，鍵盤也移不過來。' },
+    { name: '載入中', description: '設了 `loading` 會換成灰底 #e7e7e7、字 #686868，字和轉圈再疊 85% 不透明，畫面上是 #7b7b7b，白底對比 3.42:1；載入中算暫時不能用的按鈕，WCAG 不要求 4.5:1。有給 `loadingText` 就顯示它，沒給就只看得到轉圈。滑過、按下都不換色，滑鼠游標變成等待的樣子。點擊、Enter、空白鍵都不會觸發，點擊也不會傳到外層，連頁面上「點外面就關」這類監聽都收不到。Windows 高對比模式下，字、框線、轉圈用系統的停用色，跟停用的按鈕一樣。同時設了 `disabled` 時，以停用為準。' },
   ],
   a11y: {
-    keyboard: ['Tab 移到按鈕上，按 Enter 或空白鍵觸發。', '停用和載入中的按鈕，Tab 會直接跳過。停用但可點的按鈕還是停得下來，按 Enter 會跳出不能用的原因。'],
-    focus: ['用鍵盤移過來時，外圍會出現焦點框，樣式跟 DS 其他元件共用同一套。'],
+    keyboard: ['Tab 移到按鈕上，按 Enter 或空白鍵觸發。', '停用的按鈕，Tab 會直接跳過。載入中的按鈕 Tab 還停得下來，按 Enter 或空白鍵不會觸發，也不會傳到外層；載入中按下、載入結束才放開的 Enter 或空白鍵，也不會再觸發一次。停用但可點的按鈕還是停得下來，按 Enter 會跳出不能用的原因。'],
+    focus: [
+      '用鍵盤移過來時，外圍會出現焦點框，樣式跟 DS 其他元件共用同一套。',
+      '載入中焦點留在按鈕上，用鍵盤送出的人，載入結束後還在原處。同時設了 `disabled` 就是原生停用，焦點會掉到頁面最上面。Safari 用滑鼠點按鈕時，本來就不會把焦點放到按鈕上。',
+    ],
     screenReader: [
       '報讀軟體會念出按鈕上的文字，再告訴使用者這是按鈕。圖示不會念。',
       '快速鍵提示的框只給眼睛看，報讀軟體不念框，念的是 `shortcut` 的原字串，跟拆成框之前一樣。',
@@ -45,19 +48,21 @@ export const buttonSpec: ComponentSpec = {
       '一旦設了 `ariaLabel`，報讀軟體就只念它，按鈕上的文字和載入中的 `loadingText` 都不念。所以有文字的按鈕，除非文字單獨看不出意思，不然不用設。',
       '設了 `ariaPressed`，會念出現在是按下還是沒按下。`ariaCurrent` 只要不是 false，就會念出這是目前這一項。',
       '設了 `ariaHaspopup`，報讀軟體會念出按下這顆按鈕會打開選單；`ariaExpanded` 則念出選單現在是開著還是關著。',
-      '載入中又沒給 `loadingText` 時，畫面上只剩轉圈；這時如果也沒設 `ariaLabel`，報讀軟體就念不出名稱。',
+      '載入中沒給 `loadingText` 時，按鈕名稱跟載入前一樣：按鈕裡的字看不見，報讀軟體照念。給了 `loadingText`，名稱就換成它。',
+      '名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled` 時不填字。',
       '停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，報讀軟體不會念。',
     ],
     motion: ['載入轉圈跟 #spinner 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。'],
     touch: ['每個尺寸都比手機建議的觸控範圍小。iOS 建議 44 點、Android 建議 48 dp，按鈕最高的 L 也只有 40 px。'],
     aria: [
       '裡面用的是原生 `button` 元素，`type="button"`，所以放在表單裡也不會不小心送出表單。',
-      '停用和載入中用的是原生 `disabled`。停用但可點則改用 `aria-disabled="true"`，這樣焦點和點擊都還在。',
+      '停用用的是原生 `disabled`。載入中改用 `aria-disabled="true"` 加 `aria-busy="true"`，焦點才留得住；同時設了 `disabled` 時以原生 `disabled` 為準，加了 `clickableWhenDisabled` 也一樣。停用但可點用 `aria-disabled="true"`，這樣焦點和點擊都還在。',
+      '`loadingLabel` 的狀態文字是 `role="status"`，放在內層 button 外面，不算進按鈕名稱。',
       '`ariaLabel`、`ariaPressed`、`ariaCurrent`、`ariaHaspopup`、`ariaExpanded` 會分別變成內層 button 的 `aria-label`、`aria-pressed`、`aria-current`、`aria-haspopup`、`aria-expanded`，沒設就不會出現。',
     ],
   },
   dos: [
-    { text: '載入中記得給 `loadingText`，像「儲存中…」這樣。不然畫面上只剩一個轉圈，用報讀軟體的人根本不知道按鈕在忙什麼。' },
+    { text: '載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。', story: 'loading-keeps-focus' },
     { text: '按鈕暫時不能用、又想讓使用者知道原因，就打開 `clickableWhenDisabled`，再配一句 `disabledMessage`。按鈕一樣是灰的，但點下去會在上方跳出你寫的原因，總比讓人對著一顆沒反應的按鈕猛點好。' },
     { text: '想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。', story: 'full-width' },
     { text: '做成切換鈕（按一下開、再按一下關）時，用 `ariaPressed` 告訴報讀軟體現在是按下還是沒按下。如果按鈕代表清單裡「目前這一項」，改用 `ariaCurrent`。' },
@@ -67,6 +72,7 @@ export const buttonSpec: ComponentSpec = {
     { text: '只放圖示，卻沒給 `ariaLabel`。報讀軟體會念不出這顆按鈕叫什麼，開發模式下 console 也會警告你。這種按鈕通常直接用 #icon-btn 就好；真的要用按鈕的外觀，`ariaLabel` 一定要補上。' },
     { text: '在按鈕裡面再塞連結、按鈕或勾選框。用鍵盤或報讀軟體的人，沒辦法單獨操作裡面那一個。' },
     { text: '以為設了 `shortcut`，按快速鍵就會觸發。它只會在按鈕上顯示一段提示文字，真正的快速鍵要自己另外綁。' },
+    { text: '載入中另外把 `disabled` 綁成跟 `loading` 同一個條件。那樣會以停用為準，焦點照舊掉到頁面最上面，`loadingLabel` 也不念。' },
   ],
   customTables: [
     {
