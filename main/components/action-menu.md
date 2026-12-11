@@ -35,13 +35,13 @@
 
 ## 用法
 
-### Angular（v0.21.23）
+### Angular（v0.21.26）
 
 `app-action-menu`
 
 <ng-content> 直接放 app-menu-item 就是選單（要寫在同一個範本；ariaLabel 取名、選單的鍵盤與焦點規則）；選項還在載入時設 loading，載入中外框也是選單；篩選面板放 app-button、app-check-chip。點外面會發 (closeMenu)，由父層關閉
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.23/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

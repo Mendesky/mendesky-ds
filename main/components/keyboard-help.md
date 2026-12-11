@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.23）
+### Angular（v0.21.26）
 
 `app-keyboard-help`
 
 isOpen · shortcuts: ShortcutGroup[] · (close) · 內建搜尋篩選 · 基於 modal-shell 建構
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.23/components/?path=/docs/keyboard-help--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/keyboard-help--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.23）
+### Angular（v0.21.26）
 
 `app-process-modal`
 
 type: running|congratulation · message [isOpen] · (dismissed)
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.23/components/?path=/docs/process-modal--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/process-modal--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -40,6 +40,7 @@ type: running|congratulation · message [isOpen] · (dismissed)
 
 ### 網頁和 APP 都要做到
 
+- **動態**：打開時遮罩連同卡片淡入，0.3 秒。關閉時遮罩連同卡片淡出，卡片同時縮到 0.94 倍、往下移約 5.6 px（先縮放再位移，6 px 也跟著縮），0.25 秒後視窗拿掉。一開始關閉，視窗就點不到了，這時點下去會點到底下的頁面。使用者在系統裡開了「減少動態」時，開關都不播動畫：打開時直接出現；關閉時卡片停在原地，0.25 秒後直接不見，這段時間一樣點不到。
 - **動態**：congratulation 的 8 片彩帶一直來回晃動：往下 6 px、轉 20 度、變淡，1.8 秒一趟，只是裝飾。使用者在系統裡開了「減少動態」時不晃，停在原本畫的樣子。
 - **動態**：running 的轉圈跟 [Spinner](spinner.md) 一樣：0.8 秒轉一圈；開了「減少動態」改成 2.4 秒轉一圈。
 
