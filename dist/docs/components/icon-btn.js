@@ -18,7 +18,7 @@ export const iconBtnSpec = {
         },
         {
             type: 'info',
-            content: '按下去要等結果時（例如等後端產生 PDF），打開 `loading`，不要自己把轉圈放進按鈕。載入中時 #spinner 取代圖示，大小跟著 `size`：12 用 12 px；16- 與 16 用 16 px；24 與 32 用 24 px；36 與 48 用 36 px。放進按鈕的圖示比這個小時，用 `loadingSize` 指定轉圈大小，轉圈才不會比原本的圖示大。有文字標籤的外觀保留文字。',
+            content: '按下去要等結果時（例如等後端產生 PDF），打開 `loading`，不要自己把轉圈放進按鈕。載入中時 #spinner 取代圖示，大小跟著 `size`：12 用 12 px；16- 與 16 用 16 px；24 與 32 用 24 px；36 與 48 用 36 px。放進按鈕的圖示比這個小時，用 `loadingSize` 指定轉圈大小，轉圈才不會比原本的圖示大。',
         },
         {
             type: 'info',
@@ -33,7 +33,7 @@ export const iconBtnSpec = {
     ],
     states: [
         { name: '滑過、按下', description: '各外觀滑過、按下會換底色或圖示色。PrimaryFilled 滑過時底色變淺成 #287ea9、按下變深成 #0f4a67，圖示一直是白色，不用透明度淡化。' },
-        { name: '啟用', description: '設了 `active`。Normal、CardBtnPdSmall、Icon+Text 變成綠底白色圖示；其他外觀設了也不會變色。' },
+        { name: '啟用', description: '設了 `active`。Normal、CardBtnPdSmall 變成綠底白色圖示；其他外觀設了也不會變色。' },
         { name: '停用', description: '設了 `disabled`。整顆淡成一半（PrimaryFilled 淡到 40%），滑鼠移上去是禁止的游標，點了沒反應，滑過也不變色。' },
         { name: '載入中', description: '設了 `loading`，#spinner 取代圖示。按鈕不會變淡：停用時整顆按鈕淡成一半，轉圈的對比會掉到 3:1 以下。點了沒反應，點擊也不會傳到外層；滑過不變色。tooltip 照常顯示，可以把它改成「產生 PDF 中…」這類說明；tooltip 打開時換字，畫面上的 tooltip 會跟著換。' },
     ],
@@ -51,7 +51,7 @@ export const iconBtnSpec = {
         aria: ['載入中時內層按鈕加 `aria-busy="true"` 與 `aria-disabled="true"`，不加原生 `disabled`，焦點才留得住。同時設了 `disabled` 時，以 `disabled` 為準。', '`loadingLabel` 放在按鈕外面一個一直存在的 `role="status"` 區域裡，視覺上隱藏。放在按鈕裡面不行：按鈕裡的內容只會被當成按鈕名稱，不會被當成狀態念出。區域要一直存在，內容改變時報讀軟體才會念。'],
     },
     dos: [
-        { text: '可以切換開和關的按鈕（例如粗體）設 `toggle`，報讀軟體才會念出它現在按下了沒；只設 `active` 只有顏色變。外觀要選 Normal、CardBtnPdSmall 或 Icon+Text：只有這三種設了 `active` 會變色，其他外觀開和關看起來一樣。' },
+        { text: '可以切換開和關的按鈕（例如粗體）設 `toggle`，報讀軟體才會念出它現在按下了沒；只設 `active` 只有顏色變。外觀要選 Normal 或 CardBtnPdSmall：只有這兩種設了 `active` 會變色，其他外觀開和關看起來一樣。' },
     ],
     donts: [
         { text: '只設 `tooltip`，沒設 `ariaLabel`。tooltip 不會變成按鈕的名稱，圖示本身也不念，按鈕就沒有名稱，報讀軟體念不出它要做什麼；用鍵盤移過來的人也看不到 tooltip。兩個都設，用同一句話。' },
