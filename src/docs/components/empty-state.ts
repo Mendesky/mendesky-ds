@@ -33,7 +33,7 @@ export const emptyStateSpec: ComponentSpec = {
   ],
   customTables: [],
   anatomy: [
-    { name: '插圖', description: '空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動。' },
+    { name: '插圖', description: '空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動；系統開了「減少動態」時停住，見無障礙。' },
     { name: '文字', description: '空狀態才有。插圖下方的說明，內容是 message；message 是空字串時不顯示。顏色是 `--text/body`（#686868），白底對比 5.57:1，達到一般文字的 4.5:1；有插圖、只有文字（illustration 設為 false）兩種都一樣。' },
     { name: '圖示', description: '錯誤版本才有。24 px 的 `Alert-Info` 圖示，顏色是 `--icon/warning`（#c94848）。' },
     { name: '標題', description: '錯誤版本才有。寫哪一塊沒載入，字型 `noto-14-medium`，顏色 `--text/title`。' },
@@ -60,6 +60,9 @@ export const emptyStateSpec: ComponentSpec = {
       '錯誤版本是狀態訊息：標題或說明改變時，報讀軟體念完目前的內容才念，不打斷使用者。',
       '錯誤版本跟文字一起出現的那一刻，有些報讀軟體不會念，各家做法不同。使用者移到區塊時一定念得到標題和說明。',
       '圖示只是裝飾，不念。',
+    ],
+    motion: [
+      '插圖的放大鏡左右各擺 7 度，3.2 秒一個來回，一直重複，只是裝飾。使用者在系統裡開了「減少動態」時不擺動，停在原本畫的姿勢（不旋轉）。',
     ],
     aria: [
       '錯誤版本的外層是 role="status"，空狀態不設角色。',

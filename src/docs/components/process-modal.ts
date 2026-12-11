@@ -15,6 +15,12 @@ export const processModalSpec: ComponentSpec = {
       content: 'running 的訊息放在 `role="status"` 的區域裡，報讀軟體會念出訊息（預設「執行中請稍候」）。這個區域一直存在，視窗打開時才填入訊息：區域跟視窗一起出現的話，有些報讀軟體不會念。左側的 #spinner 是裝飾用，不另外念。',
     },
   ],
+  a11y: {
+    motion: [
+      'congratulation 的 8 片彩帶一直來回晃動：往下 6 px、轉 20 度、變淡，1.8 秒一趟，只是裝飾。使用者在系統裡開了「減少動態」時不晃，停在原本畫的樣子。',
+      'running 的轉圈跟 #spinner 一樣：0.8 秒轉一圈；開了「減少動態」改成 2.4 秒轉一圈。',
+    ],
+  },
   customTables: [
     {
       title: '外觀規格',
