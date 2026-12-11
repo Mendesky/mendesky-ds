@@ -6,13 +6,13 @@ Kanban 欄位縮略導覽。
 
 ## 用法
 
-### Angular（v0.21.19）
+### Angular（v0.21.21）
 
 `app-kanban-minimap`
 
 columns: MinimapColumn[] · boardContainer: HTMLElement
 
-[在範例網站看全部 2 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/kanban-minimap--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 2 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.21/components/?path=/docs/kanban-minimap--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

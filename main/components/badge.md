@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.19）
+### Angular（v0.21.21）
 
 `app-badge`
 
 [count] [max] variant: auto|dot · overflow: plus|dot · ariaLabel
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/badge--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.21/components/?path=/docs/badge--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

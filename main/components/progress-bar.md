@@ -23,13 +23,13 @@
 
 ## 用法
 
-### Angular（v0.21.19）
+### Angular（v0.21.21）
 
 `app-progress-bar`
 
 [value] [max] · ariaLabel · size: M|S
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.19/components/?path=/docs/progress-bar--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.21/components/?path=/docs/progress-bar--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
