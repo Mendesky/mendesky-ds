@@ -14,7 +14,7 @@ export const dialogSpec = {
     states: [
         { name: '打開', description: '`isOpen` 設成 true。遮罩和卡片在 0.3 秒內淡入，卡片同時從下方 12 px 往上、從 96% 放大到原尺寸。' },
         { name: '關閉', description: '`isOpen` 設成 false。卡片在 0.25 秒內淡出、往下 8 px，遮罩一起淡出，結束後才從畫面移除。' },
-        { name: '讀取中', description: '`loading` 設成 true。確認鈕的文字和圖示換成轉圈，按鈕停用，點了不送出；取消鈕照常可按，Esc 也照常有作用。' },
+        { name: '讀取中', description: '`loading` 設成 true。確認鈕畫面上只剩轉圈，點擊、Enter、空白鍵都不送出 `confirm`；焦點和名稱都留著。取消鈕照常可按，Esc 也照常有作用。' },
     ],
     a11y: {
         keyboard: [
@@ -24,14 +24,18 @@ export const dialogSpec = {
         focus: [
             '打開時焦點移到對話框的第一顆按鈕：有取消鈕就是取消鈕，沒有就是確認鈕。',
             '關閉後焦點回到打開前的元素。那個元素已經不在頁面上時（例如刪除確認把那一列刪掉了），焦點會掉到頁面最上面，鍵盤使用者要從頭找回來。',
-            '讀取中的確認鈕是真的停用：焦點原本在確認鈕上的話，會掉到頁面最上面。',
+            '讀取中焦點原本在確認鈕上的話，會留在確認鈕上。',
         ],
         screenReader: [
             '對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。',
-            '讀取中的確認鈕沒有名稱：文字被拿掉，轉圈不念。',
+            '讀取中確認鈕的名稱還是 `confirmText`：字收成看不見，報讀照念，轉圈不念。名稱不會主動被念出來。',
+            '要讓報讀軟體念出在等什麼，設 `loadingLabel`：讀取中念出它，讀取結束清空。沒設，讀取中不會主動念任何話。',
             '標題列的圖示不念：驚嘆號、i 都只給眼睛看。`header`、`content` 也沒連到卡片（見第一條），進入對話框時不會自動念出來，使用者要自己往下讀才聽得到。',
         ],
-        aria: ['卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。'],
+        aria: [
+            '卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。',
+            '`loadingLabel` 原樣傳給確認鈕，跟 #button 的 `loadingLabel` 一樣：設了才在確認鈕旁放一個看不見的 `role="status"`，沒設就不放。它在卡片裡面，aria-modal 打開時報讀軟體也念得到。',
+        ],
     },
     dos: [
         { text: '在 `cancel` 和 `confirm` 裡把 `isOpen` 設回 false。對話框自己不會關：按按鈕、按 Esc 都只送出事件。' },
@@ -40,6 +44,7 @@ export const dialogSpec = {
     donts: [
         { text: '`showCancel` 設成 false 時只接 `confirm`。按 Esc 仍會送出 `cancel`，沒接的話 Esc 關不掉對話框。' },
         { text: '標題寫太長。標題不換行，超出卡片的部分會被切掉；長的說明放 `content`。' },
+        { text: '`loadingLabel` 跟著 `loading` 一起設。報讀軟體只念已經在畫面上的區域裡新出現的字：打開時就是讀取中、兩個同時設，或讀取中換 `propClass`（確認鈕會重新建立），第一次常常不會念。一開始就設好。' },
     ],
     customTables: [
         {
