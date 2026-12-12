@@ -32,9 +32,9 @@
 
 ### 可以這樣做
 
-- 載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/iframe.html?id=button--loading-keeps-focus&viewMode=story)）
+- 載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.31/components/iframe.html?id=button--loading-keeps-focus&viewMode=story)）
 - 按鈕暫時不能用、又想讓使用者知道原因，就打開 `clickableWhenDisabled`，再配一句 `disabledMessage`。按鈕一樣是灰的，但點下去會在上方跳出你寫的原因，總比讓人對著一顆沒反應的按鈕猛點好。
-- 想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/iframe.html?id=button--full-width&viewMode=story)）
+- 想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.31/components/iframe.html?id=button--full-width&viewMode=story)）
 - 做成切換鈕（按一下開、再按一下關）時，用 `ariaPressed` 告訴報讀軟體現在是按下還是沒按下。如果按鈕代表清單裡「目前這一項」，改用 `ariaCurrent`。
 - 按鈕會打開放了 [Menu Item](menu-item.md) 的選單時，`ariaHaspopup` 設成 `menu`，`ariaExpanded` 跟著選單開關設成 true 或 false。這樣報讀軟體才知道按下去會跳出選單；在 Safari 上，選單關掉後也是靠 `ariaHaspopup` 和 `ariaExpanded` 一起認出這顆按鈕、把焦點還給它，少一個就認不出來。
 
@@ -47,13 +47,13 @@
 
 ## 用法
 
-### Angular（v0.21.29）
+### Angular（v0.21.31）
 
 `app-button`
 
 variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|neutral · size: XXS|XS|S|M|L · leftIcon/rightIcon · [disabled] [fullWidth] [loading] loadingText loadingLabel · [clickableWhenDisabled] [disabledMessage] · ariaLabel [ariaPressed] [ariaCurrent] · ariaHaspopup [ariaExpanded] · (btnClick) (disabledClick)
 
-[在範例網站看全部 27 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 27 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.31/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -67,12 +67,12 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 | `rightIcon` | `string` |  | 右側 icon 名稱 |
 | `disabled` | `boolean` | `false` | 禁用狀態 |
 | `fullWidth` | `boolean` | `false` | 撐滿父容器寬度 |
-| `loading` | `boolean` | `false` | 處理中狀態；按鈕換成灰底 #e7e7e7、#686868 字（字與轉圈另疊 85% 透明度，畫面上約 #7b7b7b、對比 3.42:1；處理中算暫時不能用，WCAG 1.4.3 不要求 4.5:1），app-spinner 取代 icon（XXS、XS、S 12px；M 16px；L 24px）。點擊、Enter、Space 都不送 btnClick；點擊不冒泡（寫在 app-button 上的 (click) 與 document 層的「點外面就關」都收不到），Enter、Space 的 keydown 也不往外層傳；處理中按下、處理結束時還按著的 Enter 連發與 Space 放開也不送；滑過、按下不換色。焦點留在按鈕上（不設原生 disabled，改用 aria-disabled="true"、aria-busy="true"），用鍵盤送出的人處理結束後還在原處（Safari 用滑鼠點按鈕時本來就不會把焦點放到按鈕上）。處理中不要另外把 disabled 綁成同一個條件（例如 [disabled]="saving" [loading]="saving"），那樣會以 disabled 為準、焦點照舊掉走。沒設 loadingText 時，按鈕裡的字（文字、投影內容、標籤、說明、快捷鍵）都收成看不見、報讀照念，按鈕名稱跟處理前一樣。強制色彩下字、框線、轉圈是系統的停用色（GrayText），跟原生停用一樣。同時設了 disabled 時以 disabled 為準：原生停用（焦點照舊會掉走，loadingLabel 不念），設了 clickableWhenDisabled 也一樣；外觀是同一個灰底，名稱照上一句保留。要讓報讀軟體念出在等什麼，設 loadingLabel |
+| `loading` | `boolean` | `false` | 處理中狀態；按鈕換成灰底 #e7e7e7、#686868 字（字與轉圈另疊 85% 透明度，畫面上約 #7b7b7b、對比 3.42:1；處理中算暫時不能用，WCAG 1.4.3 不要求 4.5:1），app-spinner 取代 icon（XXS、XS、S 12px；M 16px；L 24px）。點擊、Enter、Space 都不送 btnClick；點擊不冒泡（寫在 app-button 上的 (click) 與 document 層的「點外面就關」都收不到），Enter、Space 的 keydown 也不往外層傳；處理中按下、處理結束時還按著的 Enter 連發與 Space 放開也不送；滑過、按下不換色。焦點留在按鈕上（不設原生 disabled，改用 aria-disabled="true"、aria-busy="true"），用鍵盤送出的人處理結束後還在原處（Safari 用滑鼠點按鈕時本來就不會把焦點放到按鈕上）。處理中不要另外把 disabled 綁成同一個條件（例如 [disabled]="saving" [loading]="saving"），那樣會以 disabled 為準、焦點照舊掉走。沒設 loadingText 時，按鈕裡的字（文字、投影內容、標籤、說明、快捷鍵）都收成看不見、報讀照念，按鈕名稱跟處理前一樣。強制色彩下字、框線、轉圈是系統的停用色（GrayText），跟原生停用一樣。同時設了 disabled 時以 disabled 為準：原生停用（焦點照舊會掉走，loadingLabel 不念），設了 clickableWhenDisabled 也一樣；外觀是同一個灰底；名稱跟沒停用時一樣：沒設 loadingText 時保留原名稱，設了就是 loadingText。要讓報讀軟體念出在等什麼，設 loadingLabel |
 | `loadingText` | `string` | `''` | loading=true 時顯示的替換文字（選填）。它換掉按鈕上的字，等於換按鈕名稱，報讀軟體不會主動念；要念出來用 loadingLabel |
 | `loadingLabel` | `string` | `''` | 處理中念給報讀軟體聽的話（例：「送出中」）。設了就在按鈕外面放一個一直存在、看不見的 role="status"，處理中填字、結束清空；同時設了 disabled 時不填。沒設就不放，處理中不會主動念任何話。loadingLabel 一開始就設好、不要跟著 loading 一起切換：報讀軟體只念已經在畫面上的區域裡新出現的字，按鈕一出現就是處理中、或 loadingLabel 跟 loading 同時設時，第一次常常不會念 |
 | `description` | `string` | `''` | 雙行模式：名稱下方的說明文字。有值時 height:auto、文字靠左。選單裡的選項改用 app-menu-item 的 description |
 | `shortcut` | `string` | `''` | 鍵盤快速鍵提示（e.g. "⌘K"、"Ctrl+Shift+P"），顯示在按鈕右側，每個鍵一個框。有「+」用「+」拆，拆出空的一段時整段一框（"Ctrl++" 是一框）；沒有「+」時 ⌘ ⇧ ⌥ ⌃ 各自一框，其餘合成一框；其他字串整段一框。XXS 放不下框，直接顯示原字串。框只給眼睛看，報讀念原字串。只顯示提示，不綁定快速鍵行為；不傳或傳空字串就不顯示。選單裡的選項要用 app-menu-item，它沒有這個設定。 |
-| `clickableWhenDisabled` | `boolean` | `false` | true 時改用 aria-disabled 取代原生 disabled，讓點擊事件仍可穿透。適用於「需顯示 disabled 原因」的主動作按鈕。 |
+| `clickableWhenDisabled` | `boolean` | `false` | true 時改用 aria-disabled 取代原生 disabled，讓點擊事件仍可穿透。適用於「需顯示 disabled 原因」的主動作按鈕。處理中（loading）時例外：還是原生停用，點擊收不到、(disabledClick) 不觸發，焦點也會掉走。 |
 | `disabledMessage` | `string \| string[]` | `[]` | clickableWhenDisabled=true 且 disabled=true 時，點擊按鈕上方顯示的 tooltip 訊息。單條傳 string，多條傳 string[]（以 bullet list 呈現）。 |
 | `ariaLabel` | `string` | `''` | 報讀軟體念的名稱，套在內層 button 的 aria-label。只有圖示、沒有文字時必填；沒填時開發模式會在 console 警告。 |
 | `ariaPressed` | `boolean \| null` | `null` | 切換鈕的按下／未按下狀態，套在內層 button 的 aria-pressed。null 表示不是切換鈕，不輸出。 |
@@ -80,7 +80,7 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 | `ariaHaspopup` | `ButtonAriaHaspopup \| null` | `null` | 這顆按鈕會打開選單，套在內層 button 的 aria-haspopup。目前只接受 'menu'，用在打開放了 app-menu-item 的 app-action-menu 的按鈕；null 不輸出。Safari 關閉選單後，要同時有它和 ariaExpanded 才認得出觸發鈕、把焦點還給它。 |
 | `ariaExpanded` | `boolean \| null` | `null` | 選單現在開著沒，套在內層 button 的 aria-expanded。綁選單的開關狀態，true／false 照實輸出；null 不輸出。 |
 | `(btnClick)` | `EventEmitter` |  | 正常點擊事件輸出 |
-| `(disabledClick)` | `EventEmitter` |  | clickableWhenDisabled=true 且 disabled=true 時，點擊觸發。父層監聽後可執行 scroll 到第一個欄位錯誤等操作。 |
+| `(disabledClick)` | `EventEmitter` |  | clickableWhenDisabled=true 且 disabled=true 時，點擊觸發。父層監聽後可執行 scroll 到第一個欄位錯誤等操作。處理中（loading）時不觸發：那時按鈕是原生停用。 |
 | `leftLabel` | `BtnLabelConfig \| null` | `null` | leftIcon 之後、文字之前的 app-label；null 為不顯示。格式 { text, color, size? } |
 | `centerLabel` | `BtnLabelConfig \| null` | `null` | leftLabel 之後、文字之前的第二個 app-label；null 為不顯示 |
 | `rightLabel` | `BtnLabelConfig \| null` | `null` | 文字之後、rightIcon 之前的 app-label；null 為不顯示 |

@@ -32,13 +32,13 @@
 
 ## 用法
 
-### Angular（v0.21.29）
+### Angular（v0.21.31）
 
 `app-icon-btn`
 
 size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|Modal|SectionBtn|Drag|Block|Block-Transparent|PrimaryFilled · [active] [toggle] [disabled] [loading] loadingSize loadingLabel tooltip tooltipPos · ariaLabel · ariaHaspopup [ariaExpanded] · (btnClick)
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.31/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -49,7 +49,7 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 | `active` | `boolean` |  | 啟用/高亮狀態（Normal / CardBtnPdSmall 轉綠） |
 | `toggle` | `boolean` | `false` | 切換按鈕模式；啟用後輸出 aria-pressed（隨 active 同步 true/false）。用於格式化、filter on/off 等可切換開關。 |
 | `disabled` | `boolean` |  | 禁用狀態（opacity 0.5，cursor not-allowed）。同時設了 loading 時以 disabled 為準 |
-| `loading` | `boolean` | `false` | 載入中：轉圈取代圖示，點了不送出，click 也不會傳到外層。不加原生 disabled（焦點留在按鈕上），改輸出 aria-busy 與 aria-disabled；不淡化 |
+| `loading` | `boolean` | `false` | 載入中：轉圈取代圖示，點了不送出，click 也不會傳到外層。Enter、Space 也不送出，keydown 不往外層傳；載入中按下、載入結束時還按著的 Enter 連發與 Space 放開也不送（焦點離開按鈕就重新計算）。不加原生 disabled（焦點留在按鈕上），改輸出 aria-busy 與 aria-disabled；不淡化。同時設了 disabled 時以 disabled 為準（原生停用，收不到按鍵） |
 | `loadingSize` | `'12' \| '16' \| '24' \| '36' \| null` | `null` | 轉圈大小；null＝跟 size 走（12→12、16-／16→16、24／32→24、36／48→36）。投影的圖示比 size 小時，指定成圖示的大小 |
 | `loadingLabel` | `string` | `''` | 載入中念給報讀軟體聽的話（例：「產生 PDF 中…」）。設了就在按鈕外面放一個一直存在、看不見的 role="status"，載入中填字、結束清空。只換 tooltip 報讀軟體不會念 |
 | `ariaLabel` | `string` |  | 無障礙標籤，建議每顆按鈕都設定 |
@@ -103,7 +103,7 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 
 ### 網頁和 APP 都要做到
 
-- **鍵盤**：載入中按 Enter 或空白鍵不會觸發。
+- **鍵盤**：載入中按 Enter 或空白鍵不會觸發。載入中按下的那一下（keydown）不會傳到外層，放開（keyup）照樣會傳到外層。載入中按下、載入結束才放開的 Enter 或空白鍵，連發和放開都不會再觸發一次，但照樣會傳到外層。
 - **焦點**：載入中焦點留在按鈕上。如果改用停用，焦點所在的按鈕一停用，焦點就會掉到頁面最上面，鍵盤使用者要從頭找回來。
 - **焦點**：用鍵盤移到按鈕上，提示不會出現。
 - **報讀軟體**：載入中會念出按鈕名稱，再念「忙碌中」「無法使用」。轉圈是裝飾用，不另外念。

@@ -6,7 +6,7 @@
 
 ## 部位
 
-1. **插圖**：空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動；系統開了「減少動態」時停住，見無障礙。
+1. **插圖**：空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動；paused 設為「暫停」時停住，系統開了「減少動態」時也停住，見無障礙。
 2. **文字**：空狀態才有。插圖下方的說明，內容是 message；message 是空字串時不顯示。顏色是 `--text/body`（#686868），白底對比 5.57:1，達到一般文字的 4.5:1；有插圖、只有文字（illustration 設為 false）兩種都一樣。
 3. **圖示**：錯誤版本才有。24 px 的 `Alert-Info` 圖示，顏色是 `--icon/warning`（#c94848）。
 4. **標題**：錯誤版本才有。寫哪一塊沒載入，字型 `noto-14-medium`，顏色 `--text/title`。
@@ -40,13 +40,13 @@
 
 ## 用法
 
-### Angular（v0.21.29）
+### Angular（v0.21.31）
 
 `app-empty-state`
 
-variant（empty／error）· message · [illustration]（false＝只有文字）· title · description · retryText · retrying · (retry) · ng-content default slot（投影 CTA 按鈕或自訂內容）
+variant（empty／error）· message · [illustration]（false＝只有文字）· [paused]（放大鏡停住）· title · description · retryText · retrying · (retry) · ng-content default slot（投影 CTA 按鈕或自訂內容）
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.31/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -55,6 +55,7 @@ variant（empty／error）· message · [illustration]（false＝只有文字）
 | `variant` | `'empty' \| 'error'` | `'empty'` | empty 顯示插圖與 message；error 是內容讀取失敗，改顯示紅色圖示、標題、說明與重試鈕 |
 | `message` | `string` | `'目前無資料'` | 插圖下方文字，顏色 --text/body（白底 5.57:1），有插圖、只有文字都一樣；空字串時不顯示。只有 empty 版本顯示 |
 | `illustration` | `boolean` | `true` | empty 版本是否顯示插圖。放不下插圖的小區塊（選單、彈窗裡的清單）設 false，只留一行 message。error 版本不受影響。靜態寫 illustration="false" 也算 false |
+| `paused` | `boolean` | `false` | true 時插圖的放大鏡停在當下的位置，改回 false 從那裡接著擺。給使用端在需要畫面靜止時用，例如使用者正在旁邊的輸入框打字。系統設定要求減少動態時，不論這個值，放大鏡都不擺動。error 版本與 illustration=false 沒有放大鏡，這個值沒有作用。靜態寫 paused 也算 true |
 | `title` | `string` | `'載入失敗'` | error 版本的標題：寫哪一塊沒載入 |
 | `description` | `string` | `''` | error 版本的說明：寫下一步；空字串時不顯示 |
 | `retryText` | `string` | `'重試'` | error 版本重試鈕的文字 |
@@ -140,6 +141,7 @@ variant（empty／error）· message · [illustration]（false＝只有文字）
 - **報讀軟體**：重試中，重試鈕的名稱換成「重試中」。
 - **報讀軟體**：圖示只是裝飾，不念。
 - **動態**：插圖的放大鏡左右各擺 7 度，3.2 秒一個來回，一直重複，只是裝飾。使用者在系統裡開了「減少動態」時不擺動，停在原本畫的姿勢（不旋轉）。
+- **動態**：paused 設為「暫停」時，放大鏡停在當下的位置，改回來後從那裡接著擺，擺幅和速度不變；一建立就是暫停時，停在原本畫的姿勢。開了「減少動態」時，不論 paused 怎麼設，放大鏡都不擺動。
 
 ### 網頁專屬
 
@@ -150,6 +152,7 @@ variant（empty／error）· message · [illustration]（false＝只有文字）
 
 - 可以放入任意自訂內容（按鈕、含 inline CTA 的訊息段落等）。兩種版本都可以放，放入的內容顯示在最下方。
 - 選單、彈窗裡的清單這類放不下插圖的小區塊，把 illustration 設為 false，只留一行 message。錯誤版本不受這個設定影響。
+- 需要畫面靜止時（例如使用者正在旁邊的輸入框打字），把 paused 設為「暫停」：放大鏡停在當下的位置，改回來後從那裡接著擺。一建立就是暫停時，放大鏡停在原本畫的姿勢（不旋轉），跟減少動態時一樣。錯誤版本和只有文字（illustration 設為 false）沒有放大鏡，paused 沒有作用。
 - 錯誤版本不顯示插圖和 message，改顯示紅色圖示、標題（title）、說明（description）和重試鈕。title 預設是「載入失敗」，description 預設不顯示，重試鈕的文字（retryText）預設是「重試」。
 - 重試鈕只在使用端接了 retry 事件時才出現。重讀也不會成功的地方不要接，畫面就不會出現按了沒用的按鈕。
 - retrying 設為「正在重試」時，重試鈕顯示載入圈和「重試中」，再按也不會送出 retry。區塊維持錯誤版本，不換回骨架或載入畫面。

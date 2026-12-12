@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.29）
+### Angular（v0.21.31）
 
 `app-process-toast`
 
 type: success|error|loading · message [duration] · size: S|M · action?: {label,onClick} · (dismissed)
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.31/components/?path=/docs/process-toast--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
