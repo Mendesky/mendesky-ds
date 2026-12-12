@@ -32,20 +32,20 @@
 
 ## 用法
 
-### Angular（v0.21.26）
+### Angular（v0.21.29）
 
 `app-icon-btn`
 
 size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|Modal|SectionBtn|Drag|Block|Block-Transparent|PrimaryFilled · [active] [toggle] [disabled] [loading] loadingSize loadingLabel tooltip tooltipPos · ariaLabel · ariaHaspopup [ariaExpanded] · (btnClick)
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
 | `size` | `IconBtnSize` |  | '12' \| '16-' \| '16' \| '24' \| '32' \| '36' \| '48'（對應 icon px）。'12' 是 24×24，給 PrimaryFilled 用 |
-| `propClass` | `IconBtnClass` | `'Normal'` | Normal \| Warning \| CardBtn \| CardBtnPdSmall \| Modal \| SectionBtn \| Drag \| Block \| Block-Transparent \| PrimaryFilled。PrimaryFilled 是深藍底 #1a6489 配白色圖示、圓角方形，給頁面主要的新增入口，搭配 size="12"；滑過底色變淺成 #287ea9、按下變深成 #0f4a67（跟 app-button 的 filled primary 同色），停用 40% 不透明；外觀同全域 .app-action-cta-btn。Normal、CardBtnPdSmall 滑過變藍 #287ea9、按下 #1a6489、選取中（active）綠 #538227，圖示都是白色。選取中再滑過或按下：Normal 變深綠 #446b20；CardBtnPdSmall 變成跟沒選取一樣的 #287ea9、#1a6489。Warning 滑過 #a53b3b、按下 #812e2e；CardBtn 按下 #bebebe 配 #535353 圖示。放在白底頁面上（Modal 放在深色底上），每種外觀平常、滑過、按下、選取中的圖示對比都至少 3:1。**沒有 Floating**（2026-08-18 撤除）：DS 外部化成 @mendesky/ds-angular 後該 variant 不存在。要「浮在 backdrop 上的白底圓鈕」請用 SectionBtn（size=24 剛好 44×44、透明底），白底圓形與落影由消費端的 wrapper 出（外包一層白底圓形容器並加落影）。 |
+| `propClass` | `IconBtnClass` | `'Normal'` | Normal \| Warning \| CardBtn \| CardBtnPdSmall \| Modal \| SectionBtn \| Drag \| Block \| Block-Transparent \| PrimaryFilled。PrimaryFilled 是深藍底 #1a6489 配白色圖示、圓角方形，給頁面主要的新增入口，搭配 size="12"；滑過底色變淺成 #287ea9、按下變深成 #0f4a67（跟 app-button 的 filled primary 同色），停用 40% 不透明；外觀同全域 .app-action-cta-btn。Normal、CardBtnPdSmall 滑過變藍 #287ea9、按下 #1a6489、選取中（active）綠 #538227，圖示都是白色。選取中再用滑鼠滑過或按下：Normal 變深綠 #446b20；CardBtnPdSmall 變成跟沒選取一樣的 #287ea9、#1a6489。選取中用鍵盤按住空白鍵（滑鼠不在按鈕上）時，兩種都是按下的藍 #1a6489。Warning 滑過 #a53b3b、按下 #812e2e；CardBtn 按下 #bebebe 配 #535353 圖示。放在白底頁面上（Modal 放在深色底上），每種外觀平常、滑過、按下、選取中的圖示對比都至少 3:1。Modal 的前提是使用端把圖示設成白色（範例在 #1c1c2e 上是 16.73:1）；沿用預設的灰 #686868 時，平常只有 3.00:1，滑過 1.88:1、按下 1.11:1。**沒有 Floating**（2026-08-18 撤除）：DS 外部化成 @mendesky/ds-angular 後該 variant 不存在。要「浮在 backdrop 上的白底圓鈕」請用 SectionBtn（size=24 剛好 44×44、透明底），白底圓形與落影由消費端的 wrapper 出（外包一層白底圓形容器並加落影）。 |
 | `active` | `boolean` |  | 啟用/高亮狀態（Normal / CardBtnPdSmall 轉綠） |
 | `toggle` | `boolean` | `false` | 切換按鈕模式；啟用後輸出 aria-pressed（隨 active 同步 true/false）。用於格式化、filter on/off 等可切換開關。 |
 | `disabled` | `boolean` |  | 禁用狀態（opacity 0.5，cursor not-allowed）。同時設了 loading 時以 disabled 為準 |
@@ -113,7 +113,7 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 ### 網頁專屬
 
 - **ARIA 與 HTML 語意**：載入中時內層按鈕加 `aria-busy="true"` 與 `aria-disabled="true"`，不加原生 `disabled`，焦點才留得住。同時設了 `disabled` 時，以 `disabled` 為準。
-- **ARIA 與 HTML 語意**：`loadingLabel` 放在按鈕外面一個一直存在的 `role="status"` 區域裡，視覺上隱藏。放在按鈕裡面不行：按鈕裡的內容只會被當成按鈕名稱，不會被當成狀態念出。區域要一直存在，內容改變時報讀軟體才會念。
+- **ARIA 與 HTML 語意**：設了 `loadingLabel` 才在按鈕外面放一個 `role="status"` 區域，視覺上隱藏；沒設就不放。放了之後區域一直留著，載入中填字、結束清空，內容改變時報讀軟體才會念。放在按鈕裡面不行：按鈕裡的內容只會被當成按鈕名稱，不會被當成狀態念出。
 
 ## 注意事項
 

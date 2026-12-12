@@ -18,7 +18,7 @@
 | --- | --- |
 | 打開 | `isOpen` 設成 true。遮罩和卡片在 0.3 秒內淡入，卡片同時從下方 12 px 往上、從 96% 放大到原尺寸。 |
 | 關閉 | `isOpen` 設成 false。卡片在 0.25 秒內淡出、往下 8 px，遮罩一起淡出，結束後才從畫面移除。 |
-| 讀取中 | `loading` 設成 true。確認鈕的文字和圖示換成轉圈，按鈕停用，點了不送出；取消鈕照常可按，Esc 也照常有作用。 |
+| 讀取中 | `loading` 設成 true。確認鈕畫面上只剩轉圈，點擊、Enter、空白鍵都不送出 `confirm`；焦點和名稱都留著。取消鈕照常可按，Esc 也照常有作用。 |
 
 ## 可以這樣做、不要這樣做
 
@@ -31,16 +31,17 @@
 
 - `showCancel` 設成 false 時只接 `confirm`。按 Esc 仍會送出 `cancel`，沒接的話 Esc 關不掉對話框。
 - 標題寫太長。標題不換行，超出卡片的部分會被切掉；長的說明放 `content`。
+- `loadingLabel` 跟著 `loading` 一起設。報讀軟體只念已經在畫面上的區域裡新出現的字：打開時就是讀取中、兩個同時設，或讀取中換 `propClass`（確認鈕會重新建立），第一次常常不會念。一開始就設好。
 
 ## 用法
 
-### Angular（v0.21.26）
+### Angular（v0.21.29）
 
 `app-dialog`
 
-[isOpen] header content propClass: Warning|Normal confirmText confirmIcon showCancel cancelText loading · (cancel) (confirm)
+[isOpen] header content propClass: Warning|Normal confirmText confirmIcon showCancel cancelText loading loadingLabel · (cancel) (confirm)
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -54,7 +55,8 @@
 | `confirmIcon` | `string` | `'Trash-Del'` | Warning 按鈕的 leftIcon。預設垃圾桶供刪除類使用；告知型/非刪除確認 dialog 傳 "" 移除圖示（紅色仍保留） |
 | `showCancel` | `boolean` | `true` | 是否顯示取消（次要）按鈕；設為 false 可做單按鈕 alert 模式 |
 | `cancelText` | `string` | `'取消並關閉'` | 取消（次要）按鈕文字。預設「取消並關閉」維持既有外觀；可依情境覆寫（如 wizard 取消新建確認改「繼續新建」） |
-| `loading` | `boolean` | `false` | 確認按鈕顯示 loading spinner（API 飛行中），同時 disabled；取消按鈕不受影響 |
+| `loading` | `boolean` | `false` | 確認按鈕顯示 loading spinner（API 飛行中），不能按：點擊、Enter、Space 都不送 (confirm)。焦點在確認鈕上的話會留在原處（不是原生 disabled，改用 aria-disabled、aria-busy），名稱還是 confirmText；取消按鈕不受影響。要讓報讀軟體念出在等什麼，設 loadingLabel |
+| `loadingLabel` | `string` | `''` | 讀取中念給報讀軟體聽的話（例：「處理中」），原樣傳給確認鈕（同 app-button 的 loadingLabel）。設了就在確認鈕旁放一個一直存在、看不見的 role="status"，在卡片裡面（aria-modal 打開時報讀軟體也念得到）；讀取中填字、結束清空。沒設就不放，讀取中不會主動念任何話。一開始就設好、不要跟著 loading 一起切換：報讀軟體只念已經在畫面上的區域裡新出現的字，打開時已經是讀取中、loadingLabel 跟 loading 同時設，或讀取中換 propClass（確認鈕會重新建立），第一次常常不會念。淡出期間跟標題、內文一樣停在關閉當下的值 |
 | `(cancel)` | `EventEmitter<void>` |  | 取消/關閉事件（取消鈕、Esc）。淡出期間不送出 |
 | `(confirm)` | `EventEmitter<void>` |  | 確認事件。淡出期間不送出 |
 
@@ -152,14 +154,16 @@ isOpen header content propClass: Warning|Normal confirmText confirmIcon showCanc
 - **鍵盤**：Tab、Shift+Tab 只在對話框裡循環，不會跑到後面的頁面。
 - **焦點**：打開時焦點移到對話框的第一顆按鈕：有取消鈕就是取消鈕，沒有就是確認鈕。
 - **焦點**：關閉後焦點回到打開前的元素。那個元素已經不在頁面上時（例如刪除確認把那一列刪掉了），焦點會掉到頁面最上面，鍵盤使用者要從頭找回來。
-- **焦點**：讀取中的確認鈕是真的停用：焦點原本在確認鈕上的話，會掉到頁面最上面。
+- **焦點**：讀取中焦點原本在確認鈕上的話，會留在確認鈕上。
 - **報讀軟體**：對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。
-- **報讀軟體**：讀取中的確認鈕沒有名稱：文字被拿掉，轉圈不念。
+- **報讀軟體**：讀取中確認鈕的名稱還是 `confirmText`：字收成看不見，報讀照念，轉圈不念。名稱不會主動被念出來。
+- **報讀軟體**：要讓報讀軟體念出在等什麼，設 `loadingLabel`：讀取中念出它，讀取結束清空。沒設，讀取中不會主動念任何話。
 - **報讀軟體**：標題列的圖示不念：驚嘆號、i 都只給眼睛看。`header`、`content` 也沒連到卡片（見第一條），進入對話框時不會自動念出來，使用者要自己往下讀才聽得到。
 
 ### 網頁專屬
 
 - **ARIA 與 HTML 語意**：卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。
+- **ARIA 與 HTML 語意**：`loadingLabel` 原樣傳給確認鈕，跟 [Button](button.md) 的 `loadingLabel` 一樣：設了才在確認鈕旁放一個看不見的 `role="status"`，沒設就不放。它在卡片裡面，aria-modal 打開時報讀軟體也念得到。
 
 ## 對照表
 

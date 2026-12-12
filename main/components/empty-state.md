@@ -40,13 +40,13 @@
 
 ## 用法
 
-### Angular（v0.21.26）
+### Angular（v0.21.29）
 
 `app-empty-state`
 
 variant（empty／error）· message · [illustration]（false＝只有文字）· title · description · retryText · retrying · (retry) · ng-content default slot（投影 CTA 按鈕或自訂內容）
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -133,17 +133,17 @@ variant（empty／error）· message · [illustration]（false＝只有文字）
 
 - **鍵盤**：Enter 或空白鍵：按重試鈕。
 - **焦點**：錯誤版本出現時，焦點不自動移過去：使用者可能正在操作別的區塊。
-- **焦點**：重試中，重試鈕暫時不能按，接不住焦點。焦點原本在重試鈕上時，移到錯誤區塊本身，不掉出區塊。重試失敗、按鈕恢復時，焦點還停在錯誤區塊上的話，移回重試鈕，使用者再按一次 Enter 就能再試。
+- **焦點**：重試中，焦點原本在重試鈕上時，留在重試鈕上；重試失敗、按鈕恢復後，使用者再按一次 Enter 就能再試。焦點在別處時，元件不會把焦點搬過來。
 - **焦點**：重試成功、錯誤版本被換成正常內容時，元件管不到焦點。焦點原本在錯誤區塊裡的話，使用端把焦點移到新內容的開頭；整塊被移除或整頁換掉時，移到接手的內容。
 - **報讀軟體**：錯誤版本是狀態訊息：標題或說明改變時，報讀軟體念完目前的內容才念，不打斷使用者。
 - **報讀軟體**：錯誤版本跟文字一起出現的那一刻，有些報讀軟體不會念，各家做法不同。使用者移到區塊時一定念得到標題和說明。
+- **報讀軟體**：重試中，重試鈕的名稱換成「重試中」。
 - **報讀軟體**：圖示只是裝飾，不念。
 - **動態**：插圖的放大鏡左右各擺 7 度，3.2 秒一個來回，一直重複，只是裝飾。使用者在系統裡開了「減少動態」時不擺動，停在原本畫的姿勢（不旋轉）。
 
 ### 網頁專屬
 
 - **ARIA 與 HTML 語意**：錯誤版本的外層是 role="status"，空狀態不設角色。
-- **ARIA 與 HTML 語意**：錯誤版本的外層有 tabindex="-1"，讓焦點在重試中可以停在區塊上；按 Tab 不會停在這裡。
 - **ARIA 與 HTML 語意**：圖示加 aria-hidden="true"。
 
 ## 注意事項

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.21.26）
+### Angular（v0.21.29）
 
 `app-process-modal`
 
 type: running|congratulation · message [isOpen] · (dismissed)
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.26/components/?path=/docs/process-modal--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.29/components/?path=/docs/process-modal--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
