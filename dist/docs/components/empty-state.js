@@ -14,6 +14,10 @@ export const emptyStateSpec = {
         },
         {
             type: 'info',
+            content: '需要畫面靜止時（例如使用者正在旁邊的輸入框打字），把 paused 設為「暫停」：放大鏡停在當下的位置，改回來後從那裡接著擺。一建立就是暫停時，放大鏡停在原本畫的姿勢（不旋轉），跟減少動態時一樣。錯誤版本和只有文字（illustration 設為 false）沒有放大鏡，paused 沒有作用。',
+        },
+        {
+            type: 'info',
             content: '錯誤版本不顯示插圖和 message，改顯示紅色圖示、標題（title）、說明（description）和重試鈕。title 預設是「載入失敗」，description 預設不顯示，重試鈕的文字（retryText）預設是「重試」。',
         },
         {
@@ -31,7 +35,7 @@ export const emptyStateSpec = {
     ],
     customTables: [],
     anatomy: [
-        { name: '插圖', description: '空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動；系統開了「減少動態」時停住，見無障礙。' },
+        { name: '插圖', description: '空狀態、而且 illustration 沒有設為 false 時才有。200 × 158 px 的插圖，放大鏡一直左右擺動；paused 設為「暫停」時停住，系統開了「減少動態」時也停住，見無障礙。' },
         { name: '文字', description: '空狀態才有。插圖下方的說明，內容是 message；message 是空字串時不顯示。顏色是 `--text/body`（#686868），白底對比 5.57:1，達到一般文字的 4.5:1；有插圖、只有文字（illustration 設為 false）兩種都一樣。' },
         { name: '圖示', description: '錯誤版本才有。24 px 的 `Alert-Info` 圖示，顏色是 `--icon/warning`（#c94848）。' },
         { name: '標題', description: '錯誤版本才有。寫哪一塊沒載入，字型 `noto-14-medium`，顏色 `--text/title`。' },
@@ -62,6 +66,7 @@ export const emptyStateSpec = {
         ],
         motion: [
             '插圖的放大鏡左右各擺 7 度，3.2 秒一個來回，一直重複，只是裝飾。使用者在系統裡開了「減少動態」時不擺動，停在原本畫的姿勢（不旋轉）。',
+            'paused 設為「暫停」時，放大鏡停在當下的位置，改回來後從那裡接著擺，擺幅和速度不變；一建立就是暫停時，停在原本畫的姿勢。開了「減少動態」時，不論 paused 怎麼設，放大鏡都不擺動。',
         ],
         aria: [
             '錯誤版本的外層是 role="status"，空狀態不設角色。',
