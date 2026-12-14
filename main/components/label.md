@@ -112,3 +112,7 @@ color: White|GreyOutline|Grey70|SoftBlue|Salmon|Golden|SeaGreen|Red|Purple|Green
 ### 網頁專屬
 
 - **ARIA 與 HTML 語意**：外框和文字都是沒有語意的元素，沒有 `role`，也沒有任何 `aria-*` 屬性。
+
+## 注意事項
+
+- 透明底的三種（LightWhite、Transparent、GreyOutline）字和圖示的顏色來自 `--text/body-light`（LightWhite）或 `--text/body`（另外兩種），放在會換這些變數的外層裡會跟著變色，例如 [Menu Item](menu-item.md)、[Result List](result-list.md) 的列、[Action Menu](action-menu.md) 裡的 ghost 按鈕滑過時變白。其他顏色有自己的底色，標籤在自己身上把 `--text/body`、`--text/title`、`--text/body-light` 三個變數還原，字色固定跟自己的底配，外層怎麼換都不變，不會變成白底白字。代價是頁面在外層改寫這三個變數，對有底色的標籤也不生效。

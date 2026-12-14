@@ -194,7 +194,7 @@
 | 展開的子頁面 | 同展開的項目 | 同展開的項目 | 同展開的項目 |
 | 窄欄的母項目 | 同窄欄的項目 | 同窄欄的項目 | 目前頁面是它的子頁面時，`--color/green/85` 底，白色圖示 |
 | 子選單的母項目名稱 | `--text/body` | — | — |
-| 子選單的子頁面 | 名稱和圖示 `--text/body` | `--button/neutral` 底，名稱和圖示 `--color/white/20`，同 [Menu Item](menu-item.md) | `--color/green/85` 底，名稱和圖示白色、名稱中等粗；滑過換 `--color/green/90` |
+| 子選單的子頁面 | 名稱和圖示 `--text/body` | `--button/neutral` 底，名稱和圖示 `--color/white/20`（子選單自己的樣式，[Menu Item](menu-item.md) 改成中藍底後沒有跟著換） | `--color/green/85` 底，名稱和圖示白色、名稱中等粗；滑過換 `--color/green/90` |
 
 ### 子頁面的尺寸
 
