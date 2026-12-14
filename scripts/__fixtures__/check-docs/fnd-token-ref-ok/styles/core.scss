@@ -1,0 +1,9 @@
+:root {
+  --text\/body: #686868;
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --row\/hover: var(--text\/body, #686868);
+  --row\/pressed: var(--row\/hover, #686868);
+  --row\/plain: var(--text\/body);
+}
+.noto-14-regular { font-size: 14px; }
+.btn--disabled:hover { opacity: 0.5; }

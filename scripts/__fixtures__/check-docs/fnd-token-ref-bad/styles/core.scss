@@ -1,0 +1,10 @@
+:root {
+  --text\/body: #686868;
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --row\/hover: var(--text\/body, #000000);
+  --row\/dangling: var(--text\/missing, #686868);
+  --row\/loop-a: var(--row\/loop-b, #111111);
+  --row\/loop-b: var(--row\/loop-a, #111111);
+}
+.noto-14-regular { font-size: 14px; }
+.btn--disabled:hover { opacity: 0.5; }

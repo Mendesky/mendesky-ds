@@ -10,6 +10,10 @@ export const commandPaletteSpec = {
         },
         {
             type: 'info',
+            content: '結果的列就是 #result-list 的列，顏色也一樣：用上下鍵或滑鼠選到的那一列是中藍底配白字，按住時深一階，跟 #menu-item 和 #select 的選項同一組顏色。',
+        },
+        {
+            type: 'info',
             content: '元件不打後端，也不決定搜什麼。字變了它通知頁面，頁面去查，再把結果和狀態（平常、載入中、沒有結果、載入失敗）交回來。要等使用者停下來才查，由頁面自己做。',
         },
         {

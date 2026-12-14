@@ -657,6 +657,47 @@ export const DS_TOKENS: TokenGroup[] = [
     ],
   },
   {
+    group: '選項狀態',
+    desc: 'Option',
+    tokens: [
+      {
+        name: '--option\\/hover',
+        value: 'var(--color\\/calmblue\\/75, #287ea9)',
+        desc: '選項滑過、用鍵盤移到時的底色（Calm Blue 75）。配白字 4.52:1；對白底 4.52:1，看得出移到哪一列',
+      },
+      {
+        name: '--option\\/pressed',
+        value: 'var(--color\\/calmblue\\/80, #1a6489)',
+        desc: '選項按下時的底色（Calm Blue 80），比滑過深一階。配白字 6.51:1',
+      },
+      {
+        name: '--option\\/selected',
+        value: 'var(--color\\/calmblue\\/100, #073045)',
+        desc: '選中的選項的底色（Calm Blue 100）。配白字 13.84:1；跟滑過的中藍 3.06:1，分得出選中和滑過',
+      },
+      {
+        name: '--option\\/selected-hover-ring',
+        value: 'var(--focus-ring-color, #3a9ccd)',
+        desc: '選中的選項再滑過、按下時，底色不變，改畫一圈 2px 的內框，用的是焦點框的顏色。對選中的深藍 4.49:1、對外側白底 3.08:1',
+      },
+      {
+        name: '--option\\/danger-hover',
+        value: 'var(--color\\/red\\/90, #a53b3b)',
+        desc: '危險選項（刪除、封存這類）滑過、用鍵盤移到時的底色（Red 90）。配白字 6.39:1',
+      },
+      {
+        name: '--option\\/danger-pressed',
+        value: 'var(--color\\/red\\/100, #812e2e)',
+        desc: '危險選項按下時的底色（Red 100）。配白字 8.88:1',
+      },
+      {
+        name: '--option\\/text-on-fill',
+        value: 'var(--text\\/body-lightest, #ffffff)',
+        desc: '上面幾種實心底上的文字、說明字和圖示，一律白色。淺灰 #f1f3f5 在滑過的中藍上只有 4.06:1，不到 4.5:1',
+      },
+    ],
+  },
+  {
     group: 'Avatar 配色',
     desc: 'Avatar',
     palette: true,

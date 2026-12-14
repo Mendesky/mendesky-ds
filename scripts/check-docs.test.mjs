@@ -78,6 +78,21 @@ test('說明裡的 token 值跟 core.scss 不同 → 失敗', () => {
   assert.match(errors[0], /#000000/);
 });
 
+test('token 指向別的 token、備用值跟它解出來的值相同（含兩層、沒有備用值）→ 通過', () => {
+  const { errors } = run('fnd-token-ref-ok');
+  assert.deepEqual(errors, []);
+});
+
+test('token 的備用值跟指向的值不同、指向不存在的 token、循環引用 → 各自指出，失敗', () => {
+  const { errors } = run('fnd-token-ref-bad');
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /4 個/);
+  assert.match(errors[0], /--row\\\/hover 的備用值 #000000 跟 --text\\\/body 的值 #686868 不同/);
+  assert.match(errors[0], /--row\\\/dangling 指向不存在的 --text\\\/missing/);
+  assert.match(errors[0], /--row\\\/loop-a 指向的 --row\\\/loop-b 解不出值/);
+  assert.match(errors[0], /--row\\\/loop-b 指向的 --row\\\/loop-a 解不出值/);
+});
+
 // ── 本體只寫跨框架的內容 ───────────────────────────────────────
 
 test('文字只用 #元件id 指元件、屬性只寫名稱（色碼、網址、本體 class 不算）→ 通過', () => {

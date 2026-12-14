@@ -163,6 +163,32 @@ export function checkFoundations(root, componentIds) {
     if (drifted.length) errors.push(`token：說明的值跟 core.scss 不同（${drifted.length} 個）：${[...new Set(drifted)].join('；')}`);
   }
 
+  // token 的值寫成 var(--另一個 token, 備用值) 時：指向的 token 要存在，備用值要等於它最後解出來的值。
+  // 使用端沒載入 core.scss 時看到的是備用值，兩者不同就會在不同頁面看到不同顏色。
+  {
+    const varRef = /^var\(\s*(--[A-Za-z0-9_\\/.-]+)\s*(?:,\s*(.+))?\)$/;
+    const resolve = (name, seen = new Set()) => {
+      if (seen.has(name) || !defined.has(name)) return null;
+      seen.add(name);
+      const m = defined.get(name).match(varRef);
+      return m ? resolve(m[1], seen) : defined.get(name);
+    };
+    const bad = [];
+    for (const [name, value] of defined) {
+      const m = value.match(varRef);
+      if (!m) continue;
+      if (!defined.has(m[1])) {
+        bad.push(`${name} 指向不存在的 ${m[1]}`);
+        continue;
+      }
+      if (m[2] === undefined) continue;
+      const actual = resolve(m[1]);
+      if (actual === null) bad.push(`${name} 指向的 ${m[1]} 解不出值（循環引用）`);
+      else if (normalizeValue(m[2]) !== normalizeValue(actual)) bad.push(`${name} 的備用值 ${m[2].trim()} 跟 ${m[1]} 的值 ${actual} 不同`);
+    }
+    if (bad.length) errors.push(`token：引用別的 token 時對不上（${bad.length} 個）：${bad.join('；')}`);
+  }
+
   const typography = load(path.join(docs, 'foundations', 'typography.ts'));
   if (typography) {
     const classes = typography.flatMap((f) => f.classes.map((c) => c.name));
