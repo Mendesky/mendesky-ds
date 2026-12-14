@@ -232,6 +232,11 @@ export const DS_TOKENS: TokenGroup[] = [
         desc: 'Grey 70',
       },
       {
+        name: '--label\\/grey-80',
+        value: '#686868',
+        desc: '深灰實心標籤（Color/Grey/80），配白字 5.57:1。比 --label/secondary-darkest（Grey 70）深一階；Grey 70 配白字只有 4.12:1，不到 4.5:1',
+      },
+      {
         name: '--label\\/primary',
         value: '#4ba5b2',
         desc: 'Soft Blue（主要標籤）',
