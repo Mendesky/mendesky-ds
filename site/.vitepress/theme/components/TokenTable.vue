@@ -12,6 +12,8 @@ const shown = computed<Group[]>(() => {
   return (data.tokens as Group[]).filter((g) => !wanted || wanted.includes(g.group));
 });
 const isColor = (t: Token) => /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(t.value);
+// 值是 var(--另一個 token, #色碼) 時，色塊畫備用的色碼（core.scss 的寫法就是兩者同值）
+const swatch = (t: Token) => (t.value.startsWith('var(') ? t.value.match(/#[0-9a-f]{3,8}\b/i)?.[0] : t.value);
 // core.scss 的寫法含跳脫斜線（--text\/body），寫進 CSS 值時照原樣即可
 </script>
 
@@ -23,7 +25,7 @@ const isColor = (t: Token) => /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(t.value);
       <tbody>
         <tr v-for="(t, i) in g.tokens" :key="t.name + i">
           <td><code>{{ t.name }}</code></td>
-          <td><span v-if="isColor(t)" class="ds-swatch" :style="{ background: t.value.startsWith('var(') ? undefined : t.value }"></span><code>{{ t.value }}</code></td>
+          <td><span v-if="isColor(t)" class="ds-swatch" :style="{ background: swatch(t) }"></span><code>{{ t.value }}</code></td>
           <td><RefText :text="t.desc" /></td>
         </tr>
       </tbody>
