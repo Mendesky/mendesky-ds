@@ -45,7 +45,7 @@ export const resultListSpec: ComponentSpec = {
   ],
   states: [
     { name: '平常', description: '照頁面給的群組把列畫出來。' },
-    { name: '選中', description: '用鍵盤移到、或滑鼠移到的那一列（滑鼠要真的動了才算：用鍵盤讓清單捲動時，停著不動的滑鼠不會把選中搶走），變成中藍實心底（`--option/hover`）配白字，跟 #menu-item、#select 和 #autocomplete 的選項滑過時是同一個顏色。中藍對白底 4.52:1，看得出選到哪一列，所以不另外畫外框。同一時間只有一列是選中。頁面自己給的列內容，字色用 `--text/body`、`--text/title`、`--text/body-light` 這三個變數時，在選中的列上會自動變成白字；寫死的顏色不會變。在 Windows 高對比這類強制色彩模式下，底色會被系統拿掉，選中的列改在裡面畫一圈 2 px 的系統醒目色框。' },
+    { name: '選中', description: '用鍵盤移到、或滑鼠移到的那一列（滑鼠要真的動了才算：用鍵盤讓清單捲動時，停著不動的滑鼠不會把選中搶走），變成中藍實心底（`--option/hover`）配白字，跟 #menu-item、#select 和 #autocomplete 的選項滑過時是同一個顏色。這裡的「選中」是移到的那一列，對應那幾個元件的「滑過、用鍵盤移到」；不是 #menu-item 的 `selected`、#select 目前的值那種最深的藍。中藍對白底 4.52:1，看得出選到哪一列，所以不另外畫外框。同一時間只有一列是選中。頁面自己給的列內容，字色用 `--text/body`、`--text/title`、`--text/body-light` 這三個變數時，在選中和按住的列上會自動變成白字；透明底的 #label（LightWhite、Transparent、GreyOutline）也跟著變白，有自己底色的 #label 維持原本的字色；寫死的顏色不會變。在 Windows 高對比這類強制色彩模式下，底色會被系統拿掉，選中的列改在裡面畫一圈 2 px 的系統醒目色框。' },
     { name: '按下', description: '滑鼠按著某一列時，底色再深一階（`--option/pressed`），字一樣是白色。還沒選中的列按下去也是這樣，例如用手指點一下的那一刻。強制色彩模式下跟選中一樣畫一圈內框。' },
     { name: '載入中', description: '清單藏起來，改顯示轉圈和「搜尋中」。這時上下鍵和 Enter 都沒有作用。' },
     { name: '沒有結果', description: '顯示放大鏡圖示和一行字，預設是「找不到結果」，頁面可以換成帶關鍵字的句子。' },

@@ -673,7 +673,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--option\\/selected',
         value: 'var(--color\\/calmblue\\/100, #073045)',
-        desc: '選中的選項的底色（Calm Blue 100）。配白字 13.84:1；跟滑過的中藍 3.06:1，分得出選中和滑過',
+        desc: '目前選的值的底色（Calm Blue 100）：#menu-item 設了 selected 的項目、#select 下拉裡目前的值。配白字 13.84:1；跟滑過的中藍 3.06:1，分得出目前的值和滑過',
       },
       {
         name: '--option\\/selected-hover-ring',

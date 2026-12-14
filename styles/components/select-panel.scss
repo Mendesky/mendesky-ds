@@ -1,6 +1,7 @@
 // 下拉選單面板（select 展開後的選項清單）的共用樣式。面板掛在 body 底下，位置與寬度由元件設定。
 // 來源：mendesky-ds-angular select-panel.component.scss（v0.3.0）。整份包在 .ds-select-panel 底下，各框架元件的根元素加上這個 class。
 // 選項的滑過、按下、目前的值、強制色彩、減少動態，照 Angular 版提案 C（2026-12-14）同步；狀態標記（驚嘆號）只有 Angular 版有，這裡沒有。
+// 「目前的值」要元件替那個選項加上 .panel-option--selected 才看得到；Vue 試做版（指本體 v0.4.0）的面板目前沒有加。
 
 .ds-select-panel {
   .panel {
@@ -105,7 +106,8 @@
 
   // 強制色彩（Windows 高對比）：底色會被系統換掉。
   // 移到、滑過、按下畫 2px 系統醒目色內框；不塗滿，不然跟目前的值分不出來。
-  // 目前的值用系統選取色當實心底（forced-color-adjust: none 擋掉系統換色）；跟移到、滑過、按下重疊時，內框換成系統字色
+  // 目前的值用系統選取色當實心底（forced-color-adjust: none 擋掉系統換色）；跟移到、滑過、按下重疊時，內框換成系統選取字色（HighlightText），
+  // 跟選取底配對。用系統字色（CanvasText）的話，Windows 11 的對比主題只有約 1.44～1.91:1
   @media (forced-colors: active) {
     .panel-option--active:not(:disabled),
     .panel-option:hover:not(:disabled),
@@ -125,7 +127,7 @@
     .panel-option--selected.panel-option--active:not(:disabled),
     .panel-option--selected:hover:not(:disabled),
     .panel-option--selected:active:not(:disabled) {
-      outline-color: CanvasText;
+      outline-color: HighlightText;
     }
   }
 

@@ -26,7 +26,7 @@ export const buttonSpec = {
     ],
     states: [
         { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。成功按鈕（filled success）是綠底 #538227 配白字，對比 4.58:1。危險按鈕不論 filled 或 ghost，紅底上一律是白字；filled danger 平常的底色 #ff7373 配白字只有 2.64:1，不到 4.5:1，這是已知問題。ghost danger 平常沒有底色，字是 #c94848，白底上對比 4.66:1。' },
-        { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階：filled success 是 #446b20，白字對比 6.23:1。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變成 #538227。filled danger 滑過是 #c94848 配白字，對比 4.66:1。elevated 則是浮起來，多一層陰影。' },
+        { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階：filled success 是 #446b20，白字對比 6.23:1。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變成 #538227。filled danger 滑過是 #c94848 配白字，對比 4.66:1。elevated 則是浮起來，多一層陰影。直接放在 #action-menu 選單外框裡的 ghost 按鈕，滑過、按下的顏色改成跟 #menu-item 一致，範圍見 #action-menu 的說明。' },
         { name: '按下', description: '底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。tonal、outlined、ghost 的 primary，加上 outlined 的 neutral 和 elevated，這五種按下也是 #0f4a67 配白字，elevated 的陰影會消失。filled success 是 #355319，outlined 的 success 也從白底變成同一個實心綠底 #355319，都配白字，對比 8.74:1。filled danger 按下是 #b22424、ghost danger 按下是 #c94848，都配白字，對比分別是 6.62:1 和 4.66:1。' },
         { name: '焦點', description: '用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。' },
         { name: '停用', description: '設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。' },
