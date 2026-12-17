@@ -298,6 +298,8 @@ const departmentOptions: SelectOption[] = [
 - `disabledMessage`：停用時點擊，按鈕上方會出現這段提示。多條訊息傳字串陣列，會用條列顯示。
 - `disabledClick`（事件）：停用時被點擊才送出。可以在這裡捲到第一個有錯誤的欄位。
 
+不需要點了才說、滑過就該看到原因時，改設 `disabledReason`。按鈕一樣是停用的外觀，點了沒反應；滑過、用鍵盤移到時，上方出現原因，觸控裝置點一下出現，報讀軟體也會念。選單裡的停用選項也有同一個設定，原因出現在選項右側。目前只有 Angular 版有這個設定，寫法見 Button 元件頁。
+
 按鈕的樣式（`variant`、`color`）怎麼依動作的意義挑選，見 <ComponentLink id="button" /> 的說明頁。
 
 ## 其他表單元件

@@ -33,13 +33,14 @@ export const buttonSpec: ComponentSpec = {
     { name: '焦點', description: '用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。' },
     { name: '停用', description: '設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。' },
     { name: '停用但可點', description: '`disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。' },
-    { name: '載入中', description: '設了 `loading` 會換成灰底 #e7e7e7、字 #686868，字和轉圈再疊 85% 不透明，畫面上是 #7b7b7b，對按鈕自己的灰底 #e7e7e7 對比 3.42:1；載入中算暫時不能用的按鈕，WCAG 不要求 4.5:1。有給 `loadingText` 就顯示它，沒給就只看得到轉圈。滑過、按下都不換色，滑鼠游標變成等待的樣子。點擊、Enter、空白鍵都不會觸發，點擊也不會傳到外層，連頁面上「點外面就關」這類監聽都收不到。Windows 高對比模式下，字、框線、轉圈用系統的停用色，跟停用的按鈕一樣。同時設了 `disabled` 時，行為以停用為準，畫面上一樣是灰底配深灰字。' },
+    { name: '停用並說明原因', description: '`disabled` 再加上 `disabledReason`（原因的文字）。看起來跟停用一模一樣：灰底灰字，滑鼠游標是禁止的樣子，滑過、按下都不變色。差別是滑鼠滑過、用鍵盤移到時，按鈕上方會出現提示框寫出原因（上方放不下改放下方），按鈕本身不放說明文字；原因太長會換行，窄畫面上不超出視窗。滑鼠停在按鈕上、或用鍵盤移到的焦點還在按鈕上，按鈕才變成停用時，原因會接著出現，不用移開再回來。用手指或觸控筆點了按鈕、按鈕才變成停用時，不會自己跳出來，再點一下才顯示。觸控裝置用手指或觸控筆點一下就出現，點別的地方或 4 秒後收起；iPad 接了鍵盤、觸控板時，用鍵盤移到、滑過一樣看得到。用鍵盤移到時出現的原因，滑鼠經過再移開也不收起。畫面上同一時間只有一個原因：另一個停用按鈕的原因出現時，前一個先收起。點了、按了都沒反應。用滑鼠點過別的地方、焦點被程式移過來時不會自己跳出來，要滑過才出現。外觀是凸起樣式（elevated）的按鈕停用時也沒有陰影，滑過、按下都一樣。載入中不顯示原因，照載入中的規則；載入結束回到停用並說明原因。Windows 高對比模式下，字和框線用系統的停用色，跟停用的按鈕一樣。' },
+    { name: '載入中', description: '設了 `loading` 會換成灰底 #e7e7e7、字 #686868，字和轉圈再疊 85% 不透明，畫面上是 #7b7b7b，對按鈕自己的灰底 #e7e7e7 對比 3.42:1；載入中算暫時不能用的按鈕，WCAG 不要求 4.5:1。有給 `loadingText` 就顯示它，沒給就只看得到轉圈。滑過、按下都不換色，滑鼠游標變成等待的樣子。點擊、Enter、空白鍵都不會觸發，點擊也不會傳到外層，連頁面上「點外面就關」這類監聽都收不到。Windows 高對比模式下，字、框線、轉圈用系統的停用色，跟停用的按鈕一樣。同時設了 `disabled`、沒設 `disabledReason` 時，行為以停用為準，畫面上一樣是灰底配深灰字。同時設了 `disabled` 和 `disabledReason` 時照載入中：焦點留著、念出 `loadingLabel`，不顯示原因。' },
   ],
   a11y: {
-    keyboard: ['Tab 移到按鈕上，按 Enter 或空白鍵觸發。', '停用的按鈕，Tab 會直接跳過。載入中的按鈕 Tab 還停得下來，按 Enter 或空白鍵不會觸發。載入中按下的那一下（keydown）不會傳到外層，放開（keyup）照樣會傳到外層。載入中按下、載入結束才放開的 Enter 或空白鍵，連發和放開都不會再觸發一次，但照樣會傳到外層。停用但可點的按鈕還是停得下來，按 Enter 會跳出不能用的原因。'],
+    keyboard: ['Tab 移到按鈕上，按 Enter 或空白鍵觸發。', '停用的按鈕，Tab 會直接跳過。載入中的按鈕 Tab 還停得下來，按 Enter 或空白鍵不會觸發。載入中按下的那一下（keydown）不會傳到外層，放開（keyup）照樣會傳到外層。載入中按下、載入結束才放開的 Enter 或空白鍵，連發和放開都不會再觸發一次，但照樣會傳到外層。停用但可點的按鈕還是停得下來，按 Enter 會跳出不能用的原因。', '停用並說明原因的按鈕 Tab 停得下來，停下來時上方出現原因；按 Enter 或空白鍵沒有反應，按下（keydown）不會傳到外層，放開（keyup）照樣會傳到外層。停用時按下、變回可用後才放開的空白鍵，放開不會觸發。按 Esc 收起原因，焦點留在按鈕上，這一下也不會傳到外層，放在對話框裡時對話框不會跟著關；原因收起後再按 Esc 才傳出去。'],
     focus: [
       '用鍵盤移過來時，外圍會出現焦點框，樣式跟 DS 其他元件共用同一套。',
-      '載入中焦點留在按鈕上，用鍵盤送出的人，載入結束後還在原處。同時設了 `disabled` 就是原生停用，焦點會掉到頁面最上面。Safari 用滑鼠點按鈕時，本來就不會把焦點放到按鈕上。',
+      '載入中焦點留在按鈕上，用鍵盤送出的人，載入結束後還在原處。同時設了 `disabled`、沒設 `disabledReason` 就是原生停用，焦點會掉到頁面最上面；設了 `disabledReason` 時焦點留著。Safari 用滑鼠點按鈕時，本來就不會把焦點放到按鈕上。',
     ],
     screenReader: [
       '報讀軟體會念出按鈕上的文字，再告訴使用者這是按鈕。圖示不會念。',
@@ -49,14 +50,15 @@ export const buttonSpec: ComponentSpec = {
       '設了 `ariaPressed`，會念出現在是按下還是沒按下。`ariaCurrent` 只要不是 false，就會念出這是目前這一項。',
       '設了 `ariaHaspopup`，報讀軟體會念出按下這顆按鈕會打開選單；`ariaExpanded` 則念出選單現在是開著還是關著。',
       '載入中沒給 `loadingText` 時，按鈕名稱跟載入前一樣：按鈕裡的字看不見，報讀軟體照念。給了 `loadingText`，名稱就換成它。',
-      '名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled` 時不填字。',
+      '名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled`、沒設 `disabledReason` 時不填字。',
       '停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，報讀軟體不會念。',
+      '停用並說明原因的按鈕，報讀軟體念完名稱與「停用」，接著念出原因。',
     ],
     motion: ['載入轉圈跟 #spinner 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。'],
     touch: ['每個尺寸都比手機建議的觸控範圍小。iOS 建議 44 點、Android 建議 48 dp，按鈕最高的 L 也只有 40 px。'],
     aria: [
       '裡面用的是原生 `button` 元素，`type="button"`，所以放在表單裡也不會不小心送出表單。',
-      '停用用的是原生 `disabled`。載入中改用 `aria-disabled="true"` 加 `aria-busy="true"`，焦點才留得住；同時設了 `disabled` 時以原生 `disabled` 為準，加了 `clickableWhenDisabled` 也一樣。停用但可點用 `aria-disabled="true"`，這樣焦點和點擊都還在。',
+      '停用用的是原生 `disabled`。載入中改用 `aria-disabled="true"` 加 `aria-busy="true"`，焦點才留得住；同時設了 `disabled`、沒設 `disabledReason` 時以原生 `disabled` 為準，加了 `clickableWhenDisabled` 也一樣；設了 `disabledReason` 時照樣是 `aria-disabled="true"` 加 `aria-busy="true"`。停用但可點用 `aria-disabled="true"`，這樣焦點和點擊都還在。停用並說明原因也用 `aria-disabled="true"`，焦點留著、點擊與 Enter、空白鍵由元件擋下；原因放在內層 button 外面一段看不見的文字，用 `aria-describedby` 指過去。',
       '`loadingLabel` 的狀態文字是 `role="status"`，放在內層 button 外面，不算進按鈕名稱。',
       '`ariaLabel`、`ariaPressed`、`ariaCurrent`、`ariaHaspopup`、`ariaExpanded` 會分別變成內層 button 的 `aria-label`、`aria-pressed`、`aria-current`、`aria-haspopup`、`aria-expanded`，沒設就不會出現。',
     ],
@@ -64,6 +66,7 @@ export const buttonSpec: ComponentSpec = {
   dos: [
     { text: '載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。', story: 'loading-keeps-focus' },
     { text: '按鈕暫時不能用、又想讓使用者知道原因，就打開 `clickableWhenDisabled`，再配一句 `disabledMessage`。按鈕一樣是灰的，但點下去會在上方跳出你寫的原因，總比讓人對著一顆沒反應的按鈕猛點好。' },
+    { text: '不需要點了才說、滑過就該看到原因時，改用 `disabledReason`。按鈕本身不放說明文字，原因在滑過、用鍵盤移到時出現在上方，觸控裝置點一下出現，報讀軟體也念得到。', story: 'disabled-reason' },
     { text: '想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。', story: 'full-width' },
     { text: '做成切換鈕（按一下開、再按一下關）時，用 `ariaPressed` 告訴報讀軟體現在是按下還是沒按下。如果按鈕代表清單裡「目前這一項」，改用 `ariaCurrent`。' },
     { text: '按鈕會打開放了 #menu-item 的選單時，`ariaHaspopup` 設成 `menu`，`ariaExpanded` 跟著選單開關設成 true 或 false。這樣報讀軟體才知道按下去會跳出選單；在 Safari 上，選單關掉後也是靠 `ariaHaspopup` 和 `ariaExpanded` 一起認出這顆按鈕、把焦點還給它，少一個就認不出來。' },
