@@ -26,15 +26,17 @@
 | 焦點 | 用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。 |
 | 停用 | 設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。 |
 | 停用但可點 | `disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。 |
-| 載入中 | 設了 `loading` 會換成灰底 #e7e7e7、字 #686868，字和轉圈再疊 85% 不透明，畫面上是 #7b7b7b，對按鈕自己的灰底 #e7e7e7 對比 3.42:1；載入中算暫時不能用的按鈕，WCAG 不要求 4.5:1。有給 `loadingText` 就顯示它，沒給就只看得到轉圈。滑過、按下都不換色，滑鼠游標變成等待的樣子。點擊、Enter、空白鍵都不會觸發，點擊也不會傳到外層，連頁面上「點外面就關」這類監聽都收不到。Windows 高對比模式下，字、框線、轉圈用系統的停用色，跟停用的按鈕一樣。同時設了 `disabled` 時，行為以停用為準，畫面上一樣是灰底配深灰字。 |
+| 停用並說明原因 | `disabled` 再加上 `disabledReason`（原因的文字）。看起來跟停用一模一樣：灰底灰字，滑鼠游標是禁止的樣子，滑過、按下都不變色。差別是滑鼠滑過、用鍵盤移到時，按鈕上方會出現提示框寫出原因（上方放不下改放下方），按鈕本身不放說明文字；原因太長會換行，窄畫面上不超出視窗。滑鼠停在按鈕上、或用鍵盤移到的焦點還在按鈕上，按鈕才變成停用時，原因會接著出現，不用移開再回來。用手指或觸控筆點了按鈕、按鈕才變成停用時，不會自己跳出來，再點一下才顯示。觸控裝置用手指或觸控筆點一下就出現，點別的地方或 4 秒後收起；iPad 接了鍵盤、觸控板時，用鍵盤移到、滑過一樣看得到。用鍵盤移到時出現的原因，滑鼠經過再移開也不收起。畫面上同一時間只有一個原因：另一個停用按鈕的原因出現時，前一個先收起。點了、按了都沒反應。用滑鼠點過別的地方、焦點被程式移過來時不會自己跳出來，要滑過才出現。外觀是凸起樣式（elevated）的按鈕停用時也沒有陰影，滑過、按下都一樣。載入中不顯示原因，照載入中的規則；載入結束回到停用並說明原因。Windows 高對比模式下，字和框線用系統的停用色，跟停用的按鈕一樣。 |
+| 載入中 | 設了 `loading` 會換成灰底 #e7e7e7、字 #686868，字和轉圈再疊 85% 不透明，畫面上是 #7b7b7b，對按鈕自己的灰底 #e7e7e7 對比 3.42:1；載入中算暫時不能用的按鈕，WCAG 不要求 4.5:1。有給 `loadingText` 就顯示它，沒給就只看得到轉圈。滑過、按下都不換色，滑鼠游標變成等待的樣子。點擊、Enter、空白鍵都不會觸發，點擊也不會傳到外層，連頁面上「點外面就關」這類監聽都收不到。Windows 高對比模式下，字、框線、轉圈用系統的停用色，跟停用的按鈕一樣。同時設了 `disabled`、沒設 `disabledReason` 時，行為以停用為準，畫面上一樣是灰底配深灰字。同時設了 `disabled` 和 `disabledReason` 時照載入中：焦點留著、念出 `loadingLabel`，不顯示原因。 |
 
 ## 可以這樣做、不要這樣做
 
 ### 可以這樣做
 
-- 載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/iframe.html?id=button--loading-keeps-focus&viewMode=story)）
+- 載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=button--loading-keeps-focus&viewMode=story)）
 - 按鈕暫時不能用、又想讓使用者知道原因，就打開 `clickableWhenDisabled`，再配一句 `disabledMessage`。按鈕一樣是灰的，但點下去會在上方跳出你寫的原因，總比讓人對著一顆沒反應的按鈕猛點好。
-- 想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/iframe.html?id=button--full-width&viewMode=story)）
+- 不需要點了才說、滑過就該看到原因時，改用 `disabledReason`。按鈕本身不放說明文字，原因在滑過、用鍵盤移到時出現在上方，觸控裝置點一下出現，報讀軟體也念得到。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=button--disabled-reason&viewMode=story)）
+- 想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=button--full-width&viewMode=story)）
 - 做成切換鈕（按一下開、再按一下關）時，用 `ariaPressed` 告訴報讀軟體現在是按下還是沒按下。如果按鈕代表清單裡「目前這一項」，改用 `ariaCurrent`。
 - 按鈕會打開放了 [Menu Item](menu-item.md) 的選單時，`ariaHaspopup` 設成 `menu`，`ariaExpanded` 跟著選單開關設成 true 或 false。這樣報讀軟體才知道按下去會跳出選單；在 Safari 上，選單關掉後也是靠 `ariaHaspopup` 和 `ariaExpanded` 一起認出這顆按鈕、把焦點還給它，少一個就認不出來。
 
@@ -47,13 +49,13 @@
 
 ## 用法
 
-### Angular（v0.21.32）
+### Angular（v0.21.37）
 
 `app-button`
 
-variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|neutral · size: XXS|XS|S|M|L · leftIcon/rightIcon · [disabled] [fullWidth] [loading] loadingText loadingLabel · [clickableWhenDisabled] [disabledMessage] · ariaLabel [ariaPressed] [ariaCurrent] · ariaHaspopup [ariaExpanded] · (btnClick) (disabledClick)
+variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|neutral · size: XXS|XS|S|M|L · leftIcon/rightIcon · [disabled] [fullWidth] [loading] loadingText loadingLabel · [clickableWhenDisabled] [disabledMessage] · disabledReason · ariaLabel [ariaPressed] [ariaCurrent] · ariaHaspopup [ariaExpanded] · (btnClick) (disabledClick)
 
-[在範例網站看全部 27 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 29 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -67,13 +69,14 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 | `rightIcon` | `string` |  | 右側 icon 名稱 |
 | `disabled` | `boolean` | `false` | 禁用狀態 |
 | `fullWidth` | `boolean` | `false` | 撐滿父容器寬度 |
-| `loading` | `boolean` | `false` | 處理中狀態；按鈕換成灰底 #e7e7e7、#686868 字（字與轉圈另疊 85% 透明度，畫面上約 #7b7b7b、對比 3.42:1；處理中算暫時不能用，WCAG 1.4.3 不要求 4.5:1），app-spinner 取代 icon（XXS、XS、S 12px；M 16px；L 24px）。點擊、Enter、Space 都不送 btnClick；點擊不冒泡（寫在 app-button 上的 (click) 與 document 層的「點外面就關」都收不到），Enter、Space 的 keydown 也不往外層傳；處理中按下、處理結束時還按著的 Enter 連發與 Space 放開也不送；滑過、按下不換色。焦點留在按鈕上（不設原生 disabled，改用 aria-disabled="true"、aria-busy="true"），用鍵盤送出的人處理結束後還在原處（Safari 用滑鼠點按鈕時本來就不會把焦點放到按鈕上）。處理中不要另外把 disabled 綁成同一個條件（例如 [disabled]="saving" [loading]="saving"），那樣會以 disabled 為準、焦點照舊掉走。沒設 loadingText 時，按鈕裡的字（文字、投影內容、標籤、說明、快捷鍵）都收成看不見、報讀照念，按鈕名稱跟處理前一樣。強制色彩下字、框線、轉圈是系統的停用色（GrayText），跟原生停用一樣。同時設了 disabled 時以 disabled 為準：原生停用（焦點照舊會掉走，loadingLabel 不念），設了 clickableWhenDisabled 也一樣；外觀是同一個灰底；名稱跟沒停用時一樣：沒設 loadingText 時保留原名稱，設了就是 loadingText。要讓報讀軟體念出在等什麼，設 loadingLabel |
+| `loading` | `boolean` | `false` | 處理中狀態；按鈕換成灰底 #e7e7e7、#686868 字（字與轉圈另疊 85% 透明度，畫面上約 #7b7b7b、對比 3.42:1；處理中算暫時不能用，WCAG 1.4.3 不要求 4.5:1），app-spinner 取代 icon（XXS、XS、S 12px；M 16px；L 24px）。點擊、Enter、Space 都不送 btnClick；點擊不冒泡（寫在 app-button 上的 (click) 與 document 層的「點外面就關」都收不到），Enter、Space 的 keydown 也不往外層傳；處理中按下、處理結束時還按著的 Enter 連發與 Space 放開也不送；滑過、按下不換色。焦點留在按鈕上（不設原生 disabled，改用 aria-disabled="true"、aria-busy="true"），用鍵盤送出的人處理結束後還在原處（Safari 用滑鼠點按鈕時本來就不會把焦點放到按鈕上）。處理中不要另外把 disabled 綁成同一個條件（例如 [disabled]="saving" [loading]="saving"），那樣會以 disabled 為準、焦點照舊掉走。沒設 loadingText 時，按鈕裡的字（文字、投影內容、標籤、說明、快捷鍵）都收成看不見、報讀照念，按鈕名稱跟處理前一樣。強制色彩下字、框線、轉圈是系統的停用色（GrayText），跟原生停用一樣。同時設了 disabled、沒設 disabledReason 時以 disabled 為準：原生停用（焦點照舊會掉走，loadingLabel 不念），設了 clickableWhenDisabled 也一樣；同時設了 disabled 與 disabledReason 時照處理中（焦點留著、aria-busy、念 loadingLabel），不顯示原因，處理結束後回到停用並帶原因；外觀是同一個灰底；名稱跟沒停用時一樣：沒設 loadingText 時保留原名稱，設了就是 loadingText。要讓報讀軟體念出在等什麼，設 loadingLabel |
 | `loadingText` | `string` | `''` | loading=true 時顯示的替換文字（選填）。它換掉按鈕上的字，等於換按鈕名稱，報讀軟體不會主動念；要念出來用 loadingLabel |
-| `loadingLabel` | `string` | `''` | 處理中念給報讀軟體聽的話（例：「送出中」）。設了就在按鈕外面放一個一直存在、看不見的 role="status"，處理中填字、結束清空；同時設了 disabled 時不填。沒設就不放，處理中不會主動念任何話。loadingLabel 一開始就設好、不要跟著 loading 一起切換：報讀軟體只念已經在畫面上的區域裡新出現的字，按鈕一出現就是處理中、或 loadingLabel 跟 loading 同時設時，第一次常常不會念 |
+| `loadingLabel` | `string` | `''` | 處理中念給報讀軟體聽的話（例：「送出中」）。設了就在按鈕外面放一個一直存在、看不見的 role="status"，處理中填字、結束清空；同時設了 disabled、沒設 disabledReason 時不填（設了原因時照處理中填字）。沒設就不放，處理中不會主動念任何話。loadingLabel 一開始就設好、不要跟著 loading 一起切換：報讀軟體只念已經在畫面上的區域裡新出現的字，按鈕一出現就是處理中、或 loadingLabel 跟 loading 同時設時，第一次常常不會念 |
 | `description` | `string` | `''` | 雙行模式：名稱下方的說明文字。有值時 height:auto、文字靠左。選單裡的選項改用 app-menu-item 的 description |
 | `shortcut` | `string` | `''` | 鍵盤快速鍵提示（e.g. "⌘K"、"Ctrl+Shift+P"），顯示在按鈕右側，每個鍵一個框。有「+」用「+」拆，拆出空的一段時整段一框（"Ctrl++" 是一框）；沒有「+」時 ⌘ ⇧ ⌥ ⌃ 各自一框，其餘合成一框；其他字串整段一框。XXS 放不下框，直接顯示原字串。框只給眼睛看，報讀念原字串。只顯示提示，不綁定快速鍵行為；不傳或傳空字串就不顯示。選單裡的選項要用 app-menu-item，它沒有這個設定。 |
-| `clickableWhenDisabled` | `boolean` | `false` | true 時改用 aria-disabled 取代原生 disabled，讓點擊事件仍可穿透。適用於「需顯示 disabled 原因」的主動作按鈕。處理中（loading）時例外：還是原生停用，點擊收不到、(disabledClick) 不觸發，焦點也會掉走。 |
+| `clickableWhenDisabled` | `boolean` | `false` | true 時改用 aria-disabled 取代原生 disabled，讓點擊事件仍可穿透。適用於「需顯示 disabled 原因」的主動作按鈕。處理中（loading）時例外：還是原生停用，點擊收不到、(disabledClick) 不觸發，焦點也會掉走。同時設了 disabledReason 時以 disabledReason 為準（見該列）。 |
 | `disabledMessage` | `string \| string[]` | `[]` | clickableWhenDisabled=true 且 disabled=true 時，點擊按鈕上方顯示的 tooltip 訊息。單條傳 string，多條傳 string[]（以 bullet list 呈現）。 |
+| `disabledReason` | `string` | `''` | 停用的原因。disabled 為 true 而且這裡有字時：內層按鈕改用 aria-disabled（不用原生 disabled），Tab 停得到；滑鼠滑過、用鍵盤移到時，按鈕上方 8px 出現提示框（上方放不下換到下方；白底 #686868 字，5.57:1，長原因最寬 520px 換行，窄畫面不超過視窗寬）；變成停用並帶原因時，滑鼠停在按鈕上、或用鍵盤移到的焦點還在按鈕上，也會接著出現（處理中結束時一樣）；用手指或觸控筆點了按鈕、按鈕才變成停用時，不會自己跳出來，再點一下才顯示。觸控裝置點一下出現（手指、觸控筆都算），點別處或 4 秒後關；iPad 接鍵盤、觸控板時滑過、鍵盤移到也看得到。滑鼠操作後程式把焦點放上來不出現。鍵盤焦點還在時滑鼠移開不關。同一時間只顯示一個停用原因（另一個打開時、焦點移到別處時關）。按 Esc 只關提示框、焦點不動，這次按鍵不往外傳（在對話框裡不會連對話框一起關），再按一次 Esc 才往外傳。報讀軟體念名稱、「停用」，接著從 aria-describedby 念原因。點擊、Enter、Space（含按住的連發）都沒反應：不送 btnClick、disabledClick，點擊不冒泡（寫在 app-button 上的 (click) 與 document 層的「點外面就關」都收不到），Enter、Space 的 keydown 也不往外層傳（放開的 keyup 照常往外傳）。外觀跟原生停用一樣（灰底 #e7e7e7、字 #d3d3d3、游標 not-allowed，滑過、按下不變色，elevated 滑過也沒有陰影），強制色彩下字與框線是 GrayText。處理中（loading）時不顯示原因，照處理中（焦點留著、aria-busy、念 loadingLabel），處理結束時，滑鼠停在按鈕上、或用鍵盤移到的焦點還在按鈕上，就接著顯示原因；用手指或觸控筆點過的不會自己跳出來，再點一下才顯示。同時設了 clickableWhenDisabled 時以這裡為準（點了不跳 disabledMessage），開發模式在 console 警告。沒停用時設了也沒作用；只設 disabled 不設原因時照舊原生停用（Tab 跳過）。 |
 | `ariaLabel` | `string` | `''` | 報讀軟體念的名稱，套在內層 button 的 aria-label。只有圖示、沒有文字時必填；沒填時開發模式會在 console 警告。 |
 | `ariaPressed` | `boolean \| null` | `null` | 切換鈕的按下／未按下狀態，套在內層 button 的 aria-pressed。null 表示不是切換鈕，不輸出。 |
 | `ariaCurrent` | `ButtonAriaCurrent \| null` | `null` | 清單或導覽中的「目前這一項」，套在內層 button 的 aria-current。值為 'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'；null 不輸出。 |
@@ -147,6 +150,13 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
     </app-action-menu>
   }
 </div>
+```
+
+**停用的原因用提示框顯示（disabledReason）：滑過、用鍵盤移到時上方出現，按鈕本身不放說明文字**
+
+```html
+<app-button text="匯入" [disabled]="!!importBlockedReason()" [disabledReason]="importBlockedReason()"
+  (btnClick)="startImport()"></app-button>
 ```
 
 #### Angular 注意事項
@@ -225,8 +235,9 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 
 - **鍵盤**：Tab 移到按鈕上，按 Enter 或空白鍵觸發。
 - **鍵盤**：停用的按鈕，Tab 會直接跳過。載入中的按鈕 Tab 還停得下來，按 Enter 或空白鍵不會觸發。載入中按下的那一下（keydown）不會傳到外層，放開（keyup）照樣會傳到外層。載入中按下、載入結束才放開的 Enter 或空白鍵，連發和放開都不會再觸發一次，但照樣會傳到外層。停用但可點的按鈕還是停得下來，按 Enter 會跳出不能用的原因。
+- **鍵盤**：停用並說明原因的按鈕 Tab 停得下來，停下來時上方出現原因；按 Enter 或空白鍵沒有反應，按下（keydown）不會傳到外層，放開（keyup）照樣會傳到外層。停用時按下、變回可用後才放開的空白鍵，放開不會觸發。按 Esc 收起原因，焦點留在按鈕上，這一下也不會傳到外層，放在對話框裡時對話框不會跟著關；原因收起後再按 Esc 才傳出去。
 - **焦點**：用鍵盤移過來時，外圍會出現焦點框，樣式跟 DS 其他元件共用同一套。
-- **焦點**：載入中焦點留在按鈕上，用鍵盤送出的人，載入結束後還在原處。同時設了 `disabled` 就是原生停用，焦點會掉到頁面最上面。Safari 用滑鼠點按鈕時，本來就不會把焦點放到按鈕上。
+- **焦點**：載入中焦點留在按鈕上，用鍵盤送出的人，載入結束後還在原處。同時設了 `disabled`、沒設 `disabledReason` 就是原生停用，焦點會掉到頁面最上面；設了 `disabledReason` 時焦點留著。Safari 用滑鼠點按鈕時，本來就不會把焦點放到按鈕上。
 - **報讀軟體**：報讀軟體會念出按鈕上的文字，再告訴使用者這是按鈕。圖示不會念。
 - **報讀軟體**：快速鍵提示的框只給眼睛看，報讀軟體不念框，念的是 `shortcut` 的原字串，跟拆成框之前一樣。
 - **報讀軟體**：只放圖示、沒有文字的按鈕，名稱只能靠 `ariaLabel`。沒設的話報讀軟體念不出它叫什麼，開發模式下 console 會警告。
@@ -234,15 +245,16 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 - **報讀軟體**：設了 `ariaPressed`，會念出現在是按下還是沒按下。`ariaCurrent` 只要不是 false，就會念出這是目前這一項。
 - **報讀軟體**：設了 `ariaHaspopup`，報讀軟體會念出按下這顆按鈕會打開選單；`ariaExpanded` 則念出選單現在是開著還是關著。
 - **報讀軟體**：載入中沒給 `loadingText` 時，按鈕名稱跟載入前一樣：按鈕裡的字看不見，報讀軟體照念。給了 `loadingText`，名稱就換成它。
-- **報讀軟體**：名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled` 時不填字。
+- **報讀軟體**：名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled`、沒設 `disabledReason` 時不填字。
 - **報讀軟體**：停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，報讀軟體不會念。
+- **報讀軟體**：停用並說明原因的按鈕，報讀軟體念完名稱與「停用」，接著念出原因。
 - **動態**：載入轉圈跟 [Spinner](spinner.md) 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。
 - **觸控**：每個尺寸都比手機建議的觸控範圍小。iOS 建議 44 點、Android 建議 48 dp，按鈕最高的 L 也只有 40 px。
 
 ### 網頁專屬
 
 - **ARIA 與 HTML 語意**：裡面用的是原生 `button` 元素，`type="button"`，所以放在表單裡也不會不小心送出表單。
-- **ARIA 與 HTML 語意**：停用用的是原生 `disabled`。載入中改用 `aria-disabled="true"` 加 `aria-busy="true"`，焦點才留得住；同時設了 `disabled` 時以原生 `disabled` 為準，加了 `clickableWhenDisabled` 也一樣。停用但可點用 `aria-disabled="true"`，這樣焦點和點擊都還在。
+- **ARIA 與 HTML 語意**：停用用的是原生 `disabled`。載入中改用 `aria-disabled="true"` 加 `aria-busy="true"`，焦點才留得住；同時設了 `disabled`、沒設 `disabledReason` 時以原生 `disabled` 為準，加了 `clickableWhenDisabled` 也一樣；設了 `disabledReason` 時照樣是 `aria-disabled="true"` 加 `aria-busy="true"`。停用但可點用 `aria-disabled="true"`，這樣焦點和點擊都還在。停用並說明原因也用 `aria-disabled="true"`，焦點留著、點擊與 Enter、空白鍵由元件擋下；原因放在內層 button 外面一段看不見的文字，用 `aria-describedby` 指過去。
 - **ARIA 與 HTML 語意**：`loadingLabel` 的狀態文字是 `role="status"`，放在內層 button 外面，不算進按鈕名稱。
 - **ARIA 與 HTML 語意**：`ariaLabel`、`ariaPressed`、`ariaCurrent`、`ariaHaspopup`、`ariaExpanded` 會分別變成內層 button 的 `aria-label`、`aria-pressed`、`aria-current`、`aria-haspopup`、`aria-expanded`，沒設就不會出現。
 

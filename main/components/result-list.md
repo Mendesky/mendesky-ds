@@ -43,13 +43,13 @@
 
 ## 用法
 
-### Angular（v0.21.32）
+### Angular（v0.21.37）
 
 `app-result-list`
 
 ariaLabel（必填） · groups: ResultListGroup[] · state: ready|loading|empty|error · listId · [(activeId)] · [autoActivateFirst] [wrap] · itemTemplate · loadingText emptyText errorTitle errorDescription retryText [showRetry] announcement · groupAppearance: default|heading · (itemSelect) (activeOptionIdChange) (retry) · handleKeydown() resetActive()
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/?path=/docs/result-list--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/?path=/docs/result-list--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -62,7 +62,7 @@ ariaLabel（必填） · groups: ResultListGroup[] · state: ready|loading|empty
 | `activeId` | `string \| null` | `null` | 選中那一列的 id（你給的項目 id）。通常不用設，元件自己記；要從外面指定或讀取時跟 activeIdChange 寫成 [(activeId)]。設成清單裡沒有的 id 等於沒選中。 |
 | `autoActivateFirst` | `boolean` | `false` | 有結果就先選中第一列，使用者直接按 Enter 就選它。這時第一列按 ↑ 不會變成沒選中。 |
 | `wrap` | `boolean` | `false` | 最後一列按 ↓ 回第一列，第一列按 ↑ 到最後一列。 |
-| `itemTemplate` | `TemplateRef<ResultListItemContext> \| null` | `null` | 每一列的內容範本。範本拿得到那一列（let-item）與它是不是選中（let-active="active"）。不給就顯示圖示、名稱、說明。 |
+| `itemTemplate` | `TemplateRef<ResultListItemContext> \| null` | `null` | 每一列的內容範本。範本拿得到那一列（let-item）與它是不是選中（let-active="active"）。不給就顯示圖示、名稱、說明。選中的列是中藍底白字：自訂內容的字用 --text/body、--text/title、--text/body-light 這三個變數時，在選中的列上會自動變白；寫死顏色的不會變，要自己用 let-active 換色。列裡的 app-label：透明底的（LightWhite、Transparent、GreyOutline）跟著變白；有自己底色的（White、Grey16 這類）字色不變，不會白底白字。 |
 | `loadingText` | `string` | `'搜尋中'` | 載入中顯示的字，報讀軟體也念這句。 |
 | `emptyText` | `string` | `'找不到結果'` | 沒有結果時顯示的字，報讀軟體也念這句。 |
 | `errorTitle` | `string` | `'載入失敗'` | 載入失敗的標題：寫哪一塊沒載入。 |
@@ -143,6 +143,7 @@ onKeydown(event: KeyboardEvent): void {
 
 #### Angular 注意事項
 
+- 列的顏色跟 app-menu-item、app-select 的下拉選項、app-autocomplete 的選項共用同一組 --option/* token（2026-12-14 提案 C）：選中的列（鍵盤移到或滑鼠滑過）是中藍底白字（--option/hover），按住深一階（--option/pressed）。中藍底對白色清單底 4.52:1，所以不另外畫外框。強制色彩模式（Windows 高對比）下底色會被系統換掉，選中的列改畫系統醒目色內框。
 - handleKeydown(event) 回傳 true 表示這一下元件用掉了：↓↑ 移動選中，選中時 Enter 發 itemSelect；用掉的按鍵已經取消預設動作、不往外傳。沒選中的 Enter、其他按鍵、輸入法選字中、按著 Alt／Ctrl／⌘ 都回傳 false，交給你處理。
 - 只轉輸入框上的按鍵。清除鈕或旁邊按鈕上的 Enter 是按那顆按鈕，轉進來會變成選取清單裡的列。
 - **注意**：內容或狀態改變造成的選中變化（例如新結果裡沒有原本選中的那一列），activeIdChange 與 activeOptionIdChange 會晚一個 microtask 才送，避免在你的範本檢查到一半時改值。測試裡改完 groups 要 await fixture.whenStable() 再斷言。按鍵與滑鼠造成的變化是同步送的。

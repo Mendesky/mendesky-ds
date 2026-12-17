@@ -38,13 +38,13 @@
 
 ## 用法
 
-### Angular（v0.21.32）
+### Angular（v0.21.37）
 
 `app-select`
 
 options: SelectOption[]（{ value, label, disabled?, status?: { label } }）· placeholder size: S|M|L · [clearable] errorMessage errorPosition: top|bottom · CVA 控制 value/isDisabled
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -102,6 +102,7 @@ groupOptions: SelectOption[] = [
 - 狀態標記的型別 StatusMark 從 @mendesky/ds-angular 匯出，跟 app-tabs 的狀態標記是同一個型別。
 - 可輸入模式（[searchable]="true"）打開下拉、正在打字時，選取框的驚嘆號先藏起來；關上後再顯示。選項上的驚嘆號照常顯示。
 - 停用的選項或選取框，驚嘆號跟停用的文字一樣變灰。
+- 下拉清單的選項顏色跟 app-menu-item、app-autocomplete 的選項、app-result-list 的列共用同一組 --option/* token（2026-12-14 提案 C）：滑過、鍵盤移到是中藍底白字（--option/hover），按下深一階（--option/pressed）。選取框目前的值在下拉清單裡標成最深藍底白字（--option/selected），鍵盤移到別的選項也留著；它再被滑過、移到、按下時底色不變，改畫 2px 內框。目前的值是停用的選項時照停用的樣子。選項上的驚嘆號在這些有底色的狀態跟著字變白。強制色彩模式（Windows 高對比）下滑過、移到、按下改畫系統醒目色內框，目前的值用系統選取色實心底。
 - **注意**：標記的文字只有滑鼠滑過驚嘆號才看得到；下拉清單裡用方向鍵移動時，報讀軟體也念不到選項上的標記。用了標記，選中後的畫面一定要另外寫出原因。
 - status 只有 label 改變時，選項也會重畫；內容完全相同的新陣列不會重畫。
 

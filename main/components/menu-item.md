@@ -25,7 +25,7 @@
 | 選中 | `selected` 設成 true 時是最深的藍實心底（`--option/selected`）配白字。這一項再被滑過、用鍵盤移到或按下時，底色不變，裡面多一圈 2 px 的藍框（`--option/selected-hover-ring`，跟焦點框同色）；用鍵盤移到時，外圍不再畫焦點框，由這圈內框代替。選中的藍已經是色票裡最深的一階，再換底色就沒有更深的可以用，所以改畫框。選中只靠底色表示，不加打勾或其他符號。`tone` 設成 `danger` 的項目選中時，一樣是選中的樣子。在強制色彩模式下，改用系統的選取色當底色，一樣是實心底，字和那三個變數都換成系統的選取字色（`HighlightText`）；再滑過、移到或按下時，內框改用系統選取色配的字色（`HighlightText`），跟選取底配成一對；用系統的文字色的話，有些對比主題在選取底上只有約 1.4～1.9:1。 |
 | 危險 | `tone` 設成 `danger` 時是紅字（#c94848），圖示也是紅色；加了 `description` 也一樣，只有下面那行說明維持灰色。滑過、用鍵盤移到時是紅色實心底（`--option/danger-hover`）配白字，按下換成深一階的紅底（`--option/danger-pressed`）。強制色彩模式下跟一般項目一樣，滑過、移到、按下都是一圈內框。 |
 | 面板開著 | 設了 `opensPanel` 的選項，`panelOpen` 設成 true 時跟滑過一樣，是中藍實心底配白字；危險項目是滑過時的紅底；設了 `selected` 為 true 的項目維持選中的最深藍底。滑鼠移進旁邊的面板以後，這一項還是亮著，看得出面板是哪一項打開的。停用的選項不會變成這樣。在強制色彩模式下，藍底會被瀏覽器換掉，這時改用系統的選取色當底色，跟選中一樣，危險項目、滑過、按下時也是；Windows 原生選單打開子選單時，那一項也是這樣。 |
-| 停用 | 設了 `disabled` 就整項換成 `--color/grey/50`（#aaaaaa）：文字、圖示、說明都是這個灰，項目把 `--text/body`、`--text/title`、`--text/body-light` 三個變數也換成這個灰，自訂內容裡用這三個變數的字、透明底的 [Label](label.md) 都跟著變灰。文字一律是一般粗細，有說明也不加粗。比一般選項的灰字淺，看得出不能用，但原因還讀得清楚。沒有底色，滑過、按下都不會變。在選單裡鍵盤還是停得到，但點了、按了都沒反應，選單也不會關。強制色彩模式下，字和那三個變數都改用系統的停用字色（`GrayText`）。 |
+| 停用 | 設了 `disabled` 就整項換成 `--color/grey/50`（#aaaaaa）：文字、圖示、說明都是這個灰，項目把 `--text/body`、`--text/title`、`--text/body-light` 三個變數也換成這個灰，自訂內容裡用這三個變數的字、透明底的 [Label](label.md) 都跟著變灰。文字一律是一般粗細，有說明也不加粗。比一般選項的灰字淺，看得出不能用，但原因還讀得清楚。沒有底色，滑過、按下都不會變。在選單裡鍵盤還是停得到，但點了、按了都沒反應，選單也不會關。強制色彩模式下，字和那三個變數都改用系統的停用字色（`GrayText`）。不想在選項下方放原因時，設 `disabledReason`：滑鼠滑過、用方向鍵移到這一項時，選項右側出現提示框寫出原因。右邊放不下換到左側；窄畫面左右都放不下時放在選項下方，下方也放不下時放在上方，不會蓋住選項本身，箭頭跟著換邊。觸控裝置用手指或觸控筆點一下就出現，選單不會關；iPad 接了鍵盤、觸控板時一樣看得到。用滑鼠點開選單、焦點自動落在這一項時不會自己跳出來，要滑過才出現。滑鼠停在這一項上、或用方向鍵移到的焦點還在這一項上，這一項才變成停用時，原因會接著出現，不用移開再回來。用手指或觸控筆點了這一項、這一項才變成停用時，不會自己跳出來，再點一下才顯示。選單裡同一時間只有一個原因：滑鼠停在一個停用選項、再用方向鍵移到別項時，前一個原因先收起。設了 `disabledReason` 的停用選項不顯示 `details` 面板。 |
 
 ## 可以這樣做、不要這樣做
 
@@ -35,10 +35,11 @@
 - 跟這組單選不同類的動作，例如排序選單裡的「還原預設」，放在最後一列，上面用一條分隔線隔開，分隔線標成 role="separator"。
 - 刪除、封存這類危險動作，`tone` 設成 `danger`，文字也要寫清楚會做什麼，不要只靠紅色讓人看出危險。
 - 選項暫時不能用時設 `disabled`。停用的選項在選單裡鍵盤還停得到，用報讀軟體的人也聽得到有這一項。
-- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/iframe.html?id=menu-item--disabled&viewMode=story)）
-- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
+- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=menu-item--disabled&viewMode=story)）
+- 選項下方不想放字時，把原因寫在 `disabledReason`：滑過或用方向鍵移到才出現在右側。滑鼠、鍵盤、觸控、報讀軟體都拿得到原因。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=menu-item--disabled-reason&viewMode=story)）
+- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
 - 按了以後選單內容會換掉、要留在選單裡的選項，設 `keepMenuOpen`，例如 [Action Menu](action-menu.md) 載入失敗時的「重試」：按了選單不關，回到載入中的骨架。一般動作不要設，執行完就該關選單。
-- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/iframe.html?id=menu-item--details&viewMode=story)）
+- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/iframe.html?id=menu-item--details&viewMode=story)）
 - 要在文字後面標出類型或狀態，就把 [Label](label.md) 放進自訂內容。顏色設成 LightWhite 的標籤，底色變深時會自動變成白字，不用自己寫滑過、選中的樣式；GreyOutline、Transparent 這類灰字標籤不會跟著變，疊在深色底上會看不清楚。
 
 ### 不要這樣做
@@ -48,35 +49,36 @@
 - 不要用 `selected` 做可以同時選好幾項的多選。放在選單裡時，報讀軟體會把它當成「一組裡只能選一個」來念。要多選就用 [Check Chip](check-chip.md)。
 - 不要在選單外面拿它當一般的操作按鈕，例如送出、取消。選單外只用在想跟選單長得一樣的一組單選，其他操作用 [Button](button.md)。
 - 不要在點了就關掉選單的選項上設 `opensPanel`，例如執行完就結束的動作，或關掉選單、改打開置中 [Dialog](dialog.md) 的選項。右箭頭告訴使用者「選單會留著，旁邊多一個面板」，用錯地方會讓人以為選單還在。
-- 一句話講得完的不要用 `details`，寫在 `description`。說明直接顯示在選項下方，不用滑過才看得到。停用的原因也一樣寫在 `description`。
+- 一句話講得完的不要用 `details`，寫在 `description`。說明直接顯示在選項下方，不用滑過才看得到。停用的原因也一樣寫在 `description`，或寫在 `disabledReason` 改成滑過才顯示。
 - 不要只靠 `details` 傳達一定要知道的事。滑鼠要滑過才看得到面板，觸控裝置上完全看不到。
 - 同一項不要同時設 `opensPanel` 和 `details`，這時 `details` 不會生效。旁邊的面板裡要放按鈕或輸入框時用 `opensPanel`，只是要多看幾行說明時用 `details`。
 - 使用者沒有權限的選項不要放進選單，也不要用停用表示。停用留給「現在不能用，但做完某件事就能用」的情況，並在說明寫出原因；沒有權限的人看到一個永遠不能按的選項，只會多一個干擾。
 
 ## 用法
 
-### Angular（v0.21.32）
+### Angular（v0.21.37）
 
 `app-menu-item`
 
-label（必填）· description · icon · tone: neutral|danger · [disabled] · [selected]: boolean|null（null＝一般動作）· opensPanel: 'dialog'|null · [panelOpen] · [keepMenuOpen]（點了不關選單） · [details]: string[]（補充說明面板） · (itemClick) · 文字後面可投影 app-label
+label（必填）· description · icon · tone: neutral|danger · [disabled] · disabledReason · [selected]: boolean|null（null＝一般動作）· opensPanel: 'dialog'|null · [panelOpen] · [keepMenuOpen]（點了不關選單） · [details]: string[]（補充說明面板） · (itemClick) · 文字後面可投影 app-label
 
-[在範例網站看全部 10 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 15 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
 | `label` | `string` |  | 這一項要做什麼，或代表哪一個值。必填。 |
-| `description` | `string` | `''` | 顯示在文字下方的說明。有值時文字變成粗體標題（一般項目是深色，tone 是 danger 時維持紅字），說明用淺灰色；一行最寬 16em（約 16 個字），超過就換行。內層按鈕用 aria-describedby 指向它，不算進名稱。停用時用它寫原因。空字串不顯示。 |
+| `description` | `string` | `''` | 顯示在文字下方的說明。有值時文字變成粗體標題（一般項目是深色，tone 是 danger 時維持紅字），說明用灰色（--text/body，跟一般文字同色；--text/body-light 在白底只有 3.07:1，小字不夠）；一行最寬 16em（約 16 個字），超過就換行。內層按鈕用 aria-describedby 指向它，不算進名稱。停用時用它寫原因。空字串不顯示。 |
 | `icon` | `string` | `''` | 文字左邊的圖示，填 DS 圖示名稱（例如 Trash-Del、Archive）。顏色跟著文字走，報讀軟體不念。空字串不顯示。 |
-| `tone` | `MenuItemTone` | `'neutral'` | 'neutral' \| 'danger'。danger 是紅字的危險動作，滑過、按下跟 ghost 危險按鈕一樣。 |
-| `disabled` | `boolean` | `false` | 停用。內層按鈕用 aria-disabled="true"，不用原生 disabled，所以在選單裡方向鍵還停得到；點了、按 Enter 都不會發 itemClick，選單也不會關。整項換成灰 50（--color/grey/50），標題不加粗；原因寫在 description。 |
-| `selected` | `boolean \| null` | `null` | 不設（null）是一般動作；設成 true／false 就是一組單選裡的一個值，true 是選中（深藍實心底）。在 app-action-menu 裡輸出 role="menuitemradio" 與 aria-checked；在選單外輸出 aria-pressed。 |
+| `tone` | `MenuItemTone` | `'neutral'` | 'neutral' \| 'danger'。danger 是紅字的危險動作。滑過、鍵盤移到、面板開著時是紅底白字（--option/danger-hover），按下再深一階（--option/danger-pressed）。 |
+| `disabled` | `boolean` | `false` | 停用。內層按鈕用 aria-disabled="true"，不用原生 disabled，所以在選單裡方向鍵還停得到；點了、按 Enter 都不會發 itemClick，選單也不會關。整項換成灰 50（--color/grey/50），標題不加粗；原因寫在 description，或不想在選項下方放字時寫在 disabledReason（滑過才顯示）。 |
+| `disabledReason` | `string` | `''` | 停用的原因，用提示框顯示，選項下方不放字。disabled 為 true 而且這裡有字時：滑鼠滑過、用方向鍵移到這一項時，選項右側 8px 出現提示框（右邊放不下換到左側；窄畫面兩側都放不下時放在選項下方，下方也放不下放上方，不蓋住選項自己，會暫時蓋住相鄰的選項；白底 #686868 字，5.57:1，長原因最寬 520px 換行，窄畫面不超過視窗寬）；觸控裝置點一下出現（手指、觸控筆都算，選單不關），點別處或 4 秒後關；iPad 接鍵盤、觸控板時滑過、方向鍵移到也看得到。同一時間只顯示一個停用原因：滑鼠停在一項、再用方向鍵移到別項時，原本那個關掉。變成停用並帶原因時，滑鼠停在這一項上、或用方向鍵移到的焦點還在這一項上，原因會接著出現，不用移開再回來；用手指或觸控筆點了這一項、這一項才變成停用時，不會自己跳出來，再點一下才顯示。用滑鼠點開選單、焦點被放到這一項時不出現，要滑過。報讀軟體念名稱、「停用」，接著從 aria-describedby 念原因（有 description 時說明在前）。這時不顯示補充說明面板（details），兩個浮層會疊在同一側。選單關掉時提示框一起移除。外觀跟一般停用一樣。沒停用時設了也沒作用。選單外（例如篩選面板的排序區）也一樣有作用。 |
+| `selected` | `boolean \| null` | `null` | 不設（null）是一般動作；設成 true／false 就是一組單選裡的一個值，true 是選中（最深藍實心底白字，不加打勾）；選中的項目再滑過、鍵盤移到、按下時底色不變，改畫 2px 內框。在 app-action-menu 裡輸出 role="menuitemradio" 與 aria-checked；在選單外輸出 aria-pressed。 |
 | `opensPanel` | `MenuItemPanel \| null` | `null` | 點了會在旁邊打開面板時設 'dialog'（面板裡是按鈕、輸入框這類一般內容）。右邊加 RightArrow 箭頭，內層按鈕輸出 aria-haspopup 與 aria-expanded。在 app-action-menu 裡點了不關選單，焦點留在這一項；焦點在上面時按右方向鍵也會發 itemClick。面板已經開著時按右方向鍵不發，改成把焦點移進面板（面板要用 fixedMode 加固定座標打開、ancestorAnchorEl 指回這一項）。 |
-| `panelOpen` | `boolean` | `false` | 旁邊的面板開著沒。設了 opensPanel 才有作用：輸出成 aria-expanded，true 時跟滑過一樣亮著（危險項目是淺紅底）。面板開關由使用端自己管。 |
+| `panelOpen` | `boolean` | `false` | 旁邊的面板開著沒。設了 opensPanel 才有作用：輸出成 aria-expanded，true 時跟滑過一樣是中藍底白字（危險項目是紅底白字）。面板開關由使用端自己管。 |
 | `keepMenuOpen` | `boolean` | `false` | 放在 app-action-menu 裡時，點了（或按 Enter、空白鍵）不關選單。用在按了之後選單內容會換掉、要留在選單裡的項目，例如載入失敗時的「重試」：使用端在 itemClick 裡把動作選單的 loading 設回 true，選單回到骨架。一般動作不要設，執行完就該關。放在選單外沒有作用。DS v0.21.18 起。 |
-| `details` | `readonly string[] \| null` | `null` | 補充說明，每一個字串是一條，只能是純文字。滑過這一項，或用鍵盤移到這一項時，選單右邊出現一塊面板，標題是 label，下面列出每一條；用滑鼠點開選單時不會自己出現。滑鼠移出選單時面板留著，滑過沒有 details 的項目才收起來，選單關掉就消失。內層按鈕的 aria-describedby 另外指向藏起來的條列文字，接在 description 後面念。只在 app-action-menu 裡有作用；設了 opensPanel 時不生效。null 或空陣列不顯示。 |
+| `details` | `readonly string[] \| null` | `null` | 補充說明，每一個字串是一條，只能是純文字。滑過這一項，或用鍵盤移到這一項時，選單右邊出現一塊面板，標題是 label，下面列出每一條；用滑鼠點開選單時不會自己出現。滑鼠移出選單時面板留著，滑過沒有 details 的項目才收起來，選單關掉就消失。內層按鈕的 aria-describedby 另外指向藏起來的條列文字，接在 description 後面念。只在 app-action-menu 裡有作用；設了 opensPanel 時不生效；停用而且有 disabledReason 時不顯示面板，條列也不念（兩個浮層會疊在同一側）。null 或空陣列不顯示。 |
 | `(itemClick)` | `EventEmitter<void>` |  | 點一下，或焦點在上面時按 Enter、空白鍵就會觸發；停用時不觸發。 |
 
 #### 程式碼範例
@@ -110,6 +112,16 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
   <app-menu-item label="封存項目" icon="Archive" [disabled]="!!archiveBlockedReason()"
     [description]="archiveBlockedReason()" (itemClick)="archive()"></app-menu-item>
   <app-menu-item label="刪除項目" icon="Trash-Del" tone="danger" (itemClick)="remove()"></app-menu-item>
+</app-action-menu>
+```
+
+**停用的原因用提示框顯示、選項下方不放字（disabledReason）：滑過或用方向鍵移到時右側出現**
+
+```html
+<app-action-menu ariaLabel="匯入" (closeMenu)="importOpen.set(false)">
+  <app-menu-item label="從檔案匯入" (itemClick)="importFile()"></app-menu-item>
+  <app-menu-item label="從來源匯入" [disabled]="!!sourceBlockedReason()"
+    [disabledReason]="sourceBlockedReason()" (itemClick)="importSource()"></app-menu-item>
 </app-action-menu>
 ```
 
@@ -171,7 +183,9 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 
 - app-menu-item 透過注入（MENU_CONTEXT）找外層的 app-action-menu 登記：直接寫在 app-action-menu 的內容裡（包在 @if、@for、*ngFor 裡也可以），那個動作選單就變成選單模式；寫在 app-action-menu 外面就是選單外的單選按鈕。只找同一個範本：寫在你自己元件範本裡的 app-menu-item，就算那個元件被放進 app-action-menu，也一樣是選單外的按鈕，不會把外面的浮層變成選單；用 ViewContainerRef.createComponent 或 NgComponentOutlet 動態建立的也一樣。
 - **注意**：要聽 (itemClick)，不要在 app-menu-item 上聽 (click)。停用的項目沒有用原生 disabled，裡面按鈕的 click 事件照樣會冒到外框，(click) 在停用時也會觸發。
-- 投影進來的 app-label 用 LightWhite 時，字色來自 CSS 變數 --text/body-light。滑過、按下、選中、面板開著時元件會把這個變數改成淺色，所以標籤字會跟著變白；停用時改成灰 50，跟標題一樣。其他寫死顏色的自訂內容不會變。
+- 狀態顏色跟 app-select 的下拉選項、app-autocomplete 的選項、app-result-list 的列共用同一組 --option/* token（2026-12-14 提案 C）：滑過、鍵盤移到是中藍底白字（--option/hover），按下深一階（--option/pressed），選中是最深藍底白字（--option/selected）。鍵盤移到時除了中藍底，外側的焦點框照舊畫；選中的項目再滑過、鍵盤移到、按下時，底色不變，改畫 2px 內框（--option/selected-hover-ring）。強制色彩模式（Windows 高對比）下滑過、鍵盤移到、按下改畫系統醒目色內框，選中用系統選取色實心底，兩者分得出來。
+- 在 app-action-menu 裡，焦點跟著滑鼠，選單裡永遠只有一列有底色（2026-12-14 選定，跟 Windows、Mac 內建選單一樣）。滑鼠移到可用的項目，焦點就移過去，按 Enter 執行的就是看到的那一項；停用的項目不搶焦點，滑鼠移出選單焦點留在原處；焦點不在選單裡時（例如 autoFocusFirst 設 false、焦點留在錨點輸入框）不搶。捲動時滑鼠停著不動不算移動。「鍵盤移到」的底色和外側焦點框只在最後一次操作是鍵盤時才有：用滑鼠點開選單時第一項有焦點但不塗色，Safari 也一樣。滑鼠停在一項上改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠下那一項不算滑過，滑鼠一動就恢復。報讀軟體會念出滑鼠移到的那一項。選單外的 app-menu-item 照舊：鍵盤焦點的底色看瀏覽器的鍵盤焦點（:focus-visible），焦點不跟著滑鼠。
+- 投影進來的 app-label：透明底的（LightWhite、Transparent、GreyOutline）字直接畫在項目的底色上，字色來自 CSS 變數 --text/body、--text/title、--text/body-light。滑過、鍵盤移到、按下、選中、面板開著時元件把這三個變數改成白色，標籤字跟著變白；停用時改成灰 50，跟標題一樣。有自己底色的標籤（White、Grey16、Grey25、Green 這類）字色跟自己的底配，不會變白。自訂內容用這三個變數的字也一樣會變；寫死顏色的不會變。
 - ancestorAnchorEl 要的是元素，不是元件。用 viewChild('exportItem', { read: ElementRef }) 取到 ElementRef，傳它的 nativeElement（app-menu-item 的元素）；不傳的話，點面板裡面會把外面的選單當成點外面關掉，再按一次「匯出」也會先關掉面板、放開時又打開。
 - 補充說明面板由外層的 app-action-menu 畫，搬到 body 底下，所以一個選單同時只有一塊。面板寬 320px，放在選單右邊隔 8px、頂端對齊那一列；右邊放不下改放左邊，下面放不下往上移。左右都放不下 320px 時放在空間大的那邊、縮窄到放得下，不到 200px 就不顯示；面板不蓋住選單，疊放層級跟選單一樣。頁面捲動、選單移動或視窗大小改變時跟著重新對齊。點面板算點在選單裡：選單不關，底下的東西也不會被點到，焦點留在選單的那一項。觸控裝置上不顯示（條件是 (hover: none) and (pointer: coarse)），所以一定要知道的事不要只寫在 details。
 - 文字後面的自訂內容放在內層按鈕裡、沒有 aria-hidden，報讀軟體會把它接在 label 後面一起念進名稱，例如「項目 C 圖片 已封存」。
@@ -193,9 +207,9 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 - **報讀軟體**：接在文字後面的自訂內容也算進名稱，報讀軟體會接在 `label` 後面一起念，例如「項目 C 已封存」。
 - **報讀軟體**：放在選單外面時，設了 `selected` 的會念成切換按鈕，並念出已按下或未按下；沒設的就念成一般按鈕。
 - **報讀軟體**：`description` 不算進名稱，報讀軟體會在名稱之後把它當成補充說明念出來。
-- **報讀軟體**：`details` 的每一條也不算進名稱，報讀軟體會接在 `description` 後面一起念。畫面上的面板不會再被念一次。觸控裝置看不到面板、視窗太窄不顯示面板時，用報讀軟體的人一樣聽得到這幾條。
+- **報讀軟體**：`details` 的每一條也不算進名稱，報讀軟體會接在 `description` 後面一起念。畫面上的面板不會再被念一次。觸控裝置看不到面板、視窗太窄不顯示面板時，用報讀軟體的人一樣聽得到這幾條。停用而且設了 `disabledReason` 的選項不念這幾條，改念原因。
 - **報讀軟體**：設了 `opensPanel` 的選項會另外念出「有彈出視窗」，面板開著時再念出「已展開」，關著時念出「已收合」。
-- **報讀軟體**：圖示和右箭頭都不會念。停用的選項會念出它是停用的。
+- **報讀軟體**：圖示和右箭頭都不會念。停用的選項會念出它是停用的；設了 `disabledReason` 的，接著念出原因（有 `description` 時說明在前）。
 - **動態**：滑過、按下時底色和字色有 0.15 秒的過渡。使用者在系統裡開了「減少動態」，就直接換色。
 
 ### 網頁專屬
@@ -204,7 +218,7 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 - **ARIA 與 HTML 語意**：放在選單外面時，`<button>` 不加角色；設了 `selected` 就用 aria-pressed 標出按下或未按下。
 - **ARIA 與 HTML 語意**：停用用 aria-disabled="true"，不用原生 disabled，所以在選單裡方向鍵還停得到。
 - **ARIA 與 HTML 語意**：有 `description` 時，`<button>` 用 aria-describedby 指向說明文字。
-- **ARIA 與 HTML 語意**：有 `details` 時，aria-describedby 另外指向一段藏起來的文字，內容是 `details` 的每一條；兩個都有時，`description` 在前。畫面上的補充說明面板標了 aria-hidden="true"。
+- **ARIA 與 HTML 語意**：有 `details` 時，aria-describedby 另外指向一段藏起來的文字，內容是 `details` 的每一條；兩個都有時，`description` 在前。停用而且設了 `disabledReason` 時不指向這段文字，改指向原因。畫面上的補充說明面板標了 aria-hidden="true"。
 - **ARIA 與 HTML 語意**：設了 `opensPanel` 時，`<button>` 用 aria-haspopup 標出面板的種類，用 aria-expanded 跟著 `panelOpen` 標出 "true" 或 "false"。目前只有 `dialog` 一種：面板裡是按鈕、輸入框這類一般內容，不是另一個選單。面板外框要自己標 role="dialog"，並直接寫 aria-label 屬性取名字，名字跟這一項的 `label` 一樣。不要用 [Action Menu](action-menu.md) 的 `ariaLabel`：面板裡沒放 [Menu Item](menu-item.md)，`ariaLabel` 不會輸出，會得到一個沒有名字的對話框。
 
 ## 注意事項

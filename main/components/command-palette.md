@@ -39,13 +39,13 @@
 
 ## 用法
 
-### Angular（v0.21.32）
+### Angular（v0.21.37）
 
 `app-command-palette`
 
 isOpen · ariaLabel（必填） · inputLabel placeholder · [(query)] · groups state itemTemplate · [autoActivateFirst] [wrap] · listLabel loadingText emptyText errorTitle errorDescription retryText announcement · [showHints] selectHint · width maxHeight · (itemSelect) (querySubmit) (retry) (closeRequest) (afterLeave) · [paletteEnd] 投影到搜尋框右邊
 
-[在範例網站看全部 3 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.32/components/?path=/docs/command-palette--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 3 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.37/components/?path=/docs/command-palette--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -124,6 +124,7 @@ isOpen · ariaLabel（必填） · inputLabel placeholder · [(query)] · groups
 - 關掉面板時元件會把字清空、把選中清掉，並送一次 queryChange 空字串，重開不會看到上一次的字。你那邊的結果也要跟著清：收到空字串時把 groups 清掉或換回還沒打字時的內容。
 - **注意**：itemSelect 之後面板不會自己關。開啟那一筆要等後端時，自己擋住重複觸發（例如加一個「開啟中」的旗標）：使用者連按兩下 Enter 會收到兩次 itemSelect。
 - 「只有一筆結果時按 Enter 直接開」這類規則由使用端在 querySubmit 裡決定，元件不做。
+- 結果的列就是 app-result-list，顏色跟它一樣：選中的列是中藍底白字，按住深一階（--option/* token，2026-12-14 提案 C）。
 - 面板要一直留在範本裡，用 isOpen 開關。用 @if 把整個面板拿掉的話，關閉時的清空通知（queryChange 空字串）送不出來，退場動畫也不會跑。
 - 按了重試鈕之後，焦點會回到輸入框：重試鈕接著會消失，焦點不放回去會掉出面板。
 - 不放在 paletteEnd 的投影內容會出現在清單上面，適合放一行說明，例如可以搜尋的範圍。
