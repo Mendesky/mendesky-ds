@@ -28,7 +28,7 @@ export const menuItemSpec: ComponentSpec = {
     { name: '選中', description: '`selected` 設成 true 時是最深的藍實心底（`--option/selected`）配白字。這一項再被滑過、用鍵盤移到或按下時，底色不變，裡面多一圈 2 px 的藍框（`--option/selected-hover-ring`，跟焦點框同色）；用鍵盤移到時，外圍不再畫焦點框，由這圈內框代替。選中的藍已經是色票裡最深的一階，再換底色就沒有更深的可以用，所以改畫框。選中只靠底色表示，不加打勾或其他符號。`tone` 設成 `danger` 的項目選中時，一樣是選中的樣子。在強制色彩模式下，改用系統的選取色當底色，一樣是實心底，字和那三個變數都換成系統的選取字色（`HighlightText`）；再滑過、移到或按下時，內框改用系統選取色配的字色（`HighlightText`），跟選取底配成一對；用系統的文字色的話，有些對比主題在選取底上只有約 1.4～1.9:1。' },
     { name: '危險', description: '`tone` 設成 `danger` 時是紅字（#c94848），圖示也是紅色；加了 `description` 也一樣，只有下面那行說明維持灰色。滑過、用鍵盤移到時是紅色實心底（`--option/danger-hover`）配白字，按下換成深一階的紅底（`--option/danger-pressed`）。強制色彩模式下跟一般項目一樣，滑過、移到、按下都是一圈內框。' },
     { name: '面板開著', description: '設了 `opensPanel` 的選項，`panelOpen` 設成 true 時跟滑過一樣，是中藍實心底配白字；危險項目是滑過時的紅底；設了 `selected` 為 true 的項目維持選中的最深藍底。滑鼠移進旁邊的面板以後，這一項還是亮著，看得出面板是哪一項打開的。停用的選項不會變成這樣。在強制色彩模式下，藍底會被瀏覽器換掉，這時改用系統的選取色當底色，跟選中一樣，危險項目、滑過、按下時也是；Windows 原生選單打開子選單時，那一項也是這樣。' },
-    { name: '停用', description: '設了 `disabled` 就整項換成 `--color/grey/50`（#aaaaaa）：文字、圖示、說明都是這個灰，項目把 `--text/body`、`--text/title`、`--text/body-light` 三個變數也換成這個灰，自訂內容裡用這三個變數的字、透明底的 #label 都跟著變灰。文字一律是一般粗細，有說明也不加粗。比一般選項的灰字淺，看得出不能用，但原因還讀得清楚。沒有底色，滑過、按下都不會變。在選單裡鍵盤還是停得到，但點了、按了都沒反應，選單也不會關。強制色彩模式下，字和那三個變數都改用系統的停用字色（`GrayText`）。不想在選項下方放原因時，設 `disabledReason`：滑鼠滑過、用方向鍵移到這一項時，選項右側出現提示框寫出原因（右邊放不下換到左側），觸控裝置點一下就出現，選單不會關；用滑鼠點開選單、焦點自動落在這一項時不會自己跳出來，要滑過才出現。' },
+    { name: '停用', description: '設了 `disabled` 就整項換成 `--color/grey/50`（#aaaaaa）：文字、圖示、說明都是這個灰，項目把 `--text/body`、`--text/title`、`--text/body-light` 三個變數也換成這個灰，自訂內容裡用這三個變數的字、透明底的 #label 都跟著變灰。文字一律是一般粗細，有說明也不加粗。比一般選項的灰字淺，看得出不能用，但原因還讀得清楚。沒有底色，滑過、按下都不會變。在選單裡鍵盤還是停得到，但點了、按了都沒反應，選單也不會關。強制色彩模式下，字和那三個變數都改用系統的停用字色（`GrayText`）。不想在選項下方放原因時，設 `disabledReason`：滑鼠滑過、用方向鍵移到這一項時，選項右側出現提示框寫出原因。右邊放不下換到左側；窄畫面左右都放不下時放在選項下方，下方也放不下時放在上方，不會蓋住選項本身，箭頭跟著換邊。觸控裝置用手指或觸控筆點一下就出現，選單不會關；iPad 接了鍵盤、觸控板時一樣看得到。用滑鼠點開選單、焦點自動落在這一項時不會自己跳出來，要滑過才出現。焦點或滑鼠已經在這一項、這一項才變成停用時，原因接著出現。選單裡同一時間只有一個原因：滑鼠停在一個停用選項、再用方向鍵移到別項時，前一個原因先收起。設了 `disabledReason` 的停用選項不顯示 `details` 面板。' },
   ],
   a11y: {
     keyboard: [
@@ -49,7 +49,7 @@ export const menuItemSpec: ComponentSpec = {
       '接在文字後面的自訂內容也算進名稱，報讀軟體會接在 `label` 後面一起念，例如「項目 C 已封存」。',
       '放在選單外面時，設了 `selected` 的會念成切換按鈕，並念出已按下或未按下；沒設的就念成一般按鈕。',
       '`description` 不算進名稱，報讀軟體會在名稱之後把它當成補充說明念出來。',
-      '`details` 的每一條也不算進名稱，報讀軟體會接在 `description` 後面一起念。畫面上的面板不會再被念一次。觸控裝置看不到面板、視窗太窄不顯示面板時，用報讀軟體的人一樣聽得到這幾條。',
+      '`details` 的每一條也不算進名稱，報讀軟體會接在 `description` 後面一起念。畫面上的面板不會再被念一次。觸控裝置看不到面板、視窗太窄不顯示面板時，用報讀軟體的人一樣聽得到這幾條。停用而且設了 `disabledReason` 的選項不念這幾條，改念原因。',
       '設了 `opensPanel` 的選項會另外念出「有彈出視窗」，面板開著時再念出「已展開」，關著時念出「已收合」。',
       '圖示和右箭頭都不會念。停用的選項會念出它是停用的；設了 `disabledReason` 的，接著念出原因（有 `description` 時說明在前）。',
     ],
@@ -61,7 +61,7 @@ export const menuItemSpec: ComponentSpec = {
       '放在選單外面時，`<button>` 不加角色；設了 `selected` 就用 aria-pressed 標出按下或未按下。',
       '停用用 aria-disabled="true"，不用原生 disabled，所以在選單裡方向鍵還停得到。',
       '有 `description` 時，`<button>` 用 aria-describedby 指向說明文字。',
-      '有 `details` 時，aria-describedby 另外指向一段藏起來的文字，內容是 `details` 的每一條；兩個都有時，`description` 在前。畫面上的補充說明面板標了 aria-hidden="true"。',
+      '有 `details` 時，aria-describedby 另外指向一段藏起來的文字，內容是 `details` 的每一條；兩個都有時，`description` 在前。停用而且設了 `disabledReason` 時不指向這段文字，改指向原因。畫面上的補充說明面板標了 aria-hidden="true"。',
       '設了 `opensPanel` 時，`<button>` 用 aria-haspopup 標出面板的種類，用 aria-expanded 跟著 `panelOpen` 標出 "true" 或 "false"。目前只有 `dialog` 一種：面板裡是按鈕、輸入框這類一般內容，不是另一個選單。面板外框要自己標 role="dialog"，並直接寫 aria-label 屬性取名字，名字跟這一項的 `label` 一樣。不要用 #action-menu 的 `ariaLabel`：面板裡沒放 #menu-item，`ariaLabel` 不會輸出，會得到一個沒有名字的對話框。',
     ],
   },
