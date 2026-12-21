@@ -129,7 +129,7 @@ const RECEIVER = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.u
  * 做一個有範例框的元件頁：兩個框（原本 140、400px，框線 1px、border-box，跟文件網站一樣），
  * 頁面用 receiver（收高度的程式原始碼；null 是沒有接上）。回傳網站目錄。
  */
-function framesSite(receiver) {
+function framesSite(receiver, { delay = 0 } = {}) {
   const site = mkdtempSync(path.join(tmpdir(), 'smoke-frames-'));
   mkdirSync(path.join(site, 'components'));
   if (receiver !== null) writeFileSync(path.join(site, 'receiver.mjs'), receiver);
@@ -139,14 +139,16 @@ function framesSite(receiver) {
     path.join(site, 'components', 'demo.html'),
     `<!doctype html><html><head><meta charset="utf-8"><style>.ds-story { display: block; width: 300px; border: 1px solid #ccc; box-sizing: border-box; }</style></head>` +
       `<body><div id="app"><div class="VPContent">元件頁${frame('a', 140)}<div style="height:1500px"></div>${frame('b', 400)}</div></div>` +
-      (receiver === null ? '' : `<script type="module">import { startStoryFrameHeights } from '/main/receiver.mjs'; startStoryFrameHeights(window);</script>`) +
+      (receiver === null
+        ? ''
+        : `<script type="module">import { startStoryFrameHeights } from '/main/receiver.mjs'; setTimeout(() => startStoryFrameHeights(window), ${delay});</script>`) +
       `</body></html>`,
   );
   return site;
 }
 
-async function smokeFrames(receiver, options = {}) {
-  const site = framesSite(receiver);
+async function smokeFrames(receiver, options = {}, siteOptions = {}) {
+  const site = framesSite(receiver, siteOptions);
   try {
     return await smokeGuides(site, '/main/', { componentIds, timeout: 3000, ...options });
   } finally {
@@ -154,7 +156,7 @@ async function smokeFrames(receiver, options = {}) {
   }
 }
 
-test('範例框接上收高度的程式 → 通過；畫面外（lazy 載入）的框也量到，兩個框 × 三種回報都量過', async () => {
+test('文件網站先開始收、範例後載入 → 通過；畫面外（lazy 載入）的框也量到，兩個框 × 三種回報都量過', async () => {
   const result = await smokeFrames(RECEIVER, { requireFrames: true });
   assert.deepEqual(result.failures, []);
   assert.equal(result.framesChecked, 6);
@@ -187,4 +189,11 @@ test('要量範例框卻一個都沒量到 → 失敗，不能當成通過', asy
   const result = await smokeGuides(path.join(fixtures, 'ok'), '/main/', { componentIds, requireFrames: true });
   assert.equal(result.framesChecked, 0);
   assert.ok(result.failures.some((f) => /沒有量到任何範例框/.test(f)), result.failures.join('\n'));
+});
+
+test('範例先載入、先送了高度，文件網站 800ms 後才開始收 → 開始收時補問，框照樣變高', async () => {
+  // 假範例頁一載入就送高度；收高度的程式晚 800ms 才啟動，第一則一定掉。拿掉補問，這條就會失敗
+  const result = await smokeFrames(RECEIVER, { requireFrames: true }, { delay: 800 });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.framesChecked, 6);
 });

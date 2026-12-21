@@ -86,17 +86,22 @@ const V2_SECTIONS = [
 
 /** 跟 scripts/story-frame-height.mjs 的訊息類型相同 */
 const STORY_HEIGHT_MESSAGE = 'mendesky-ds:story-height';
+const STORY_HEIGHT_REQUEST = 'mendesky-ds:story-height-request';
 /** 範例框的接線檢查：假範例依序回報的高度；null 是一則都不送 */
 const FRAME_MODES = [300, 50, null];
 /** 文件網站嵌入的單一範例網址（scripts/storybook-urls.mjs 的 storyUrl） */
 const STORY_URL = /\/iframe\.html\?.*viewMode=story/;
 
-/** 假範例頁：照 mode 回報高度，mode 是 null 就什麼都不送 */
+/**
+ * 假範例頁：載入後照 mode 回報高度，外面那一頁詢問時再送一次（跟範例網站的回報程式一樣）；mode 是 null 就什麼都不送
+ */
 const stubStory = (mode) =>
   `<!doctype html><html><body><script>` +
   (mode === null
     ? ''
-    : `parent.postMessage({ type: ${JSON.stringify(STORY_HEIGHT_MESSAGE)}, id: new URLSearchParams(location.search).get('id'), height: ${mode} }, '*');`) +
+    : `const send = () => parent.postMessage({ type: ${JSON.stringify(STORY_HEIGHT_MESSAGE)}, id: new URLSearchParams(location.search).get('id'), height: ${mode} }, '*');` +
+      `send();` +
+      `addEventListener('message', (e) => { if (e.source === parent && e.data && e.data.type === ${JSON.stringify(STORY_HEIGHT_REQUEST)}) send(); });`) +
   `</script></body></html>`;
 
 /**

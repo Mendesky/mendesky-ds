@@ -11,11 +11,17 @@
 //      同網域的其他頁面也是這個 origin，只看 origin 擋不住
 //   3. 格式對：類型名稱正確，高度是有限的正數
 // 收不到訊息（舊版範例網站、Vue 版範例網站、範例載入失敗）就維持框原本的高度。
+//
+// 補問：範例可能比這裡先載入完、先送了高度，那時還沒有人在收，那一則就掉了（範例只在高度改變時才送）。
+// 所以開始收時，對頁面上每個範例框問一次：{ type: 'mendesky-ds:story-height-request' }，範例會再送一次目前的高度。
+// 詢問沒有任何資料，送給任何 origin（'*'）：還沒載入完的框，視窗還是 about:blank，指定 origin 會在主控台報錯；
+// 那些框載入完會自己送，不需要問。範例那邊只回應 window.parent 送來、格式正確的詢問，回覆也只送給 window.parent。
 // 框只會變高、不會比原本矮（原本的 height 是最小值），最高 MAX_FRAME_HEIGHT，再高就在框裡捲動。
 //
 // 這支檔案不依賴 Node，文件網站的瀏覽器端（site/.vitepress/theme/index.ts）直接用；測試在 story-frame-height.test.mjs。
 
 export const STORY_HEIGHT_MESSAGE = 'mendesky-ds:story-height';
+export const STORY_HEIGHT_REQUEST = 'mendesky-ds:story-height-request';
 
 /** 框的最大高度（px）。萬一某支範例的高度跟著框高走，每次回報都更高，到這裡就停 */
 export const MAX_FRAME_HEIGHT = 1000;
@@ -56,8 +62,13 @@ export function findReportingFrame(event, frames) {
   return null;
 }
 
+/** 請頁面上每個範例框再送一次目前的高度（補問）。frames：用到 contentWindow */
+export function requestStoryHeights(frames) {
+  for (const frame of frames) frame.contentWindow?.postMessage({ type: STORY_HEIGHT_REQUEST }, '*');
+}
+
 /**
- * 開始收範例框的高度；回傳停止收的函式。
+ * 開始收範例框的高度，並補問一次已經在頁面上的範例框；回傳停止收的函式。
  * 框原本的 height 屬性是最小值；調整時改框的 style.height，height 屬性不動。
  */
 export function startStoryFrameHeights(win) {
@@ -72,5 +83,6 @@ export function startStoryFrameHeights(win) {
     frame.style.height = `${frameHeight(height, minHeight, border)}px`;
   };
   win.addEventListener('message', onMessage);
+  requestStoryHeights(win.document.querySelectorAll(STORY_FRAME_SELECTOR));
   return () => win.removeEventListener('message', onMessage);
 }

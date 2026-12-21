@@ -1,7 +1,7 @@
 // 範例框跟著內容變高（story-frame-height.mjs）的測試：哪些訊息可以調整框、框要調成多高。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STORY_HEIGHT_MESSAGE, MAX_FRAME_HEIGHT, frameHeight, findReportingFrame } from './story-frame-height.mjs';
+import { STORY_HEIGHT_MESSAGE, STORY_HEIGHT_REQUEST, MAX_FRAME_HEIGHT, frameHeight, findReportingFrame, requestStoryHeights } from './story-frame-height.mjs';
 
 const SB = 'https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/';
 const frame = (name, src = `${SB}iframe.html?id=button--${name}&viewMode=story`) => ({ src, contentWindow: { name } });
@@ -69,4 +69,15 @@ test('框的高度：回報 + 框線，最少是原本的高度，最多 1000px'
   assert.equal(frameHeight(50, 1200, 2), 1200);
   // 小數無條件進位，不切掉最後一列像素
   assert.equal(frameHeight(300.2, 140, 2), 303);
+});
+
+test('補問：對每個範例框送一則詢問，格式是 { type: 詢問類型 }；還沒有視窗的框略過', () => {
+  const sent = [];
+  const win = (name) => ({ postMessage: (message, target) => sent.push({ name, message, target }) });
+  requestStoryHeights([{ contentWindow: win('a') }, { contentWindow: null }, { contentWindow: win('b') }]);
+  assert.equal(STORY_HEIGHT_REQUEST, 'mendesky-ds:story-height-request');
+  assert.deepEqual(sent, [
+    { name: 'a', message: { type: STORY_HEIGHT_REQUEST }, target: '*' },
+    { name: 'b', message: { type: STORY_HEIGHT_REQUEST }, target: '*' },
+  ]);
 });
