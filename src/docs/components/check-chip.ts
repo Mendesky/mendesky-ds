@@ -20,7 +20,11 @@ export const checkChipSpec: ComponentSpec = {
     },
   ],
   a11y: {
-    keyboard: ['Tab 移到勾選標籤，空白鍵或 Enter 切換選取。', '停用時 Tab 會跳過。'],
+    keyboard: [
+      'Tab 移到勾選標籤，空白鍵或 Enter 切換選取。',
+      '停用時 Tab 會跳過。',
+      '放在 #check-chip-group 裡時，整組只停一次 Tab，組內用方向鍵移動，見該元件。',
+    ],
     focus: ['用鍵盤移到勾選標籤時，外圍出現 2 px 的淺藍色焦點框，距離標籤 2 px，顏色比 DS 共用的焦點框淺；用滑鼠點不會出現。'],
     screenReader: [
       '念出 text、按鈕角色，以及目前是否已選。勾選圖示不會被念出。',
