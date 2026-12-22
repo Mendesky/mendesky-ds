@@ -2,6 +2,8 @@
 // 來源：mendesky-ds-angular select-panel.component.scss（v0.3.0）。整份包在 .ds-select-panel 底下，各框架元件的根元素加上這個 class。
 // 選項的滑過、按下、目前的值、強制色彩、減少動態，照 Angular 版提案 C（2026-12-14）同步；狀態標記（驚嘆號）只有 Angular 版有，這裡沒有。
 // 「目前的值」要元件替那個選項加上 .panel-option--selected 才看得到；Vue 試做版（指本體 v0.4.0）的面板目前沒有加。
+// 長名稱（2026-12-22，Angular 版 UX-11）：刪節號畫在選項的文字層 .panel-option__label（按鈕是 flex，字直接放在按鈕裡時只會被切斷、不畫「…」）；
+// 觸控裝置選項改成換行。被切掉時顯示全名的提示、裁中間是 Angular 元件的程式，這裡沒有；Vue 試做版的選項沒有文字層，觸控換行照樣生效。
 
 .ds-select-panel {
   .panel {
@@ -94,6 +96,15 @@
     }
   }
 
+  /* 選項的文字層：刪節號畫在這層 */
+  .panel-option__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    outline: none;
+  }
+
   .panel-empty {
     height: 32px;
     display: flex;
@@ -128,6 +139,23 @@
     .panel-option--selected:hover:not(:disabled),
     .panel-option--selected:active:not(:disabled) {
       outline-color: HighlightText;
+    }
+  }
+
+  // 觸控裝置（沒有滑鼠可以滑過，滑過提示藏起來的同一個條件）：選項換行顯示全名，變高
+  @media (hover: none) and (pointer: coarse) {
+    .panel-option {
+      height: auto;
+      min-height: 32px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+      line-height: 1.4;
+      white-space: normal;
+    }
+    .panel-option__label {
+      white-space: normal;
+      overflow: visible;
+      overflow-wrap: anywhere;
     }
   }
 
