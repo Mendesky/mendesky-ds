@@ -3,6 +3,7 @@
 // 中間用分頁切換各框架的用法（元件標籤、屬性、事件、範例程式碼、這個框架專屬的注意事項）與可操作範例。
 // 規格文字裡的 `#元件id` 由 RefText 換成元件名稱與連結。
 // 部位、狀態、可以／不要這樣做、無障礙是規格第 2 版欄位（選填），每一項都要畫出來：冒煙測試用 data-testid 數項數。
+// 範例框（class ds-story）的 height 是最小高度，範例回報內容高度後框會跟著變高（scripts/story-frame-height.mjs）。
 import { computed, ref } from 'vue';
 import { data } from '../../ds.data.mts';
 import { storyUrl, storybookDocsUrl } from '../links';

@@ -1,4 +1,5 @@
 import DefaultTheme from 'vitepress/theme';
+import { inBrowser } from 'vitepress';
 import { h } from 'vue';
 import type { Theme } from 'vitepress';
 import VersionSwitcher from './components/VersionSwitcher.vue';
@@ -12,6 +13,8 @@ import StoryEmbed from './components/StoryEmbed.vue';
 import IconGallery from './components/IconGallery.vue';
 import ComponentPage from './components/ComponentPage.vue';
 import './custom.css';
+// 範例框（iframe.ds-story）跟著範例回報的內容高度變高，不切掉內容
+import { startStoryFrameHeights } from '../../../scripts/story-frame-height.mjs';
 
 export default {
   extends: DefaultTheme,
@@ -26,5 +29,6 @@ export default {
     app.component('StoryEmbed', StoryEmbed);
     app.component('IconGallery', IconGallery);
     app.component('ComponentPage', ComponentPage);
+    if (inBrowser) startStoryFrameHeights(window);
   },
 } satisfies Theme;
