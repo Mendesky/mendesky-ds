@@ -14,26 +14,28 @@ export const dialogSpec = {
     states: [
         { name: '打開', description: '`isOpen` 設成 true。遮罩和卡片在 0.3 秒內淡入，卡片同時從下方 12 px 往上、從 96% 放大到原尺寸。' },
         { name: '關閉', description: '`isOpen` 設成 false。卡片在 0.25 秒內淡出、往下 8 px，遮罩一起淡出，結束後才從畫面移除。' },
-        { name: '讀取中', description: '`loading` 設成 true。確認鈕畫面上只剩轉圈，點擊、Enter、空白鍵都不送出 `confirm`；焦點和名稱都留著。取消鈕照常可按，Esc 也照常有作用。' },
+        { name: '讀取中', description: '`loading` 設成 true，整個對話框鎖住：請求已經送出，關掉也擋不住它，只會讓畫面跟結果對不上（見 modal.dismissal 的 savingLocked）。確認鈕畫面上只剩轉圈，點擊、Enter、空白鍵都不送出 `confirm`，焦點和名稱都留著。取消鈕停用，外觀跟一般停用一樣，點擊、Enter、空白鍵都不送出 `cancel`，滑過或用鍵盤移到時顯示「處理中，完成後才能關閉」。按 Esc 也不送出 `cancel`。讀取結束後取消鈕、Esc 立刻恢復。' },
     ],
     a11y: {
         keyboard: [
-            'Esc 等於按取消，送出 `cancel`。疊了好幾層對話框時，只有最上層回應。',
+            'Esc 等於按取消，送出 `cancel`。讀取中不送出。疊了好幾層對話框時，只有最上層回應。',
             'Tab、Shift+Tab 只在對話框裡循環，不會跑到後面的頁面。',
         ],
         focus: [
             '打開時焦點移到對話框的第一顆按鈕：有取消鈕就是取消鈕，沒有就是確認鈕。',
             '關閉後焦點回到打開前的元素。那個元素已經不在頁面上時（例如刪除確認把那一列刪掉了），焦點會掉到頁面最上面，鍵盤使用者要從頭找回來。',
-            '讀取中焦點原本在確認鈕上的話，會留在確認鈕上。',
+            '讀取中焦點原本在確認鈕或取消鈕上的話，會留在原處，不會掉出對話框。',
         ],
         screenReader: [
             '對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。',
             '讀取中確認鈕的名稱還是 `confirmText`：字收成看不見，報讀照念，轉圈不念。名稱不會主動被念出來。',
             '要讓報讀軟體念出在等什麼，設 `loadingLabel`：讀取中念出它，讀取結束清空。沒設，讀取中不會主動念任何話。',
+            '讀取中移到取消鈕時，念出它是停用的，以及原因「處理中，完成後才能關閉」。',
             '標題列的圖示不念：驚嘆號、i 都只給眼睛看。`header`、`content` 也沒連到卡片（見第一條），進入對話框時不會自動念出來，使用者要自己往下讀才聽得到。',
         ],
         aria: [
-            '卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。',
+            '卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。讀取中卡片加 aria-busy="true"，結束拿掉。',
+            '讀取中的取消鈕用 aria-disabled="true"，不是原生停用，所以焦點留得住；原因用 aria-describedby 接上。',
             '`loadingLabel` 原樣傳給確認鈕，跟 #button 的 `loadingLabel` 一樣：設了才在確認鈕旁放一個看不見的 `role="status"`，沒設就不放。它在卡片裡面，aria-modal 打開時報讀軟體也念得到。',
         ],
     },

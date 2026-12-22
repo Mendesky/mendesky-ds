@@ -21,6 +21,7 @@ export const modalShellSpec = {
         keyboard: [
             'Tab 與 Shift+Tab 只在對話框裡面繞，不會跑到後面的頁面。',
             '按 Esc 時只有最上層的對話框收得到。要直接關、還是先跳二次確認，由使用的畫面決定。',
+            '送出中設 `busy`：按 Esc 不送出事件，點背景也不送出事件（不管 canDismiss）。',
         ],
         focus: [
             '進場動畫結束後（約 0.45 秒），焦點移進對話框，預設停在第一個可以用 Tab 移到的元素。',
@@ -35,12 +36,14 @@ export const modalShellSpec = {
             '卡片是 role="dialog"，加上 aria-modal="true"。',
             '名稱只輸出一種屬性。設了 ariaLabel 就輸出 aria-label；沒設時輸出 aria-labelledby，有 ariaLabelledBy 就指向它，沒有就指向標成對話框標題的元素。',
             '標成對話框標題的元素沒有 id 時，會自動產生一個。',
+            '`busy` 為 true 時卡片加 aria-busy="true"，設回 false 就拿掉。',
         ],
     },
     dos: [
         { text: '把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。', story: 'default' },
         { text: '沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。', story: 'search' },
         { text: '多步驟這類會換標題的對話框，每一步的標題都可以標，只要同一時間只存在一個。' },
+        { text: '送出中設 `busy`。Esc、點背景、卡片裡的 #modal-close-btn 一起鎖住，送出結束設回 false。自己放進卡片的「取消」按鈕外殼管不到，要自己擋。' },
     ],
     donts: [
         { text: '同一個對話框別同時標兩個標題。只會念最早建立的那一個，不一定是畫面上排在前面的，開發模式也會警告。' },
