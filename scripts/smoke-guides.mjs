@@ -8,6 +8,9 @@
 //       node scripts/smoke-guides.mjs <網站目錄，預設 site/.vitepress/dist> <網站 base，預設 /main/>
 // 指南與元件頁都檢查；404.html 與 assets/ 不檢查。元件頁裡嵌入的範例來自各框架的範例網站，由各框架 repo 檢查，
 // 所以測試時對外連線一律擋掉：結果只反映本體自己的頁面，不受網路或外部網站影響。
+// 範例框跟著內容變高（scripts/story-frame-height.mjs）另外驗接線：範例網址改由測試回一個假範例頁，
+// 有範例框的頁面各載入三次：假範例回報 300px → 框變成 300 加框線（原本比這高的維持原本）；
+// 回報 50px → 框維持原本的高度；一則都不送 → 框維持原本的高度、不會是 0。頁面上每一個範例框都要量到。
 import { createServer } from 'node:http';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -19,6 +22,7 @@ import { exportCoreDocs } from './export-docs.mjs';
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
@@ -80,11 +84,84 @@ const V2_SECTIONS = [
   ['donts', 'spec-dont-item', (s) => s.donts?.length ?? 0],
 ];
 
+/** 跟 scripts/story-frame-height.mjs 的訊息類型相同 */
+const STORY_HEIGHT_MESSAGE = 'mendesky-ds:story-height';
+const STORY_HEIGHT_REQUEST = 'mendesky-ds:story-height-request';
+/** 範例框的接線檢查：假範例依序回報的高度；null 是一則都不送 */
+const FRAME_MODES = [300, 50, null];
+/** 文件網站嵌入的單一範例網址（scripts/storybook-urls.mjs 的 storyUrl） */
+const STORY_URL = /\/iframe\.html\?.*viewMode=story/;
+
 /**
- * 逐頁檢查；回傳 { visited, failures }。
- * componentIds：未翻譯檢查要認得的元件 id；specs：元件頁要畫出哪些第 2 版欄位。兩者預設都讀本 repo
+ * 假範例頁：載入後照 mode 回報高度，外面那一頁詢問時再送一次（跟範例網站的回報程式一樣）；mode 是 null 就什麼都不送
  */
-export async function smokeGuides(dir, base = '/main/', { timeout = 15000, componentIds = repoComponentIds(), specs = repoSpecs() } = {}) {
+const stubStory = (mode) =>
+  `<!doctype html><html><body><script>` +
+  (mode === null
+    ? ''
+    : `const send = () => parent.postMessage({ type: ${JSON.stringify(STORY_HEIGHT_MESSAGE)}, id: new URLSearchParams(location.search).get('id'), height: ${mode} }, '*');` +
+      `send();` +
+      `addEventListener('message', (e) => { if (e.source === parent && e.data && e.data.type === ${JSON.stringify(STORY_HEIGHT_REQUEST)}) send(); });`) +
+  `</script></body></html>`;
+
+/**
+ * 量頁面上每一個範例框（iframe.ds-story）：捲到看得到（框是 lazy 載入）、等假範例頁送出、再量框高。
+ * 回傳 { checked, problems }。served：假範例頁送出過的網址（route 那邊記錄）。
+ */
+async function frameProblems(page, mode, served, timeout) {
+  const frames = page.locator('.VPContent iframe.ds-story');
+  const count = await frames.count();
+  const problems = [];
+  let checked = 0;
+  for (let i = 0; i < count; i++) {
+    const frame = frames.nth(i);
+    // 框的網址可能由頁面上的程式之後才放進去，等載入時再讀
+    let src = (await frame.getAttribute('src')) ?? '';
+    const label = () => `範例框 ${new URL(src, 'http://x').searchParams.get('id') ?? (src || `第 ${i + 1} 個`)}`;
+    try {
+      await frame.scrollIntoViewIfNeeded({ timeout });
+      const start = Date.now();
+      while (!served.has(src)) {
+        if (Date.now() - start > timeout) throw new Error(`${timeout / 1000} 秒內沒有載入範例`);
+        await page.waitForTimeout(50);
+        src = (await frame.getAttribute('src')) ?? '';
+      }
+      // 有回報：等框被調整；沒有回報：等一下，確認框沒有被動到
+      if (mode === null) await page.waitForTimeout(300);
+      else await frame.evaluate((el, t) => new Promise((resolve, reject) => {
+        const end = Date.now() + t;
+        const tick = () => (el.style.height ? resolve() : Date.now() > end ? reject(new Error('框的高度沒有被調整')) : setTimeout(tick, 50));
+        tick();
+      }), Math.min(timeout, 3000));
+      const got = await frame.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const border = style.boxSizing === 'border-box' ? parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth) : 0;
+        return { height: Math.round(el.getBoundingClientRect().height), min: Number(el.getAttribute('height')), border };
+      });
+      // 框跟著回報變高或變矮，但不會比 height 屬性矮（height 屬性是最小值）
+      const want = mode === null ? got.min : Math.max(got.min, mode + got.border);
+      // 框線以內的高度是 0：範例完全看不到
+      if (got.height - got.border <= 0) problems.push(`${label()}：框裡的高度是 0，範例看不到`);
+      else if (got.height !== want) {
+        const why = mode === null ? '範例一則都沒送' : `範例回報 ${mode}px`;
+        problems.push(`${label()}（原本 ${got.min}px）：${why}，框高 ${got.height}px，應該是 ${want}px`);
+      }
+      checked++;
+    } catch (e) {
+      // Playwright 的錯誤訊息只取第一行、去掉前面的「locator.evaluate: Error:」
+      const reason = e.message.split('\n')[0].replace(/^[\w.]+: (Error: )?/, '');
+      problems.push(`${label()}：${mode === null ? '範例不回報時' : `範例回報 ${mode}px 時`}${reason}`);
+    }
+  }
+  return { checked, count, problems };
+}
+
+/**
+ * 逐頁檢查；回傳 { visited, failures, framesChecked }（framesChecked：量過的範例框數，三種回報各算一次）。
+ * componentIds：未翻譯檢查要認得的元件 id；specs：元件頁要畫出哪些第 2 版欄位。兩者預設都讀本 repo
+ * requireFrames：一個範例框都沒量到就失敗（真的網站一定有範例框；沒量到代表檢查沒有執行）
+ */
+export async function smokeGuides(dir, base = '/main/', { timeout = 15000, componentIds = repoComponentIds(), specs = repoSpecs(), requireFrames = false } = {}) {
   const root = path.resolve(dir);
   if (componentIds.size === 0) return { visited: 0, failures: ['讀不到任何元件 id，未翻譯的 #元件id 檢查沒有執行'] };
   if (specs.length === 0) return { visited: 0, failures: ['讀不到任何元件規格，元件頁的第 2 版欄位檢查沒有執行'] };
@@ -97,9 +174,21 @@ export async function smokeGuides(dir, base = '/main/', { timeout = 15000, compo
   const browser = await chromium.launch();
   const failures = [];
   let visited = 0;
+  let framesChecked = 0;
+  let frameMode = FRAME_MODES[0];
+  const served = new Set();
   try {
     const page = await browser.newPage();
-    await page.route('**/*', (route) => (route.request().url().startsWith(`${origin}/`) ? route.continue() : route.abort()));
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(`${origin}/`)) return route.continue();
+      // 範例框的網址：回假範例頁（範例框的接線檢查用），其他對外連線擋掉
+      if (STORY_URL.test(url)) {
+        served.add(url);
+        return route.fulfill({ contentType: 'text/html; charset=utf-8', body: stubStory(frameMode) });
+      }
+      return route.abort();
+    });
     for (const rel of pages) {
       const errors = [];
       const onError = (e) => errors.push(e.message);
@@ -136,6 +225,20 @@ export async function smokeGuides(dir, base = '/main/', { timeout = 15000, compo
           const got = await page.locator(`.VPContent [data-testid="${testid}"]`).count();
           if (got !== want) errors.push(`第 2 版欄位 ${key} 有 ${want} 項，頁面畫出 ${got} 項`);
         }
+        // 範例框跟著內容變高：每種回報各重新載入一次頁面，量每一個範例框
+        if (await page.locator('.VPContent iframe.ds-story').count()) {
+          for (const mode of FRAME_MODES) {
+            frameMode = mode;
+            served.clear();
+            await page.reload();
+            await page.waitForSelector('.VPContent', { state: 'attached', timeout });
+            const { checked, count, problems } = await frameProblems(page, mode, served, timeout);
+            errors.push(...problems);
+            if (checked !== count) errors.push(`頁面有 ${count} 個範例框，只量到 ${checked} 個`);
+            framesChecked += checked;
+          }
+          frameMode = FRAME_MODES[0];
+        }
       } catch (e) {
         errors.push(`沒有畫出內容（等不到 .VPContent）`);
       }
@@ -148,20 +251,21 @@ export async function smokeGuides(dir, base = '/main/', { timeout = 15000, compo
     await browser.close();
     server.close();
   }
-  return { visited, failures };
+  if (requireFrames && framesChecked === 0) failures.push('沒有量到任何範例框，範例框跟著內容變高的檢查沒有執行');
+  return { visited, failures, framesChecked };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const dir = process.argv[2] ?? path.join(here, '..', 'site', '.vitepress', 'dist');
   const base = process.argv[3] ?? '/main/';
-  const { visited, failures } = await smokeGuides(dir, base);
+  const { visited, failures, framesChecked } = await smokeGuides(dir, base, { requireFrames: true });
   if (failures.length) {
     console.error(`指南冒煙測試失敗（${failures.length} / ${visited} 頁）：`);
     for (const f of failures) console.error(`  - ${f}`);
     // 用 exitCode 而不是 process.exit：輸出接到管線時，process.exit 會截斷還沒寫完的訊息
     process.exitCode = 1;
   } else {
-    console.log(`指南冒煙測試通過：${visited} 頁都畫出內容、沒有錯誤`);
+    console.log(`指南冒煙測試通過：${visited} 頁都畫出內容、沒有錯誤；範例框量了 ${framesChecked} 次（回報 ${FRAME_MODES.map((m) => (m === null ? '不送' : `${m}px`)).join('、')}），都照內容調整、不比原本矮`);
   }
 }

@@ -109,7 +109,7 @@ npm run build          # 重建 dist/
 
 指南文章放在 `site/guide/*.md`。文章只寫說明；表格與互動原則的內容在建置時從上面的正本讀出，不要把規則抄進文章。
 
-連到元件說明頁用 `<ComponentLink id="..." />`，嵌入範例用 `<StoryEmbed id="..." />`。元件的用法與可操作範例來自 `site/frameworks.json` 指定的框架版本。`ComponentLink` 或互動原則的 id 寫錯、找不到對象時，指南的冒煙測試會失敗。
+連到元件說明頁用 `<ComponentLink id="..." />`，嵌入範例用 `<StoryEmbed id="..." />`。範例框會跟著範例的內容變高，`height` 是最小高度：範例裡有會往外展開的浮層（例如對話框、下拉選單），就照浮層打開時的高度寫。元件的用法與可操作範例來自 `site/frameworks.json` 指定的框架版本。`ComponentLink` 或互動原則的 id 寫錯、找不到對象時，指南的冒煙測試會失敗。
 
 ## 本機檢查
 

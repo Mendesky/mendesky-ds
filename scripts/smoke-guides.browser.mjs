@@ -2,7 +2,7 @@
 // 用法：node --test scripts/smoke-guides.browser.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -119,4 +119,100 @@ test('讀不到任何元件規格（檢查本身失效）→ 失敗，不得當�
   const result = await smokeGuides(path.join(fixtures, 'v2-ok'), '/main/', { componentIds, specs: [] });
   assert.equal(result.failures.length, 1);
   assert.match(result.failures[0], /讀不到任何元件規格/);
+});
+
+// ── 範例框跟著內容變高（scripts/story-frame-height.mjs）的接線 ─────────────
+
+const RECEIVER = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'story-frame-height.mjs'), 'utf8');
+
+/**
+ * 做一個有範例框的元件頁：兩個框（原本 140、400px，框線 1px、border-box，跟文件網站一樣），
+ * 頁面用 receiver（收高度的程式原始碼；null 是沒有接上）。回傳網站目錄。
+ * order：兩種載入順序，都用事件決定、不靠計時，每次跑都是同一種順序
+ *   - 'listener-first'：收高度的程式先啟動，300ms 後才把網址放進框，範例一定比它晚送
+ *     （網址晚放進框，也驗冒煙測試等到框有網址才開始等範例載入）
+ *   - 'story-first'：框照常載入；收到第一則高度之後才啟動收高度的程式，那一則一定已經掉了
+ */
+function framesSite(receiver, { order = 'listener-first' } = {}) {
+  const site = mkdtempSync(path.join(tmpdir(), 'smoke-frames-'));
+  mkdirSync(path.join(site, 'components'));
+  if (receiver !== null) writeFileSync(path.join(site, 'receiver.mjs'), receiver);
+  const sb = 'https://storybook.invalid/demo/';
+  const src = order === 'story-first' ? 'src' : 'data-src';
+  const frame = (id, h) => `<iframe class="ds-story" ${src}="${sb}iframe.html?id=demo--${id}&viewMode=story" height="${h}" loading="lazy"></iframe>`;
+  const setSrc = `for (const f of document.querySelectorAll('iframe[data-src]')) f.src = f.dataset.src;`;
+  let head = '';
+  let tail = '';
+  if (order === 'story-first') {
+    // head 裡的一般 script 在框開始載入之前就掛上，第一則高度一定看得到；看到之後才載入收高度的程式
+    if (receiver !== null) {
+      head =
+        `<script>addEventListener('message', function first(e) { if (!e.data || e.data.type !== 'mendesky-ds:story-height') return;` +
+        ` removeEventListener('message', first); import('/main/receiver.mjs').then((m) => m.startStoryFrameHeights(window)); });</script>`;
+    }
+  } else if (receiver === null) {
+    tail = `<script>${setSrc}</script>`;
+  } else {
+    tail = `<script type="module">import { startStoryFrameHeights } from '/main/receiver.mjs'; startStoryFrameHeights(window); setTimeout(() => { ${setSrc} }, 300);</script>`;
+  }
+  writeFileSync(
+    path.join(site, 'components', 'demo.html'),
+    `<!doctype html><html><head><meta charset="utf-8"><style>.ds-story { display: block; width: 300px; border: 1px solid #ccc; box-sizing: border-box; }</style>` +
+      head +
+      `</head><body><div id="app"><div class="VPContent">元件頁${frame('a', 140)}<div style="height:1500px"></div>${frame('b', 400)}</div></div>` +
+      tail +
+      `</body></html>`,
+  );
+  return site;
+}
+
+async function smokeFrames(receiver, options = {}, siteOptions = {}) {
+  const site = framesSite(receiver, siteOptions);
+  try {
+    return await smokeGuides(site, '/main/', { componentIds, timeout: 3000, ...options });
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+}
+
+test('文件網站先開始收、範例後載入 → 通過；畫面外（lazy 載入）的框也量到，兩個框 × 三種回報都量過', async () => {
+  const result = await smokeFrames(RECEIVER, { requireFrames: true });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.framesChecked, 6);
+});
+
+test('範例框沒有接上收高度的程式 → 假範例回報 300px 時失敗，指出哪個框', async () => {
+  const result = await smokeFrames(null);
+  assert.equal(result.failures.length, 1, result.failures.join('\n'));
+  assert.match(result.failures[0], /範例框 demo--a：範例回報 300px 時框的高度沒有被調整/);
+  assert.match(result.failures[0], /範例框 demo--b：範例回報 300px 時框的高度沒有被調整/);
+});
+
+test('收高度的程式沒有最小值 → 假範例回報 50px 時框比原本矮，失敗', async () => {
+  const noMin = RECEIVER.replace('return Math.max(minHeight, Math.min(', 'return (0, Math.min(');
+  assert.notEqual(noMin, RECEIVER);
+  const result = await smokeFrames(noMin);
+  assert.equal(result.failures.length, 1, result.failures.join('\n'));
+  assert.match(result.failures[0], /範例框 demo--a（原本 140px）：範例回報 50px，框高 52px，應該是 140px/);
+  // 原本 400 的框：回報 300 也不能縮
+  assert.match(result.failures[0], /範例框 demo--b（原本 400px）：範例回報 300px，框高 302px，應該是 400px/);
+});
+
+test('框一開始就被設成 0，範例不回報時一直是 0 → 失敗', async () => {
+  const zero = `${RECEIVER}\nfor (const f of document.querySelectorAll(STORY_FRAME_SELECTOR)) f.style.height = '0px';`;
+  const result = await smokeFrames(zero);
+  assert.match(result.failures.join('\n'), /範例框 demo--a：框裡的高度是 0，範例看不到/);
+});
+
+test('要量範例框卻一個都沒量到 → 失敗，不能當成通過', async () => {
+  const result = await smokeGuides(path.join(fixtures, 'ok'), '/main/', { componentIds, requireFrames: true });
+  assert.equal(result.framesChecked, 0);
+  assert.ok(result.failures.some((f) => /沒有量到任何範例框/.test(f)), result.failures.join('\n'));
+});
+
+test('範例先載入、先送了高度，文件網站收到第一則之後才開始收 → 開始收時補問，框照樣變高', async () => {
+  // 假範例頁一載入就送一次高度；收高度的程式等第一則送到才啟動，那一則一定掉。拿掉補問，這條就會失敗
+  const result = await smokeFrames(RECEIVER, { requireFrames: true }, { order: 'story-first' });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.framesChecked, 6);
 });
