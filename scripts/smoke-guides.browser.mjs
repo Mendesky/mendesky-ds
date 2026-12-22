@@ -128,20 +128,39 @@ const RECEIVER = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.u
 /**
  * 做一個有範例框的元件頁：兩個框（原本 140、400px，框線 1px、border-box，跟文件網站一樣），
  * 頁面用 receiver（收高度的程式原始碼；null 是沒有接上）。回傳網站目錄。
+ * order：兩種載入順序，都用事件決定、不靠計時，每次跑都是同一種順序
+ *   - 'listener-first'：收高度的程式先啟動，300ms 後才把網址放進框，範例一定比它晚送
+ *     （網址晚放進框，也驗冒煙測試等到框有網址才開始等範例載入）
+ *   - 'story-first'：框照常載入；收到第一則高度之後才啟動收高度的程式，那一則一定已經掉了
  */
-function framesSite(receiver, { delay = 0 } = {}) {
+function framesSite(receiver, { order = 'listener-first' } = {}) {
   const site = mkdtempSync(path.join(tmpdir(), 'smoke-frames-'));
   mkdirSync(path.join(site, 'components'));
   if (receiver !== null) writeFileSync(path.join(site, 'receiver.mjs'), receiver);
   const sb = 'https://storybook.invalid/demo/';
-  const frame = (id, h) => `<iframe class="ds-story" src="${sb}iframe.html?id=demo--${id}&viewMode=story" height="${h}" loading="lazy"></iframe>`;
+  const src = order === 'story-first' ? 'src' : 'data-src';
+  const frame = (id, h) => `<iframe class="ds-story" ${src}="${sb}iframe.html?id=demo--${id}&viewMode=story" height="${h}" loading="lazy"></iframe>`;
+  const setSrc = `for (const f of document.querySelectorAll('iframe[data-src]')) f.src = f.dataset.src;`;
+  let head = '';
+  let tail = '';
+  if (order === 'story-first') {
+    // head 裡的一般 script 在框開始載入之前就掛上，第一則高度一定看得到；看到之後才載入收高度的程式
+    if (receiver !== null) {
+      head =
+        `<script>addEventListener('message', function first(e) { if (!e.data || e.data.type !== 'mendesky-ds:story-height') return;` +
+        ` removeEventListener('message', first); import('/main/receiver.mjs').then((m) => m.startStoryFrameHeights(window)); });</script>`;
+    }
+  } else if (receiver === null) {
+    tail = `<script>${setSrc}</script>`;
+  } else {
+    tail = `<script type="module">import { startStoryFrameHeights } from '/main/receiver.mjs'; startStoryFrameHeights(window); setTimeout(() => { ${setSrc} }, 300);</script>`;
+  }
   writeFileSync(
     path.join(site, 'components', 'demo.html'),
-    `<!doctype html><html><head><meta charset="utf-8"><style>.ds-story { display: block; width: 300px; border: 1px solid #ccc; box-sizing: border-box; }</style></head>` +
-      `<body><div id="app"><div class="VPContent">元件頁${frame('a', 140)}<div style="height:1500px"></div>${frame('b', 400)}</div></div>` +
-      (receiver === null
-        ? ''
-        : `<script type="module">import { startStoryFrameHeights } from '/main/receiver.mjs'; setTimeout(() => startStoryFrameHeights(window), ${delay});</script>`) +
+    `<!doctype html><html><head><meta charset="utf-8"><style>.ds-story { display: block; width: 300px; border: 1px solid #ccc; box-sizing: border-box; }</style>` +
+      head +
+      `</head><body><div id="app"><div class="VPContent">元件頁${frame('a', 140)}<div style="height:1500px"></div>${frame('b', 400)}</div></div>` +
+      tail +
       `</body></html>`,
   );
   return site;
@@ -191,9 +210,9 @@ test('要量範例框卻一個都沒量到 → 失敗，不能當成通過', asy
   assert.ok(result.failures.some((f) => /沒有量到任何範例框/.test(f)), result.failures.join('\n'));
 });
 
-test('範例先載入、先送了高度，文件網站 800ms 後才開始收 → 開始收時補問，框照樣變高', async () => {
-  // 假範例頁一載入就送高度；收高度的程式晚 800ms 才啟動，第一則一定掉。拿掉補問，這條就會失敗
-  const result = await smokeFrames(RECEIVER, { requireFrames: true }, { delay: 800 });
+test('範例先載入、先送了高度，文件網站收到第一則之後才開始收 → 開始收時補問，框照樣變高', async () => {
+  // 假範例頁一載入就送一次高度；收高度的程式等第一則送到才啟動，那一則一定掉。拿掉補問，這條就會失敗
+  const result = await smokeFrames(RECEIVER, { requireFrames: true }, { order: 'story-first' });
   assert.deepEqual(result.failures, []);
   assert.equal(result.framesChecked, 6);
 });

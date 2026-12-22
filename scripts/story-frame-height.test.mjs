@@ -1,7 +1,7 @@
 // 範例框跟著內容變高（story-frame-height.mjs）的測試：哪些訊息可以調整框、框要調成多高。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STORY_HEIGHT_MESSAGE, STORY_HEIGHT_REQUEST, MAX_FRAME_HEIGHT, frameHeight, findReportingFrame, requestStoryHeights } from './story-frame-height.mjs';
+import { STORY_HEIGHT_MESSAGE, STORY_HEIGHT_REQUEST, MAX_FRAME_HEIGHT, frameHeight, findReportingFrame, requestStoryHeights, startStoryFrameHeights } from './story-frame-height.mjs';
 
 const SB = 'https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/';
 const frame = (name, src = `${SB}iframe.html?id=button--${name}&viewMode=story`) => ({ src, contentWindow: { name } });
@@ -80,4 +80,28 @@ test('補問：對每個範例框送一則詢問，格式是 { type: 詢問類�
     { name: 'a', message: { type: STORY_HEIGHT_REQUEST }, target: '*' },
     { name: 'b', message: { type: STORY_HEIGHT_REQUEST }, target: '*' },
   ]);
+});
+
+test('開始收：先對範例框補問一次；收到範例框的高度就調整那個框；呼叫回傳的停止函式後，再收到也不調整', () => {
+  const listeners = new Set();
+  const asked = [];
+  const el = { ...frame('full-width'), style: {}, getAttribute: (name) => (name === 'height' ? '140' : null) };
+  el.contentWindow.postMessage = (message, target) => asked.push({ message, target });
+  const win = {
+    document: { querySelectorAll: () => [el] },
+    getComputedStyle: () => ({ boxSizing: 'border-box', borderTopWidth: '1px', borderBottomWidth: '1px' }),
+    addEventListener: (type, fn) => type === 'message' && listeners.add(fn),
+    removeEventListener: (type, fn) => type === 'message' && listeners.delete(fn),
+  };
+  const send = (height) => {
+    for (const fn of [...listeners]) fn(message({ source: el.contentWindow, data: { type: STORY_HEIGHT_MESSAGE, id: 'button--full-width', height } }));
+  };
+  const stop = startStoryFrameHeights(win);
+  assert.deepEqual(asked, [{ message: { type: STORY_HEIGHT_REQUEST }, target: '*' }]);
+  send(300);
+  assert.equal(el.style.height, '302px');
+  stop();
+  assert.equal(listeners.size, 0);
+  send(500);
+  assert.equal(el.style.height, '302px');
 });

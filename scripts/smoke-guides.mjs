@@ -115,14 +115,16 @@ async function frameProblems(page, mode, served, timeout) {
   let checked = 0;
   for (let i = 0; i < count; i++) {
     const frame = frames.nth(i);
-    const src = (await frame.getAttribute('src')) ?? '';
-    const label = `範例框 ${new URL(src, 'http://x').searchParams.get('id') ?? src}`;
+    // 框的網址可能由頁面上的程式之後才放進去，等載入時再讀
+    let src = (await frame.getAttribute('src')) ?? '';
+    const label = () => `範例框 ${new URL(src, 'http://x').searchParams.get('id') ?? (src || `第 ${i + 1} 個`)}`;
     try {
       await frame.scrollIntoViewIfNeeded({ timeout });
       const start = Date.now();
       while (!served.has(src)) {
         if (Date.now() - start > timeout) throw new Error(`${timeout / 1000} 秒內沒有載入範例`);
         await page.waitForTimeout(50);
+        src = (await frame.getAttribute('src')) ?? '';
       }
       // 有回報：等框被調整；沒有回報：等一下，確認框沒有被動到
       if (mode === null) await page.waitForTimeout(300);
@@ -136,19 +138,19 @@ async function frameProblems(page, mode, served, timeout) {
         const border = style.boxSizing === 'border-box' ? parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth) : 0;
         return { height: Math.round(el.getBoundingClientRect().height), min: Number(el.getAttribute('height')), border };
       });
-      // 框只會變高、不會比原本矮；原本的高度（height 屬性）就是最小值
+      // 框跟著回報變高或變矮，但不會比 height 屬性矮（height 屬性是最小值）
       const want = mode === null ? got.min : Math.max(got.min, mode + got.border);
       // 框線以內的高度是 0：範例完全看不到
-      if (got.height - got.border <= 0) problems.push(`${label}：框裡的高度是 0，範例看不到`);
+      if (got.height - got.border <= 0) problems.push(`${label()}：框裡的高度是 0，範例看不到`);
       else if (got.height !== want) {
         const why = mode === null ? '範例一則都沒送' : `範例回報 ${mode}px`;
-        problems.push(`${label}（原本 ${got.min}px）：${why}，框高 ${got.height}px，應該是 ${want}px`);
+        problems.push(`${label()}（原本 ${got.min}px）：${why}，框高 ${got.height}px，應該是 ${want}px`);
       }
       checked++;
     } catch (e) {
       // Playwright 的錯誤訊息只取第一行、去掉前面的「locator.evaluate: Error:」
       const reason = e.message.split('\n')[0].replace(/^[\w.]+: (Error: )?/, '');
-      problems.push(`${label}：${mode === null ? '範例不回報時' : `範例回報 ${mode}px 時`}${reason}`);
+      problems.push(`${label()}：${mode === null ? '範例不回報時' : `範例回報 ${mode}px 時`}${reason}`);
     }
   }
   return { checked, count, problems };

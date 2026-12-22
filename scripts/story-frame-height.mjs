@@ -16,7 +16,8 @@
 // 所以開始收時，對頁面上每個範例框問一次：{ type: 'mendesky-ds:story-height-request' }，範例會再送一次目前的高度。
 // 詢問沒有任何資料，送給任何 origin（'*'）：還沒載入完的框，視窗還是 about:blank，指定 origin 會在主控台報錯；
 // 那些框載入完會自己送，不需要問。範例那邊只回應 window.parent 送來、格式正確的詢問，回覆也只送給 window.parent。
-// 框只會變高、不會比原本矮（原本的 height 是最小值），最高 MAX_FRAME_HEIGHT，再高就在框裡捲動。
+// 框的高度跟著回報變：內容變矮時框也跟著變矮，但不會比框的 height 屬性矮（height 屬性是最小值；
+// 沒寫 height 屬性的框沒有最小值，所以範例框一律要寫 height）。最高 MAX_FRAME_HEIGHT，再高就在框裡捲動。
 //
 // 這支檔案不依賴 Node，文件網站的瀏覽器端（site/.vitepress/theme/index.ts）直接用；測試在 story-frame-height.test.mjs。
 
