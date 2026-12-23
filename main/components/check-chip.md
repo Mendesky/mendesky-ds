@@ -58,6 +58,7 @@ text size: s|m|xs · theme: default|transparent|transparent-grey · CVA 控制 s
 
 - **鍵盤**：Tab 移到勾選標籤，空白鍵或 Enter 切換選取。
 - **鍵盤**：停用時 Tab 會跳過。
+- **鍵盤**：放在 [Check Chip Group](check-chip-group.md) 裡時，整組只停一次 Tab，組內用方向鍵移動，見該元件。
 - **焦點**：用鍵盤移到勾選標籤時，外圍出現 2 px 的淺藍色焦點框，距離標籤 2 px，顏色比 DS 共用的焦點框淺；用滑鼠點不會出現。
 - **報讀軟體**：念出 text、按鈕角色，以及目前是否已選。勾選圖示不會被念出。
 - **報讀軟體**：text 單獨看不出意思時（例如好幾組都有「其他」），用 ariaLabel 給完整名稱。設了 ariaLabel 就不再念 text。
