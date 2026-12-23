@@ -10,7 +10,11 @@ export const modalCloseBtnSpec = {
         },
         {
             type: 'info',
-            content: '放在 #modal-shell 裡時，外殼設了 busy（送出中）就自動鎖住：點擊、Enter、空白鍵都不送出 closeClick，外觀跟一般停用一樣。用 aria-disabled 不用原生停用，焦點在 X 上時留著、不會掉出對話框。不用另外設 X 的停用。',
+            content: '放在 #modal-shell 裡時，外殼設了 busy（送出中）就自動鎖住：點擊、Enter、空白鍵都不送出 closeClick，外觀跟一般停用一樣。用 aria-disabled 不用原生停用，焦點在 X 上時留著、不會掉出對話框。',
+        },
+        {
+            type: 'warning',
+            content: 'X 接的是「寫這顆 X 的那份 template」裡最近的 #modal-shell，不是畫面上包住它的那一個。直接寫在外殼裡、或寫在放進去的子元件自己的 template 裡，都會跟著鎖，不用另外設停用。有兩種寫法接不上，不會鎖、也沒有警告：X 寫在外殼外面的範本裡，再轉放進外殼；或是包了一層元件，把使用端給的內容（含 X）轉放進它自己的外殼（外面若還有別的對話框，X 反而跟著外面那個鎖）。各框架的寫法見元件頁的框架分頁。這兩種情況要自己擋。外殼送出中時，卡片裡每一顆 X 都會鎖，包含不是用來關這個外殼的。',
         },
     ],
 };

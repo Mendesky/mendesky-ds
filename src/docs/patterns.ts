@@ -60,6 +60,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
           'X / ESC / backdrop 全鎖：#modal-shell 設 busy（卡片裡的 #modal-close-btn 跟著鎖）；#dialog 設 loading（取消鈕、Esc 跟著鎖）',
           '按鈕顯示 loading 狀態',
           '必要時顯示「正在儲存…」提示',
+          '鎖定一定要解除：請求成功、失敗都要結束 busy／loading（寫在 finally），請求可能懸著時加逾時；鎖住期間使用者關不掉視窗，只能重新整理',
         ],
         rationale: '關閉中途 = 資料狀態未知（race condition）；避免使用者以為已儲存但其實失敗',
       },
@@ -87,7 +88,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
         'role="dialog"',
         'aria-modal="true"',
         'aria-labelledby 指向 modal 標題 id；沒有可見標題時（例如搜尋視窗）改用 aria-label，兩者只用一個',
-        'savingLocked 時加 aria-busy="true"',
+        'savingLocked 時不在卡片加 aria-busy：卡片裡的 role="status"（送出鈕的 loadingLabel）祖先有 aria-busy 時，Firefox 加 NVDA 不念；要念出在忙什麼用 loadingLabel',
       ],
     },
     relatedComponents: [
@@ -1029,7 +1030,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
       aria: [
         'Loading button：aria-busy="true"',
         'Toast：role="status"（success）/ role="alert"（error）',
-        'Wizard 全鎖中：wizard 容器加 aria-busy="true"',
+        'Wizard 全鎖中：wizard 容器不加 aria-busy，裡面的 role="status"（例如送出鈕的 loadingLabel）才念得出來（Firefox 加 NVDA 會略過 aria-busy 底下的報讀區域）',
       ],
     },
     relatedComponents: [
