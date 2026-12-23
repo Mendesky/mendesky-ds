@@ -3,6 +3,9 @@
 // 而且頁面文字（程式碼除外）沒有還沒換成元件名稱的 `#元件id`（代表某處直接印出說明原文、沒經過 RefText）。
 // 元件頁另外確認：規格的第 2 版欄位（部位、狀態、無障礙、可以／不要這樣做）每一項都畫出來，項數跟規格一致；
 // 每個框架分頁都在頁面上（沒選中的只是藏起來），所以每個框架的屬性說明與注意事項都會被上面的檢查讀到。
+// 元件頁的屬性表（table.ds-props）在 1280px 與 390px 寬、每個框架分頁各量一次（propsTableProblems）：
+// 不超出內容區、跟內容區一樣寬；一個屬性一組（名稱列和說明列之間沒有線、底色相同、說明緊貼名稱列）；
+// 名稱、型別、預設之間空開，「型別」「預設」跟後面的值在同一行；型別不從一段的中間斷開、文字的空白沒有少。
 //
 // 用法：npm run site:build（或 scripts/build-site.sh main）之後
 //       node scripts/smoke-guides.mjs <網站目錄，預設 site/.vitepress/dist> <網站 base，預設 /main/>
@@ -83,6 +86,82 @@ const V2_SECTIONS = [
   ['dos', 'spec-do-item', (s) => s.dos?.length ?? 0],
   ['donts', 'spec-dont-item', (s) => s.donts?.length ?? 0],
 ];
+
+/** 屬性表要量的視窗寬度：桌機與手機 */
+export const PROPS_WIDTHS = [1280, 390];
+
+/**
+ * 在頁面裡量看得到的那一張屬性表（table.ds-props），回傳問題清單（空＝沒問題）。在瀏覽器裡執行（page.evaluate）。
+ * 版面：一個屬性一個 tbody，第一列 .ds-props__meta（.ds-props__line 裡放名稱、「型別」、「預設」），第二列 .ds-props__desc 是說明
+ */
+export function propsTableProblems() {
+  const out = [];
+  const table = [...document.querySelectorAll('.VPContent table.ds-props')].find((t) => t.offsetParent);
+  if (!table) return out;
+  const content = (table.closest('.vp-doc') ?? table.parentElement).getBoundingClientRect();
+  const bodies = [...table.tBodies];
+  const left = Math.min(...bodies.map((b) => b.getBoundingClientRect().left));
+  const right = Math.max(...bodies.map((b) => b.getBoundingClientRect().right));
+  const over = Math.max(table.scrollWidth - table.clientWidth, Math.round(right - content.right));
+  if (over > 1) out.push(`超出內容區 ${over}px`);
+  else if (right - left < content.width - 1) out.push(`比內容區窄 ${Math.round(content.width - (right - left))}px`);
+  const px = (v) => parseFloat(v) || 0;
+  const once = new Set();
+  const add = (key, msg) => { if (!once.has(key)) { once.add(key); out.push(msg); } };
+  for (const tb of bodies) {
+    const meta = tb.querySelector('tr.ds-props__meta');
+    const desc = tb.querySelector('tr.ds-props__desc');
+    const line = meta?.querySelector('.ds-props__line');
+    const name = line?.firstElementChild?.textContent?.trim() ?? '?';
+    if (!meta || !desc || !line) { add('rows', `屬性 ${name} 少了名稱列或說明列`); continue; }
+    const metaTd = meta.cells[0];
+    const descTd = desc.cells[0];
+    // 一個屬性一組：名稱列和說明列之間不畫線、底色一樣
+    if (px(getComputedStyle(metaTd).borderBottomWidth) || px(getComputedStyle(desc).borderTopWidth) || px(getComputedStyle(descTd).borderTopWidth)) {
+      add('line', `屬性 ${name} 的名稱列和說明列之間畫了線`);
+    }
+    if (getComputedStyle(meta).backgroundColor !== getComputedStyle(desc).backgroundColor) add('bg', `屬性 ${name} 的名稱列和說明列底色不同`);
+    // 說明緊貼自己的名稱列：中間只有名稱列下面的留白
+    const range = document.createRange();
+    range.selectNodeContents(descTd);
+    const firstLine = [...range.getClientRects()].find((r) => r.width > 0);
+    if (firstLine) {
+      const gap = Math.round(firstLine.top - line.getBoundingClientRect().bottom);
+      if (gap > 12) add('gap', `屬性 ${name} 的說明離名稱列 ${gap}px，看起來不像同一組`);
+    }
+    // 名稱、型別、預設：同一行的兩項之間要空開；「型別」「預設」跟後面的值在同一行
+    const items = [...line.children];
+    for (let i = 1; i < items.length; i++) {
+      const a = items[i - 1].getBoundingClientRect();
+      const b = items[i].getBoundingClientRect();
+      if (Math.abs(a.top - b.top) < 2 && b.left - a.right < 12) add('items', `屬性 ${name} 的名稱、型別、預設擠在一起（只空 ${Math.round(b.left - a.right)}px）`);
+    }
+    for (const item of items.slice(1)) {
+      const code = item.querySelector('code');
+      if (!code) continue;
+      const r = document.createRange();
+      r.setStart(item.firstChild, 0);
+      r.setEnd(item.firstChild, Math.max(0, item.firstChild.textContent.trim().length));
+      const label = r.getClientRects()[0];
+      const value = code.getClientRects()[0];
+      // 值的第一段本身就比「標籤＋值」能用的寬度還寬時，值只能折到下一行，不算問題
+      const first = code.querySelector('.ds-props__part') ?? code;
+      const fits = label && label.width + 8 + first.getBoundingClientRect().width <= line.getBoundingClientRect().width;
+      if (label && value && fits && Math.abs(label.top - value.top) > 4) add('label', `屬性 ${name} 的「${item.firstChild.textContent.trim()}」跟後面的值不在同一行`);
+    }
+    // 型別：每一段不從中間斷開；段與段之間有空白（拆段時拿掉的空白有放回去，複製出來的型別跟原本一樣）
+    const type = line.querySelector('.ds-props__type');
+    if (type) {
+      for (const part of type.querySelectorAll('.ds-props__part')) {
+        const lines = new Set([...part.getClientRects()].map((r) => Math.round(r.top)));
+        if (lines.size > 1) add('part', `屬性 ${name} 的型別「${part.textContent}」從中間斷開`);
+      }
+      const parts = [...type.querySelectorAll('.ds-props__part')].map((x) => x.textContent);
+      if (type.textContent.replace(/\s+/g, ' ').trim() !== parts.join(' ')) add('space', `屬性 ${name} 的型別段與段之間少了空白（${type.textContent}）`);
+    }
+  }
+  return out;
+}
 
 /** 跟 scripts/story-frame-height.mjs 的訊息類型相同 */
 const STORY_HEIGHT_MESSAGE = 'mendesky-ds:story-height';
@@ -175,6 +254,7 @@ export async function smokeGuides(dir, base = '/main/', { timeout = 15000, compo
   const failures = [];
   let visited = 0;
   let framesChecked = 0;
+  let propsTablesChecked = 0;
   let frameMode = FRAME_MODES[0];
   const served = new Set();
   try {
@@ -239,6 +319,23 @@ export async function smokeGuides(dir, base = '/main/', { timeout = 15000, compo
           }
           frameMode = FRAME_MODES[0];
         }
+        // 屬性表：桌機、手機寬度，每個框架分頁各量一次；量完把視窗與分頁還原
+        if (await page.locator('.VPContent table.ds-props').count()) {
+          const tabCount = await page.locator('.VPContent .ds-fw-tab').count();
+          for (const width of PROPS_WIDTHS) {
+            await page.setViewportSize({ width, height: 720 });
+            for (let i = 0; i < Math.max(tabCount, 1); i++) {
+              if (tabCount) await page.locator('.VPContent .ds-fw-tab').nth(i).click();
+              await page.waitForTimeout(50);
+              const fw = tabCount ? (await page.locator('.VPContent .ds-fw-tab').nth(i).textContent()).trim() : '';
+              const problems = await page.evaluate(propsTableProblems);
+              for (const p of problems) errors.push(`屬性表（${fw ? `${fw}、` : ''}${width}px）${p}`);
+              propsTablesChecked++;
+            }
+          }
+          await page.setViewportSize({ width: 1280, height: 720 });
+          if (tabCount) await page.locator('.VPContent .ds-fw-tab').first().click();
+        }
       } catch (e) {
         errors.push(`沒有畫出內容（等不到 .VPContent）`);
       }
@@ -252,20 +349,21 @@ export async function smokeGuides(dir, base = '/main/', { timeout = 15000, compo
     server.close();
   }
   if (requireFrames && framesChecked === 0) failures.push('沒有量到任何範例框，範例框跟著內容變高的檢查沒有執行');
-  return { visited, failures, framesChecked };
+  return { visited, failures, framesChecked, propsTablesChecked };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const dir = process.argv[2] ?? path.join(here, '..', 'site', '.vitepress', 'dist');
   const base = process.argv[3] ?? '/main/';
-  const { visited, failures, framesChecked } = await smokeGuides(dir, base, { requireFrames: true });
+  const { visited, failures, framesChecked, propsTablesChecked } = await smokeGuides(dir, base, { requireFrames: true });
+  if (propsTablesChecked === 0) failures.push('沒有量到任何屬性表，屬性表版面的檢查沒有執行');
   if (failures.length) {
     console.error(`指南冒煙測試失敗（${failures.length} / ${visited} 頁）：`);
     for (const f of failures) console.error(`  - ${f}`);
     // 用 exitCode 而不是 process.exit：輸出接到管線時，process.exit 會截斷還沒寫完的訊息
     process.exitCode = 1;
   } else {
-    console.log(`指南冒煙測試通過：${visited} 頁都畫出內容、沒有錯誤；範例框量了 ${framesChecked} 次（回報 ${FRAME_MODES.map((m) => (m === null ? '不送' : `${m}px`)).join('、')}），都照內容調整、不比原本矮`);
+    console.log(`指南冒煙測試通過：${visited} 頁都畫出內容、沒有錯誤；範例框量了 ${framesChecked} 次（回報 ${FRAME_MODES.map((m) => (m === null ? '不送' : `${m}px`)).join('、')}），都照內容調整、不比原本矮；屬性表量了 ${propsTablesChecked} 張（${PROPS_WIDTHS.join('、')}px，每個框架分頁），都沒超出內容區、一個屬性一組`);
   }
 }

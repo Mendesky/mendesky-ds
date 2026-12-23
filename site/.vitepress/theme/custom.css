@@ -11,6 +11,20 @@
 }
 .ds-table { display: table; width: 100%; font-size: 14px; }
 .ds-table code { white-space: nowrap; }
+/* 元件頁的屬性表（ComponentPage.vue）：一個屬性一組，第一列名稱、型別、預設，第二列說明占滿整寬（2026-12-22 使用者選定） */
+/* 照表格排、寬度等於內容區：VitePress 的 .vp-doc table { display: block } 比 .ds-table 優先，不蓋回來會變成表格裡左右捲 */
+.vp-doc table.ds-props { display: table; }
+/* 不隔列換底色：一組有兩列，換底色看起來像兩個屬性 */
+.vp-doc table.ds-props tr { background-color: var(--vp-c-bg); }
+/* 名稱那一列和說明那一列之間不畫線，線只畫在屬性和屬性之間 */
+.ds-props .ds-props__meta td { border-bottom-width: 0; }
+.ds-props .ds-props__desc { border-top-width: 0; }
+.ds-props .ds-props__desc td { border-top-width: 0; padding-top: 0; }
+/* 名稱、型別、預設之間空開，放不下就折到下一行 */
+.ds-props__line { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+/* 型別只在段與段之間換行（「|」前後、物件型別的「;」後面，ComponentPage.vue 的 typeParts）：整段可以換行，每一段不換行 */
+.ds-table .ds-props__type { white-space: normal; }
+.ds-props__part { white-space: nowrap; }
 .ds-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, 0.1); vertical-align: middle; margin-right: 6px; }
 .ds-pattern { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 4px 20px 16px; margin: 20px 0; }
 .ds-pattern h3 { margin-top: 16px; }

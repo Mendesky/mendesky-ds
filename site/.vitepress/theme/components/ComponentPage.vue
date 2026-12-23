@@ -8,6 +8,8 @@ import { computed, ref } from 'vue';
 import { data } from '../../ds.data.mts';
 import { storyUrl, storybookDocsUrl } from '../links';
 import RefText from './RefText.vue';
+// 屬性表的型別在哪裡換行：「|」前後、物件型別的「;」後面（scripts/type-parts.mjs）
+import { typeParts } from '../../../../scripts/type-parts.mjs';
 
 type Note = { type: 'info' | 'warn' | 'warning'; content: string } | string;
 type Table = { title: string; columns: string[]; rows: string[][] };
@@ -148,15 +150,22 @@ const examples = computed(() => [
 
         <h3>屬性</h3>
         <p v-if="!fw.api.props.length">沒有輸入屬性。</p>
-        <table v-else class="ds-table">
-          <thead><tr><th>名稱</th><th>型別</th><th>預設</th><th>說明</th></tr></thead>
-          <tbody>
-            <tr v-for="p in fw.api.props" :key="p.name">
-              <td><code>{{ p.name }}</code></td>
-              <td><code>{{ p.type }}</code></td>
-              <td><code v-if="p.default">{{ p.default }}</code></td>
-              <td><RefText :text="p.desc ?? p.description" :refs="false" /></td>
+        <!-- 一個屬性一組：第一列寫名稱、型別、預設，放不下就折到下一行；第二列是說明，占滿整寬。
+             原本名稱、型別、預設、說明四欄並排，按鈕頁四欄最少要 697px，內容區在 1280px 寬時只有 624px，
+             說明欄只剩 8～14 個字寬，表格還要左右捲（2026-12-22 使用者看過比較頁選這個版面）。
+             型別只在「|」前後與物件型別的「;」後面換行，不從型別名稱中間斷開 -->
+        <table v-else class="ds-table ds-props" data-testid="props-table">
+          <tbody v-for="p in fw.api.props" :key="p.name">
+            <tr class="ds-props__meta">
+              <td>
+                <div class="ds-props__line">
+                  <code>{{ p.name }}</code>
+                  <span>型別 <code class="ds-props__type"><template v-for="(part, k) in typeParts(p.type)" :key="k"><template v-if="k">{{ ' ' }}</template><span class="ds-props__part">{{ part }}</span></template></code></span>
+                  <span v-if="p.default">預設 <code>{{ p.default }}</code></span>
+                </div>
+              </td>
             </tr>
+            <tr class="ds-props__desc"><td><RefText :text="p.desc ?? p.description" :refs="false" /></td></tr>
           </tbody>
         </table>
 

@@ -216,3 +216,77 @@ test('範例先載入、先送了高度，文件網站收到第一則之後才�
   assert.deepEqual(result.failures, []);
   assert.equal(result.framesChecked, 6);
 });
+
+// ── 屬性表版面（table.ds-props）：用 VitePress 真的表格樣式加 custom.css 排一張假的屬性表，量 1280px 與 390px ──
+const vpStyles = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'node_modules', 'vitepress', 'dist', 'client', 'theme-default', 'styles');
+const customCss = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site', '.vitepress', 'theme', 'custom.css');
+/** 一個屬性：名稱、型別的各段、預設、說明；sep 是段與段之間的字（ComponentPage.vue 放一個空白） */
+const prop = (name, parts, def, desc, sep = ' ') =>
+  `<tbody><tr class="ds-props__meta"><td><div class="ds-props__line"><code>${name}</code>` +
+  `<span>型別 <code class="ds-props__type">${parts.map((p) => `<span class="ds-props__part">${p}</span>`).join(sep)}</code></span>` +
+  (def ? `<span>預設 <code>${def}</code></span>` : '') +
+  `</div></td></tr><tr class="ds-props__desc"><td>${desc}</td></tr></tbody>`;
+const PROPS_OK = [
+  prop('variant', ["'primary'", "| 'secondary'", "| 'tertiary'", "| 'danger'", "| 'ghost'", "| 'link'"], "'primary'", '按鈕的外觀。主要動作用 primary，一頁通常只放一個。'),
+  prop('size', ["'sm'", "| 'md'", "| 'lg'"], "'md'", '按鈕大小。'),
+  prop('(closeRequest)', ['EventEmitter&lt;SampleCloseReason&gt;'], '', '使用者想關掉時發出。'),
+];
+/** 寫一頁元件頁：break 是額外加在 custom.css 後面的樣式（模擬樣式被改壞），props 是屬性表的內容 */
+function propsPage(site, file, { breakCss = '', props = PROPS_OK } = {}) {
+  writeFileSync(
+    path.join(site, 'components', file),
+    `<!doctype html><html><head><meta charset="utf-8">` +
+      ['vars.css', 'vp-doc.css', 'custom.css'].map((f) => `<link rel="stylesheet" href="/main/${f}">`).join('') +
+      `<style>body{margin:0} .VPContent{padding:0 24px} ${breakCss}</style></head><body><div id="app"><div class="VPContent"><div class="vp-doc">` +
+      `<table class="ds-table ds-props" data-testid="props-table">${props.join('')}</table></div></div></div></body></html>`,
+  );
+}
+
+test('屬性表：一個屬性一組、不超出內容區 → 通過；1280px、390px 都量到', async () => {
+  const site = mkdtempSync(path.join(tmpdir(), 'smoke-props-'));
+  try {
+    mkdirSync(path.join(site, 'components'));
+    writeFileSync(path.join(site, 'vars.css'), readFileSync(path.join(vpStyles, 'vars.css')));
+    writeFileSync(path.join(site, 'vp-doc.css'), readFileSync(path.join(vpStyles, 'components', 'vp-doc.css')));
+    writeFileSync(path.join(site, 'custom.css'), readFileSync(customCss));
+    propsPage(site, 'ok.html');
+    const result = await smokeGuides(site, '/main/', { componentIds });
+    assert.deepEqual(result.failures, []);
+    assert.equal(result.propsTablesChecked, 2);
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
+test('屬性表樣式或內容被改壞 → 每一種都失敗，指出是哪一種', async () => {
+  const site = mkdtempSync(path.join(tmpdir(), 'smoke-props-'));
+  // 每一頁：改壞的方式、預期的訊息
+  const cases = [
+    ['overflow.html', { breakCss: '.ds-props__line{flex-wrap:nowrap}' }, /390px）超出內容區 \d+px/],
+    ['narrow.html', { breakCss: '.vp-doc table.ds-props{display:block}' }, /1280px）比內容區窄 \d+px/],
+    ['line.html', { breakCss: '.ds-props .ds-props__meta td{border-bottom-width:1px}' }, /名稱列和說明列之間畫了線/],
+    ['bg.html', { breakCss: '.vp-doc table.ds-props tr:nth-child(2n){background-color:var(--vp-c-bg-soft)}' }, /名稱列和說明列底色不同/],
+    ['gap.html', { breakCss: '.ds-props .ds-props__desc td{padding-top:16px}' }, /說明離名稱列 \d+px/],
+    ['items.html', { breakCss: '.ds-props__line{gap:0}' }, /名稱、型別、預設擠在一起/],
+    ['label.html', { breakCss: '.ds-props__type{display:block}' }, /「型別」跟後面的值不在同一行/],
+    ['part.html', { breakCss: '.ds-table .ds-props__part{white-space:normal} .ds-props__type{display:inline-block;width:90px}' }, /型別「[^」]+」從中間斷開/],
+    ['space.html', { props: [prop('size', ["'sm'", "| 'md'", "| 'lg'"], "'md'", '按鈕大小。', '')] }, /型別段與段之間少了空白/],
+  ];
+  try {
+    mkdirSync(path.join(site, 'components'));
+    writeFileSync(path.join(site, 'vars.css'), readFileSync(path.join(vpStyles, 'vars.css')));
+    writeFileSync(path.join(site, 'vp-doc.css'), readFileSync(path.join(vpStyles, 'components', 'vp-doc.css')));
+    writeFileSync(path.join(site, 'custom.css'), readFileSync(customCss));
+    for (const [file, opts] of cases) propsPage(site, file, opts);
+    const result = await smokeGuides(site, '/main/', { componentIds });
+    const all = result.failures.join('\n');
+    assert.equal(result.failures.length, cases.length, all);
+    for (const [file, , want] of cases) {
+      const f = result.failures.find((x) => x.startsWith(`components/${file}：`));
+      assert.ok(f, `${file} 沒有失敗\n${all}`);
+      assert.match(f, want, file);
+    }
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
