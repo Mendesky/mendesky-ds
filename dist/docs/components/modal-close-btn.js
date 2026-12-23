@@ -10,7 +10,7 @@ export const modalCloseBtnSpec = {
         },
         {
             type: 'info',
-            content: '放在 #modal-shell 裡時，外殼設了 busy（送出中）就自動鎖住：點擊、Enter、空白鍵都不送出 closeClick，外觀跟一般停用一樣。用 aria-disabled 不用原生停用，焦點在 X 上時留著、不會掉出對話框。',
+            content: '放在 #modal-shell 裡時，外殼設了 busy（送出中）就自動鎖住：點擊、Enter、空白鍵都不送出 closeClick，外觀跟一般停用一樣。用 aria-disabled 不用原生停用，焦點在 X 上時留著、不會掉出對話框。從外層轉放進來的 X 接不上，見下一則。',
         },
         {
             type: 'warning',

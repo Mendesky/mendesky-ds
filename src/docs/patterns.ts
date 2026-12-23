@@ -57,7 +57,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
         type: 'savingLocked',
         description: '儲存中 / 非同步操作進行中',
         rule: [
-          'X / ESC / backdrop 全鎖：#modal-shell 設 busy（卡片裡的 #modal-close-btn 跟著鎖）；#dialog 設 loading（取消鈕、Esc 跟著鎖）',
+          'X / ESC / backdrop 全鎖：#modal-shell 設 busy（卡片裡的 #modal-close-btn 跟著鎖；從外層轉放進來的 X 接不上，要自己擋）；#dialog 設 loading（取消鈕、Esc 跟著鎖）',
           '按鈕顯示 loading 狀態',
           '必要時顯示「正在儲存…」提示',
           '鎖定一定要解除：請求成功、失敗都要結束 busy／loading（寫在 finally），請求可能懸著時加逾時；鎖住期間使用者關不掉視窗，只能重新整理',
@@ -1004,7 +1004,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
         type: 'savingLockedSurface',
         description: 'Wizard / dialog 的 loading 中斷保護（與 modal.dismissal.savingLocked 對齊）',
         rule: [
-          'wizardSubmitting = true 時：X 按鈕、ESC、backdrop 點擊全部 no-op（見 modal.dismissal.savingLocked）；#modal-shell 設 busy 一次做到，#dialog 設 loading 一次做到',
+          'wizardSubmitting = true 時：X 按鈕、ESC、backdrop 點擊全部 no-op（見 modal.dismissal.savingLocked）；#modal-shell 設 busy 一次做到（從外層轉放進來的 X 接不上，要自己擋，見 #modal-close-btn），#dialog 設 loading 一次做到',
           '放進 wizard 自訂內容區的「取消」按鈕也需 guard：wizardSubmitting 為 true 時直接 return',
           '保護範圍：整個 try/await/finally 區間，不只是 API call 本身',
         ],
