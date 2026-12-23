@@ -17,7 +17,9 @@ export const checkChipGroupSpec: ComponentSpec = {
       type: 'warn',
       content: '焦點停在某個標籤上時，不要把整組改成停用（例如操作中途切成唯讀）。那個標籤停用後焦點會掉到頁面最外層，用鍵盤的人得從頭找。唯讀要在打開畫面時就決定。',
     },
-    'Safari 點標籤時，標籤不會拿到焦點（瀏覽器的設定），接著按方向鍵沒有作用，要先用 Tab 移進這組。',
+    'Safari 預設的 Tab 只停在輸入框和設了 tabindex 的元素，一般按鈕會跳過；按 Option+Tab 才每個都停。沒包群組的標籤，Safari 一般 Tab 一個都不停。包進群組後，停點那個標籤設了 tabindex，Safari 一般 Tab 會在每組停一次。',
+    '群組後面的 #inline-add 新增鈕沒有 tabindex，Safari 一般 Tab 照樣跳過，要按 Option+Tab 才到得了。',
+    'Safari 用滑鼠點標籤時，標籤會拿到焦點。接著按方向鍵可以直接在組內移動，移過去的標籤照常畫焦點框。',
   ],
   anatomy: [
     { name: '勾選標籤', description: '一個以上的 #check-chip，依序排開，放不下就換行，間距 8 px，垂直置中。群組本身不畫外框、不加底色。' },
@@ -34,9 +36,9 @@ export const checkChipGroupSpec: ComponentSpec = {
       '→ 或 ↓ 到下一個標籤，← 或 ↑ 到上一個；到最後一個再按會回到第一個，反過來也是。',
       'Home 到第一個可用的標籤，End 到最後一個。',
       '空白鍵或 Enter 切換選取，跟單獨的 #check-chip 一樣。',
-      '再按 Tab 離開這組，到下一個元素（例如 #inline-add 的新增鈕）；Shift+Tab 回來時停在剛才那個標籤。',
+      '再按 Tab 離開這組，到下一個元素（例如 #inline-add 的新增鈕；Safari 一般 Tab 會跳過新增鈕，見上方說明）；Shift+Tab 回來時停在剛才那個標籤。',
     ],
-    focus: ['沿用 #check-chip 的焦點框。群組本身不畫焦點框。'],
+    focus: ['沿用 #check-chip 的焦點框。群組本身不畫焦點框。', '用方向鍵移到的標籤一定畫焦點框，先用滑鼠點過標籤也一樣。'],
     screenReader: ['移進這組時先念群組名稱（欄位標題或 `ariaLabel`），再念標籤的文字與是否已選。'],
     aria: [
       '群組 `role="group"`。在 #field 裡時用 `aria-labelledby` 指向欄位標題；設了 `ariaLabel` 時改輸出 `aria-label`。',
