@@ -8,10 +8,10 @@
 
 ### 可以這樣做
 
-- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/iframe.html?id=modal-shell--default&viewMode=story)）
-- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/iframe.html?id=modal-shell--search&viewMode=story)）
+- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/iframe.html?id=modal-shell--default&viewMode=story)）
+- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/iframe.html?id=modal-shell--search&viewMode=story)）
 - 多步驟這類會換標題的對話框，每一步的標題都可以標，只要同一時間只存在一個。
-- 送出中設 `busy`。Esc、點背景、卡片裡的 [Modal Close Button](modal-close-btn.md) 一起鎖住。請求成功、失敗都要把 `busy` 設回 false（寫在 finally）；請求可能懸著不回時加逾時。鎖住期間使用者關不掉視窗，沒設回的話只能重新整理頁面。自己放進卡片的「取消」按鈕外殼管不到，要自己擋；從外層轉放進來的 X 也接不上（見 [Modal Close Button](modal-close-btn.md)）。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/iframe.html?id=modal-shell--busy&viewMode=story)）
+- 送出中設 `busy`。Esc、點背景、卡片裡的 [Modal Close Button](modal-close-btn.md) 一起鎖住。請求成功、失敗都要把 `busy` 設回 false（寫在 finally）；請求可能懸著不回時加逾時。鎖住期間使用者關不掉視窗，沒設回的話只能重新整理頁面。自己放進卡片的「取消」按鈕外殼管不到，要自己擋；從外層轉放進來的 X 也接不上（見 [Modal Close Button](modal-close-btn.md)）。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/iframe.html?id=modal-shell--busy&viewMode=story)）
 
 ### 不要這樣做
 
@@ -20,13 +20,13 @@
 
 ## 用法
 
-### Angular（v0.22.0）
+### Angular（v0.23.0）
 
 `app-modal-shell`
 
 [isOpen] width maxHeight variant: default|search|floating-right · overflowVisible · darkBackdrop · canDismiss · busy · ariaLabel · ariaLabelledBy · (backdropClick) · (escapePress) · <ng-content>（標題加 appModalTitle）
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

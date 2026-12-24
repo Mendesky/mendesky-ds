@@ -21,11 +21,58 @@
 
 ### 可以這樣做
 
-- 一組可複選的標籤後面接新增項目，包進群組。用鍵盤的人進來只按一次 Tab，用方向鍵挑。（範例代號：with-inline-add）
+- 一組可複選的標籤後面接新增項目，包進群組。用鍵盤的人進來只按一次 Tab，用方向鍵挑。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/iframe.html?id=check-chip-group--with-inline-add&viewMode=story)）
 
 ### 不要這樣做
 
 - 把意思不同的開關（例如同意條款、通知開關）包成一組。使用者會以為是同一組選項，而且要用方向鍵才找得到後面那個開關。
+
+## 用法
+
+### Angular（v0.23.0）
+
+`app-check-chip-group`
+
+包住一組 app-check-chip（可接 app-inline-add）· 整組一個 Tab 停點、方向鍵／Home／End 移動 · 放在 app-field 裡自動念欄位標題 · ariaLabel
+
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/?path=/docs/check-chip-group--%E8%AA%AA%E6%98%8E)
+
+#### 屬性
+
+| 名稱 | 型別 | 預設 | 說明 |
+| --- | --- | --- | --- |
+| `ariaLabel` | `string` | `''` | 群組名稱，輸出成 aria-label。不設時，放在 app-field 裡就用 aria-labelledby 指向欄位標題；不在欄位裡要設。要寫 ariaLabel，不要直接寫 aria-label 或 aria-labelledby：群組會自己決定這兩個屬性，直接寫的會被清掉。 |
+
+#### 程式碼範例
+
+**欄位裡的複選標籤，接新增自訂項**
+
+```html
+<app-field label="從哪裡得知這項活動">
+  <app-check-chip-group>
+    @for (opt of options(); track opt) {
+      <app-check-chip [text]="opt" [(ngModel)]="checked[opt]"></app-check-chip>
+    }
+    <app-inline-add ariaLabel="從哪裡得知這項活動" (add)="addCustom($event)"></app-inline-add>
+  </app-check-chip-group>
+</app-field>
+```
+
+**不在欄位裡**
+
+```html
+<app-check-chip-group ariaLabel="篩選郵件">
+  @for (opt of filters; track opt) {
+    <app-check-chip [text]="opt" [(ngModel)]="checked[opt]"></app-check-chip>
+  }
+</app-check-chip-group>
+```
+
+#### Angular 注意事項
+
+- **注意**：app-check-chip 要直接寫在 app-check-chip-group 裡（包在 @for、@if 裡可以）。中間隔一層 div 或自己的包裝元件，那些標籤就不歸群組管，維持各自的 Tab 停點。
+- 群組本身是排版容器（flex、換行、間距 8px、垂直置中），使用端不用再包一層 div。錯誤提示這類指令（例如 appErrorTooltip）、data-testid 直接掛在 app-check-chip-group 上。
+- 標籤的停用照舊用 app-check-chip 的 [disabled] 或表單的 disable()，群組會自己換 Tab 停點。
 
 ## 無障礙
 

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.22.0）
+### Angular（v0.23.0）
 
 `app-inline-add`
 
 [buttonText] [placeholder] [ariaLabel] [size:S|M] · (add: string) — ghost 觸發鈕原地變 inline 輸入框，Enter 提交
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/?path=/docs/inline-add--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/?path=/docs/inline-add--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -31,13 +31,14 @@
 
 ```html
 <app-field label="從哪裡得知這項活動">
-  <div class="chip-wrap">
+  <!-- app-check-chip-group：標籤整組只停一次 Tab，組內用方向鍵移動；群組名稱自動用欄位標題 -->
+  <app-check-chip-group>
     @for (opt of options(); track opt) {
       <app-check-chip [text]="opt" [(ngModel)]="checked[opt]"></app-check-chip>
     }
     <!-- 內層輸入框不會念外層欄位標題，用 ariaLabel 設成欄位標題 -->
     <app-inline-add ariaLabel="從哪裡得知這項活動" (add)="addCustom($event)"></app-inline-add>
-  </div>
+  </app-check-chip-group>
 </app-field>
 
 // 父層：去重 + 加入清單 + 勾選（展示櫃原則，資料留在父層）
