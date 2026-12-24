@@ -36,7 +36,8 @@ Modal 能不能點背景、按 ESC、按 X 關閉，取決於「關掉會不會�
 
 - **背景**：<ComponentLink id="modal-shell" /> 的 `canDismiss`。有未儲存的變動時把 `canDismiss` 設為 `false`，這時點背景完全沒反應。
 - **ESC**：不受 `canDismiss` 影響。shell 只發出 `escapePress` 事件，由你決定直接關，還是先跳二次確認。
-- **X**：用 <ComponentLink id="modal-close-btn" /> 放進 header。點擊發出 `closeClick` 事件，同樣由你決定。儲存期間把 `disabled` 設為 `true`。
+- **X**：用 <ComponentLink id="modal-close-btn" /> 放進 header。點擊發出 `closeClick` 事件，同樣由你決定。
+- **儲存中**：shell 設 `busy`。這時點背景、按 ESC 都不發出事件（不管 `canDismiss`），卡片裡的 X 也跟著鎖，不用另外設它的 `disabled`。X 要直接寫在 shell 的內容裡（或放進去的子元件自己的範本裡）才接得上；從外層轉放進來的 X 要自己擋，見 <ComponentLink id="modal-close-btn" />。`busy` 一定要設回 `false`（成功、失敗都要，寫在 finally；請求可能懸著時加逾時），否則使用者關不掉視窗。
 
 下面的範例背景不可關閉。點背景試試看，視窗不會關。
 
@@ -48,13 +49,15 @@ Modal 能不能點背景、按 ESC、按 X 關閉，取決於「關掉會不會�
 <app-modal-shell
   [isOpen]="isOpen"
   [canDismiss]="!isDirty()"
+  [busy]="saving()"
   ariaLabelledBy="edit-modal-title"
   (backdropClick)="close()"
   (escapePress)="requestClose()"
 >
   <!-- header：標題 + 關閉鈕。標題的 id 要跟 ariaLabelledBy 一樣，報讀軟體開窗時才念得出標題 -->
+  <!-- 儲存中 busy 為 true：背景、ESC、這顆 X 一起鎖住 -->
   <h2 id="edit-modal-title">編輯資料</h2>
-  <app-modal-close-btn [disabled]="saving()" (closeClick)="requestClose()"></app-modal-close-btn>
+  <app-modal-close-btn (closeClick)="requestClose()"></app-modal-close-btn>
   <!-- body、footer -->
 </app-modal-shell>
 ```
