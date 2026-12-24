@@ -8,6 +8,7 @@ import { buttonGroupSpec } from './button-group.js';
 import { carouselDotSpec } from './carousel-dot.js';
 import { cellBtnSpec } from './cell-btn.js';
 import { checkChipSpec } from './check-chip.js';
+import { checkChipGroupSpec } from './check-chip-group.js';
 import { checkboxSpec } from './checkbox.js';
 import { commandPaletteSpec } from './command-palette.js';
 import { collapsibleSpec } from './collapsible.js';
@@ -77,6 +78,7 @@ export const COMPONENT_SPECS = [
     carouselDotSpec,
     cellBtnSpec,
     checkChipSpec,
+    checkChipGroupSpec,
     checkboxSpec,
     commandPaletteSpec,
     collapsibleSpec,
