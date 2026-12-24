@@ -18,13 +18,14 @@
 | --- | --- |
 | 打開 | `isOpen` 設成 true。遮罩和卡片在 0.3 秒內淡入，卡片同時從下方 12 px 往上、從 96% 放大到原尺寸。 |
 | 關閉 | `isOpen` 設成 false。卡片在 0.25 秒內淡出、往下 8 px，遮罩一起淡出，結束後才從畫面移除。 |
-| 讀取中 | `loading` 設成 true。確認鈕畫面上只剩轉圈，點擊、Enter、空白鍵都不送出 `confirm`；焦點和名稱都留著。取消鈕照常可按，Esc 也照常有作用。 |
+| 讀取中 | `loading` 設成 true，整個對話框鎖住：請求已經送出，關掉也擋不住它，只會讓畫面跟結果對不上（見 modal.dismissal 的 savingLocked）。確認鈕畫面上只剩轉圈，點擊、Enter、空白鍵都不送出 `confirm`，焦點和名稱都留著。取消鈕停用，外觀跟一般停用一樣，點擊、Enter、空白鍵都不送出 `cancel`，滑過或用鍵盤移到時顯示「處理中，完成後才能關閉」。按 Esc 也不送出 `cancel`。讀取結束後取消鈕、Esc 立刻恢復。代價是讀取中關不掉：使用端沒把 `loading` 設回 false 的話，使用者只能重新整理頁面。 |
 
 ## 可以這樣做、不要這樣做
 
 ### 可以這樣做
 
 - 在 `cancel` 和 `confirm` 裡把 `isOpen` 設回 false。對話框自己不會關：按按鈕、按 Esc 都只送出事件。
+- 請求成功、失敗都要把 `loading` 設回 false（寫在 finally）；請求可能懸著不回時加逾時。讀取中取消、Esc 都關不掉對話框。
 - 確認後會把打開它的那一列刪掉時（例如刪除確認），關掉後自己把焦點移到合理的地方，例如下一列。打開前的元素不在了，焦點會掉到頁面最上面。
 
 ### 不要這樣做
@@ -35,13 +36,13 @@
 
 ## 用法
 
-### Angular（v0.21.39）
+### Angular（v0.22.0）
 
 `app-dialog`
 
 [isOpen] header content propClass: Warning|Normal confirmText confirmIcon showCancel cancelText loading loadingLabel · (cancel) (confirm)
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/?path=/docs/dialog--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -55,9 +56,9 @@
 | `confirmIcon` | `string` | `'Trash-Del'` | Warning 按鈕的 leftIcon。預設垃圾桶供刪除類使用；告知型/非刪除確認 dialog 傳 "" 移除圖示（紅色仍保留） |
 | `showCancel` | `boolean` | `true` | 是否顯示取消（次要）按鈕；設為 false 可做單按鈕 alert 模式 |
 | `cancelText` | `string` | `'取消並關閉'` | 取消（次要）按鈕文字。預設「取消並關閉」維持既有外觀；可依情境覆寫（如 wizard 取消新建確認改「繼續新建」） |
-| `loading` | `boolean` | `false` | 確認按鈕顯示 loading spinner（API 飛行中），不能按：點擊、Enter、Space 都不送 (confirm)。焦點在確認鈕上的話會留在原處（不是原生 disabled，改用 aria-disabled、aria-busy），名稱還是 confirmText；取消按鈕不受影響。要讓報讀軟體念出在等什麼，設 loadingLabel |
+| `loading` | `boolean` | `false` | 讀取中（API 飛行中）整個對話框鎖住（對齊 modal.dismissal 的 savingLocked）：確認鈕只剩轉圈，點擊、Enter、Space 都不送 (confirm)；取消鈕停用，點擊、Enter、Space 都不送 (cancel)，滑過或用鍵盤移到時顯示「處理中，完成後才能關閉」；按 Esc 也不送 (cancel)。兩顆按鈕都不是原生 disabled（改用 aria-disabled），焦點在哪顆上就留在哪顆上；確認鈕的名稱還是 confirmText。讀取結束後取消鈕、Esc 立刻恢復；讀取中按下、結束時還按著的 Esc 連發不送，放開再按一次才送。使用端要保證 loading 一定會設回 false：請求成功、失敗都要（寫在 finally）；請求可能懸著不回時要有逾時。鎖住期間 Esc、取消都關不掉，沒設回的話使用者只能重新整理頁面。卡片不加 aria-busy（報讀區域有 aria-busy 的祖先時 Firefox＋NVDA 不念）。要讓報讀軟體念出在等什麼，設 loadingLabel |
 | `loadingLabel` | `string` | `''` | 讀取中念給報讀軟體聽的話（例：「處理中」），原樣傳給確認鈕（同 app-button 的 loadingLabel）。設了就在確認鈕旁放一個一直存在、看不見的 role="status"，在卡片裡面（aria-modal 打開時報讀軟體也念得到）；讀取中填字、結束清空。沒設就不放，讀取中不會主動念任何話。一開始就設好、不要跟著 loading 一起切換：報讀軟體只念已經在畫面上的區域裡新出現的字，打開時已經是讀取中、loadingLabel 跟 loading 同時設，或讀取中換 propClass（確認鈕會重新建立），第一次常常不會念。淡出期間跟標題、內文一樣停在關閉當下的值 |
-| `(cancel)` | `EventEmitter<void>` |  | 取消/關閉事件（取消鈕、Esc）。淡出期間不送出 |
+| `(cancel)` | `EventEmitter<void>` |  | 取消/關閉事件（取消鈕、Esc）。讀取中（loading）與淡出期間不送出 |
 | `(confirm)` | `EventEmitter<void>` |  | 確認事件。淡出期間不送出 |
 
 #### 程式碼範例
@@ -150,19 +151,21 @@ isOpen header content propClass: Warning|Normal confirmText confirmIcon showCanc
 
 ### 網頁和 APP 都要做到
 
-- **鍵盤**：Esc 等於按取消，送出 `cancel`。疊了好幾層對話框時，只有最上層回應。
+- **鍵盤**：Esc 等於按取消，送出 `cancel`。讀取中不送出；讀取中按下、結束時還按著的 Esc 連發也不送，放開再按一次才送出。疊了好幾層對話框時，只有最上層回應。
 - **鍵盤**：Tab、Shift+Tab 只在對話框裡循環，不會跑到後面的頁面。
 - **焦點**：打開時焦點移到對話框的第一顆按鈕：有取消鈕就是取消鈕，沒有就是確認鈕。
 - **焦點**：關閉後焦點回到打開前的元素。那個元素已經不在頁面上時（例如刪除確認把那一列刪掉了），焦點會掉到頁面最上面，鍵盤使用者要從頭找回來。
-- **焦點**：讀取中焦點原本在確認鈕上的話，會留在確認鈕上。
+- **焦點**：讀取中焦點原本在確認鈕或取消鈕上的話，會留在原處，不會掉出對話框。
 - **報讀軟體**：對話框沒有名稱：標題和內容都沒有連到卡片，報讀軟體進入對話框時念不出這是什麼對話框。
 - **報讀軟體**：讀取中確認鈕的名稱還是 `confirmText`：字收成看不見，報讀照念，轉圈不念。名稱不會主動被念出來。
 - **報讀軟體**：要讓報讀軟體念出在等什麼，設 `loadingLabel`：讀取中念出它，讀取結束清空。沒設，讀取中不會主動念任何話。
+- **報讀軟體**：讀取中移到取消鈕時，念出它是停用的，以及原因「處理中，完成後才能關閉」。
 - **報讀軟體**：標題列的圖示不念：驚嘆號、i 都只給眼睛看。`header`、`content` 也沒連到卡片（見第一條），進入對話框時不會自動念出來，使用者要自己往下讀才聽得到。
 
 ### 網頁專屬
 
-- **ARIA 與 HTML 語意**：卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。
+- **ARIA 與 HTML 語意**：卡片是 role="dialog" 加 aria-modal="true"，沒有 aria-labelledby、aria-describedby。讀取中卡片也不加 aria-busy：確認鈕的 `loadingLabel` 在卡片裡，祖先有 aria-busy 時 Firefox 加 NVDA 不念。
+- **ARIA 與 HTML 語意**：讀取中的取消鈕用 aria-disabled="true"，不是原生停用，所以焦點留得住；原因用 aria-describedby 接上。
 - **ARIA 與 HTML 語意**：`loadingLabel` 原樣傳給確認鈕，跟 [Button](button.md) 的 `loadingLabel` 一樣：設了才在確認鈕旁放一個看不見的 `role="status"`，沒設就不放。它在卡片裡面，aria-modal 打開時報讀軟體也念得到。
 
 ## 對照表

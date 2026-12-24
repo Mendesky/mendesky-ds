@@ -40,13 +40,13 @@
 
 ## 用法
 
-### Angular（v0.21.39）
+### Angular（v0.22.0）
 
 `app-empty-state`
 
 variant（empty／error）· message · [illustration]（false＝只有文字）· [paused]（放大鏡停住）· title · description · retryText · retrying · (retry) · ng-content default slot（投影 CTA 按鈕或自訂內容）
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/?path=/docs/empty-state--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

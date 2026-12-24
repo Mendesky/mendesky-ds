@@ -8,9 +8,10 @@
 
 ### 可以這樣做
 
-- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/iframe.html?id=modal-shell--default&viewMode=story)）
-- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/iframe.html?id=modal-shell--search&viewMode=story)）
+- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/iframe.html?id=modal-shell--default&viewMode=story)）
+- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/iframe.html?id=modal-shell--search&viewMode=story)）
 - 多步驟這類會換標題的對話框，每一步的標題都可以標，只要同一時間只存在一個。
+- 送出中設 `busy`。Esc、點背景、卡片裡的 [Modal Close Button](modal-close-btn.md) 一起鎖住。請求成功、失敗都要把 `busy` 設回 false（寫在 finally）；請求可能懸著不回時加逾時。鎖住期間使用者關不掉視窗，沒設回的話只能重新整理頁面。自己放進卡片的「取消」按鈕外殼管不到，要自己擋；從外層轉放進來的 X 也接不上（見 [Modal Close Button](modal-close-btn.md)）。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/iframe.html?id=modal-shell--busy&viewMode=story)）
 
 ### 不要這樣做
 
@@ -19,13 +20,13 @@
 
 ## 用法
 
-### Angular（v0.21.39）
+### Angular（v0.22.0）
 
 `app-modal-shell`
 
-[isOpen] width maxHeight variant: default|search|floating-right · overflowVisible · darkBackdrop · canDismiss · ariaLabel · ariaLabelledBy · (backdropClick) · (escapePress) · <ng-content>（標題加 appModalTitle）
+[isOpen] width maxHeight variant: default|search|floating-right · overflowVisible · darkBackdrop · canDismiss · busy · ariaLabel · ariaLabelledBy · (backdropClick) · (escapePress) · <ng-content>（標題加 appModalTitle）
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.21.39/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.22.0/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -37,11 +38,12 @@
 | `variant` | `'default' \| 'search' \| 'floating-right'` | `'default'` | default：垂直置中；search：上方對齊 14vh；floating-right：右下角浮層（dock 上方 84px），backdrop 透明 pointer-events: none |
 | `overflowVisible` | `boolean` | `false` | 讓卡片 overflow: visible，用於 stepper 浮在卡片上方的 wizard 模式 |
 | `darkBackdrop` | `boolean` | `false` | 加深 backdrop 為 rgba(15,23,42,0.5)，用於需高度聚焦的彈窗（如版本更新公告）；預設用標準淺色 backdrop |
-| `canDismiss` | `boolean` | `true` | 點 backdrop 是否可關（對齊 modal.dismissal）。dirty 時傳 false → backdrop 完全 inert（不 emit、不關）；只作用於 backdrop，ESC 不受此 gate。用法 [canDismiss]="!isDirty()" |
+| `canDismiss` | `boolean` | `true` | 點 backdrop 是否可關（對齊 modal.dismissal）。dirty 時傳 false → backdrop 完全 inert（不 emit、不關）；只作用於 backdrop，ESC 不受此 gate。用法 [canDismiss]="!isDirty()"。busy 為 true 時以 busy 為準 |
+| `busy` | `boolean` | `false` | 送出中全部鎖住（對齊 modal.dismissal 的 savingLocked）。true 時按 Esc 不送 (escapePress)、點遮罩不送 (backdropClick)（canDismiss 是 true 也一樣）；放在卡片裡的 app-modal-close-btn 自動跟著鎖（aria-disabled，焦點在 X 上時留著；X 用 ng-content 或 ngTemplateOutlet 轉進來的接不上，見 app-modal-close-btn 的說明）。自己放進卡片的「取消」按鈕、當 X 用的其他按鈕不會自動鎖，要自己擋。設回 false 立刻恢復；busy 期間按下、結束時還按著的 Esc 連發不送，放開再按一次才送。使用端要保證 busy 一定會設回 false：請求成功、失敗都要（寫在 finally）；請求可能懸著不回時要有逾時。鎖住期間 Esc、取消、X、點背景都關不掉，沒設回的話使用者只能重新整理頁面。卡片不加 aria-busy（卡片裡的報讀區域有 aria-busy 的祖先時 Firefox＋NVDA 不念）。用法 [busy]="saving()" |
 | `frostedGlass` | `boolean` | `false` | 啟用卡片毛玻璃效果。預設不透明，需 opt-in 啟用 |
 | `animateContentHeight` | `boolean` | `false` | 內容高度變化時做動畫過渡。進場動畫結束後才啟用（避開開場）；尊重 prefers-reduced-motion。內容超過 max-height 時 card 固定高度、不觸發此動畫（改為 body 捲動） |
-| `(backdropClick)` | `EventEmitter<void>` |  | 點擊遮罩時觸發（canDismiss=true 才 emit）；父層決定是否關閉 |
-| `(escapePress)` | `EventEmitter<void>` |  | 按 ESC 時觸發（不受 canDismiss gate）；父層決定直接關或彈二次確認 |
+| `(backdropClick)` | `EventEmitter<void>` |  | 點擊遮罩時觸發（canDismiss=true 而且 busy=false 才 emit）；父層決定是否關閉 |
+| `(escapePress)` | `EventEmitter<void>` |  | 按 ESC 時觸發（不受 canDismiss gate；busy=true 時不 emit）；父層決定直接關或彈二次確認 |
 | `ariaLabelledBy` | `string` | `''` | 卡片 aria-labelledby 要指的元素 id。平常不用設，標題加 appModalTitle 就會自動接上；標題放在外殼外面、或名稱要由好幾個元素組成時才用。有設時蓋過 appModalTitle |
 | `ariaLabel` | `string` | `''` | 對話框的報讀名稱，落在卡片的 aria-label。畫面上沒有標題時才用，例如搜尋視窗。有設時卡片就不輸出 aria-labelledby |
 | `(afterLeave)` | `EventEmitter<void>` |  | 離場動畫結束後觸發（約 450ms）；用在要等動畫結束才清資料的情境 |
@@ -124,6 +126,7 @@
 
 - **鍵盤**：Tab 與 Shift+Tab 只在對話框裡面繞，不會跑到後面的頁面。
 - **鍵盤**：按 Esc 時只有最上層的對話框收得到。要直接關、還是先跳二次確認，由使用的畫面決定。
+- **鍵盤**：送出中設 `busy`：按 Esc 不送出事件，點背景也不送出事件（不管 canDismiss）。`busy` 期間按下、結束時還按著的 Esc 連發也不送，放開再按一次才送出。
 - **焦點**：進場動畫結束後（約 0.45 秒），焦點移進對話框，預設停在第一個可以用 Tab 移到的元素。
 - **焦點**：關閉時，等離場動畫結束，焦點回到開窗前所在的元素。開不到 0.45 秒就關掉的話，焦點不會移動。
 - **報讀軟體**：開窗時念出對話框的名稱與「對話框」。名稱就是標成對話框標題的那段文字，各框架怎麼標寫在用法說明裡。
@@ -135,6 +138,7 @@
 - **ARIA 與 HTML 語意**：卡片是 role="dialog"，加上 aria-modal="true"。
 - **ARIA 與 HTML 語意**：名稱只輸出一種屬性。設了 ariaLabel 就輸出 aria-label；沒設時輸出 aria-labelledby，有 ariaLabelledBy 就指向它，沒有就指向標成對話框標題的元素。
 - **ARIA 與 HTML 語意**：標成對話框標題的元素沒有 id 時，會自動產生一個。
+- **ARIA 與 HTML 語意**：`busy` 為 true 時卡片也不加 aria-busy：卡片裡的報讀區域（例如送出鈕的 `loadingLabel`）祖先有 aria-busy 時，Firefox 加 NVDA 不念。
 
 ## 注意事項
 
