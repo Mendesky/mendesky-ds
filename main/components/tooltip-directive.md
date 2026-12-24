@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.23.0）
+### Angular（v0.24.0）
 
 `[appTooltip]`
 
-[appTooltip]="text" · appTooltipDirection: top|bottom|left|right · appTooltipStyle: default|warning|grey · appTooltipOnlyWhenTruncated · appTooltipWrap · appTooltipFocusTrigger: any|keyboard · appTooltipShowOnTap · appTooltipExclusive · appTooltipEscapeStops · [appTooltipFallbackPlacements] · appTooltipShowWhenTextAppears
+[appTooltip]="text" · appTooltipDirection: top|bottom|left|right · appTooltipStyle: default|warning|grey · appTooltipOnlyWhenTruncated · appTooltipWrap · appTooltipFocusTrigger: any|keyboard · appTooltipShowOnTap · appTooltipExclusive · appTooltipEscapeStops · [appTooltipFallbackPlacements] · appTooltipShowWhenTextAppears · [appTooltipIsTruncated] · [appTooltipHoverTarget]
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.23.0/components/?path=/docs/tooltip-directive--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.24.0/components/?path=/docs/tooltip-directive--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -28,6 +28,8 @@
 | `appTooltipExclusive` | `boolean` | `false` | 同一時間只留一個：開了這個的提示框打開時，先關掉另一個開了這個的；焦點移到 host 以外的元素時也關。給停用原因用：滑鼠停在一個停用選項、再用方向鍵移到別項，原本那個不會留著（2026-12-16） |
 | `appTooltipEscapeStops` | `boolean` | `false` | 按 Esc 只關提示框：提示框開著、焦點在 host 上時按 Esc，關掉提示框，這次按鍵不往外傳，外層的對話框、視窗不會跟著關；再按一次 Esc 才往外傳。沒開時 Esc 由定位服務在 document 上關提示框，外層同時收得到（2026-12-16） |
 | `appTooltipFallbackPlacements` | `readonly Placement[] \| null` | `null` | 左右（或上下）兩側都放不下時依序改試的方向，例：['bottom', 'top']＝右側 → 左側 → 下方 → 上方，用第一個放得下的，箭頭跟著換。沒給（null）跟原本一樣：留在原本那側、夾回視窗內，可能蓋住 host（2026-12-16，選單的停用原因用） |
+| `appTooltipIsTruncated` | `(() => boolean) \| null` | `null` | 「有沒有被裁」由使用端判斷，配 appTooltipOnlyWhenTruncated 用。有給就在顯示當下呼叫它，不量 host 有沒有溢出；null 照原本量 host。給自己把字裁好才放進畫面的使用端：例如下拉的裁中間，畫面上已經是「開頭…結尾」，host 不會溢出，量 host 會判成沒被裁。有給時 host 能不能用 Tab 停到由使用端管，這裡不掛 tabindex（2026-12-22） |
+| `appTooltipHoverTarget` | `HTMLElement \| null` | `null` | 滑過哪個元素算「滑過」。null 就是 host。給了之後滑進、滑出只看這個元素；提示照樣對著 host 定位，焦點照樣看 host。給提示對著一小段字、但整塊都該算滑過的使用端：例如下拉的全名提示對著文字，滑過選項整列、選取框整格（含箭頭與留白）都顯示（2026-12-23）。之後換成別的元素也跟著換；滑過顯示中換掉、滑鼠又不在新的元素上，提示關掉 |
 | `appTooltipShowWhenTextAppears` | `boolean` | `false` | 字從空的變成有字時，滑鼠或焦點已經在 host 上就接著顯示，不用先移開再回來（例：按鈕按下後變成停用並帶原因、處理中結束）。焦點在 host 上、而且當初是照 appTooltipFocusTrigger 拿到的（keyboard 時要是用鍵盤移來的，之後動了滑鼠、按了別的鍵都不影響），照拿到焦點顯示（滑鼠經過再移開不關，失焦才關）；不然滑鼠停在上面的照滑過。手指或觸控筆點過之後，:hover 會黏在最後點的地方，不算停在上面：不會自己跳出來，再點一下才顯示（要開 appTooltipShowOnTap）。沒開時跟原本一樣：字出現了也要等下一次滑過或拿到焦點才顯示。給停用原因用，一般提示不要開（2026-12-17） |
 
 #### 程式碼範例
@@ -59,6 +61,7 @@
 - app-icon-btn 已內建 appTooltip：透過它的 tooltip 與 tooltipPos 兩個 input 設定；disabled 狀態下 tooltip 仍正常顯示，因為 appTooltip 綁在 app-icon-btn 的 wrapper div 上。
 - 本體說的 tooltip「換行選項」在 Angular 是 appTooltipWrap：長字串（檔名、使用者自填標題）在 host 加上 [appTooltipWrap]="true"（2026-10-13 加回，選用、預設 false）。
 - 觸控裝置（手機、平板，沒有滑鼠的裝置）上 tooltip 不會出現，電腦不論視窗多窄都照常顯示。判斷條件是 (hover: none) and (pointer: coarse)，跟 mendesky-web 判斷觸控裝置的條件一樣。只靠 tooltip 傳達的資訊，在觸控裝置上要另外找地方放。例外：開了 appTooltipShowOnTap 的（停用原因），觸控裝置上點一下就出現。
+- 使用端要自己接 Esc 時看 isShown（唯讀，提示框現在開著、而且看得到沒有；排著要開、還沒開的不算，觸控裝置上被藏起來的也不算，這時 Esc 照常處理，2026-12-23）：例如 app-select 的選取框自己先處理 Esc，全名提示開著時第一次 Esc 只呼叫 onHide() 關提示，焦點留著、不往外傳（2026-12-22）。
 - **注意**：Karma 跑在有滑鼠的桌機 Chrome，tooltip 會正常出現，量得到尺寸。量尺寸的測試要加「寬度大於 0」的檢查：量到 0 代表 tooltip 被藏起來了，「寬度 ≤ N」這類斷言會恆真。
 
 ## 注意事項
