@@ -87,7 +87,7 @@ this.toast.show({
 - `confirmText`：寫出具體動作，例如「封存此項目」，不要只寫「確認」。
 - `content`：寫出會發生什麼、要恢復得做哪些事，不要只問「確定嗎？」。
 - `cancelText`：預設「取消並關閉」，可以依情境改。
-- `loading`：API 送出中，確認按鈕顯示轉圈並停用；取消按鈕不受影響。
+- `loading`：API 送出中，整個對話框鎖住：確認按鈕顯示轉圈，取消按鈕停用並顯示「處理中，完成後才能關閉」，按 Esc 也關不掉。請求已經送出，關掉擋不住它，只會讓畫面跟結果對不上。請求成功、失敗都要把 `loading` 設回 `false`（寫在 finally）；請求可能懸著不回時加逾時，否則使用者關不掉對話框。Vue 試做版還沒跟上：讀取中取消按鈕和 Esc 照常有作用。
 
 觸發確認的那一項放在選單裡時，用 <ComponentLink id="menu-item" /> 做選項，危險項目把 `tone` 設成 `danger`，見 <ComponentLink id="action-menu" /> 說明的「內容元件規範」。
 

@@ -75,7 +75,7 @@
 - `loading` 為 `true` 時，轉圈取代 icon，按鈕換成停用的灰底，點擊無效，所以不會重複送出。
 - 要在 loading 時換文字，用 `loadingText`。
 - <ComponentLink id="dialog" /> 的確認按鈕也有 `loading`。
-- 送出中，Wizard 的 X、ESC、背景都不能關。X 鈕傳 `disabled`；ESC、背景與自訂的「取消」按鈕，處理函式在送出中直接 return。
+- 送出中，Wizard 的 X、ESC、背景都不能關：<ComponentLink id="modal-shell" /> 設 `busy`，ESC、背景一起鎖，卡片裡的 <ComponentLink id="modal-close-btn" /> 也跟著鎖（從外層轉放進來的 X 接不上，要自己擋，見 <ComponentLink id="modal-close-btn" />）。自訂的「取消」按鈕外殼管不到，處理函式在送出中直接 return。`busy` 一定要設回 `false`（成功、失敗都要，寫在 finally；請求可能懸著時加逾時），否則使用者關不掉視窗。
 
 ### 操作結果：toast
 
