@@ -119,6 +119,7 @@ export function propsTableProblems(panel) {
   const once = new Set();
   const add = (key, msg) => { if (!once.has(key)) { once.add(key); out.push(msg); } };
   const lineRects = (el) => { const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()].filter((x) => x.width > 0); };
+  const painted = (e) => { const c = getComputedStyle(e).backgroundColor; return c !== 'transparent' && !/,\s*0\)$/.test(c); };
   // 只量字：裡面元素的框（例如有上下留白的灰底）不算一行
   const textRects = (el) => {
     const out = [];
@@ -190,7 +191,6 @@ export function propsTableProblems(panel) {
         if (lines.size > 1 && natural <= lineWidth) add('part', `屬性 ${name} 的型別「${part.textContent}」從中間斷開`);
         // 斷開的每一行都要有灰底，跟沒斷開時一樣：每一行的字都要被一個有底色的框蓋住（這一段、裡面的元素、外層的值的框）
         if (lines.size > 1) {
-          const painted = (e) => { const c = getComputedStyle(e).backgroundColor; return c !== 'transparent' && !/,\s*0\)$/.test(c); };
           const ups = [];
           for (let e = part.parentElement; e && e !== line; e = e.parentElement) ups.push(e);
           const boxes = [part, ...part.querySelectorAll('*'), ...ups].filter(painted).flatMap((e) => [...e.getClientRects()]);
@@ -204,6 +204,37 @@ export function propsTableProblems(panel) {
           });
           if (wide) add('partwide', `屬性 ${name} 的「${part.textContent}」斷開後，有一行的灰底比字寬很多，看起來像另一個值`);
         }
+      }
+      // 每個值（型別、預設）的灰底：每一行從字的左邊連到右邊、中間不斷；值的頭尾各多出左右留白（約 6px）；
+      // 兩塊灰底接在一起的地方不能有圓角（圓角會在接縫上下緣留缺口）。只看元素的框：陰影不算灰底，量不到
+      for (const val of line.querySelectorAll('code.ds-props__type, code.ds-props__value')) {
+        const texts = textRects(val);
+        if (!texts.length) continue;
+        const boxes = [...val.querySelectorAll('*'), val].filter(painted).flatMap((e) => [...e.getClientRects()].filter((r) => r.width > 0).map((r) => ({ r, e })));
+        const rows = [];
+        for (const t of texts) {
+          const mid = (t.top + t.bottom) / 2;
+          const row = rows.find((x) => Math.abs(x.mid - mid) < t.height / 2);
+          if (row) { row.left = Math.min(row.left, t.left); row.right = Math.max(row.right, t.right); } else rows.push({ mid, left: t.left, right: t.right });
+        }
+        rows.sort((a, b) => a.mid - b.mid);
+        const cs = (e) => getComputedStyle(e);
+        const broken = rows.some((row, k) => {
+          const on = boxes.filter(({ r }) => r.top < row.mid && r.bottom > row.mid).sort((a, b) => a.r.left - b.r.left);
+          if (!on.length) return true;
+          let reach = on[0].r.right;
+          for (let j = 1; j < on.length; j++) {
+            if (on[j].r.left > reach + 0.5) return true;
+            const a = on[j - 1], b = on[j];
+            // 接在一起（不是一塊蓋住另一塊）：左邊那塊的右側、右邊那塊的左側都不能是圓角
+            if (b.r.left >= a.r.right - 0.5 && a.e !== b.e && (px(cs(a.e).borderTopRightRadius) || px(cs(a.e).borderBottomRightRadius) || px(cs(b.e).borderTopLeftRadius) || px(cs(b.e).borderBottomLeftRadius))) return true;
+            reach = Math.max(reach, on[j].r.right);
+          }
+          const start = k === 0 ? 5 : 0;
+          const end = k === rows.length - 1 ? 5 : 0;
+          return on[0].r.left > row.left - start + 0.5 || reach < row.right + end - 0.5;
+        });
+        if (broken) add('valuebg', `屬性 ${name} 的「${val.textContent}」灰底有缺口或不連續`);
       }
       const parts = [...type.querySelectorAll('.ds-props__part')].map((x) => x.textContent);
       if (type.textContent.replace(/\s+/g, ' ').trim() !== parts.join(' ')) add('space', `屬性 ${name} 的型別段與段之間少了空白（${type.textContent}）`);

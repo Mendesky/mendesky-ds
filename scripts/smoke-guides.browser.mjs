@@ -235,6 +235,8 @@ const list = (props) => `<dl class="ds-props" data-testid="props-table">${props.
 const PROPS_OK = [
   prop('variant', "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost' | 'link'", "'primary'", '按鈕的外觀。主要動作用 primary，一頁通常只放一個。'),
   prop('size', "'sm' | 'md' | 'lg'", "'md'", '按鈕大小。'),
+  // 只有一個字的值：灰底比較窄，頭尾的留白、圓角接不好最容易看出缺口
+  prop('rows', '1 | 2 | 3', '3', '一次顯示幾列。'),
   prop('(closeRequest)', 'EventEmitter<SampleCloseReason>', '', '使用者想關掉時發出。'),
   // 一段本身就比 320px 的一行還寬：只能從這一段的中間斷開（退路），不可以撐出內容區
   prop('(selectionChange)', 'EventEmitter<SampleSelectionChangeEventWithLongName>', '', '選取改變時發出。'),
@@ -358,6 +360,13 @@ test('屬性表樣式或內容被改壞 → 每一種都失敗，指出是哪一
     // 斷開的那一段只有一行有灰底（灰底只畫在值的框上，段是行內區塊）
     ['part-bg.html', { breakCss: '.ds-props__text{background:none;box-shadow:none}' }, /斷開後，有一行沒有灰底/],
     // 灰底改回畫在值的框上：最後一行是一整條跟段一樣寬的灰底
+    // 值的開頭、結尾不往外留白：灰底只貼著字（頭、尾各一頁，各自要抓得到）
+    ['value-start.html', { breakCss: '.ds-props__part:first-child>.ds-props__text{padding-left:0;margin-left:0}' }, /灰底有缺口或不連續/],
+    ['value-end.html', { breakCss: '.ds-props__part:last-child>.ds-props__text{padding-right:0;margin-right:0}' }, /灰底有缺口或不連續/],
+    // 段與段之間的空白不畫灰底：灰底斷成幾塊
+    ['value-gap.html', { breakCss: '.ds-props__gap{background:none}' }, /灰底有缺口或不連續/],
+    // 每一塊灰底都有圓角：接縫上下緣有缺口
+    ['value-join.html', { breakCss: '.ds-props__text{border-radius:4px!important}' }, /灰底有缺口或不連續/],
     ['part-wide.html', { breakCss: '.vp-doc code.ds-props__type{background-color:var(--vp-code-bg)}' }, /斷開後，有一行的灰底比字寬很多/],
   ];
   try {
