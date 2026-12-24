@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { smokeGuides } from './smoke-guides.mjs';
+import { typeParts } from './type-parts.mjs';
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), '__fixtures__', 'smoke-guides');
 // fixture 的元件 id 只有 demo
@@ -217,66 +218,117 @@ test('範例先載入、先送了高度，文件網站收到第一則之後才�
   assert.equal(result.framesChecked, 6);
 });
 
-// ── 屬性表版面（table.ds-props）：用 VitePress 真的表格樣式加 custom.css 排一張假的屬性表，量 1280px 與 390px ──
+// ── 屬性表版面（dl.ds-props）：用 VitePress 真的樣式加 custom.css 排一份假的屬性清單，量 1280px、390px、320px ──
 const vpStyles = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'node_modules', 'vitepress', 'dist', 'client', 'theme-default', 'styles');
 const customCss = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'site', '.vitepress', 'theme', 'custom.css');
-/** 一個屬性：名稱、型別的各段、預設、說明；sep 是段與段之間的字（ComponentPage.vue 放一個空白） */
-const prop = (name, parts, def, desc, sep = ' ') =>
-  `<tbody><tr class="ds-props__meta"><td><div class="ds-props__line"><code>${name}</code>` +
-  `<span>型別 <code class="ds-props__type">${parts.map((p) => `<span class="ds-props__part">${p}</span>`).join(sep)}</code></span>` +
-  (def ? `<span>預設 <code>${def}</code></span>` : '') +
-  `</div></td></tr><tr class="ds-props__desc"><td>${desc}</td></tr></tbody>`;
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/**
+ * 一個屬性，結構跟 ComponentPage.vue 畫出來的一樣：型別用 typeParts 拆段（跟正式頁同一個函式），段與段之間一個空白；
+ * 預設值整個是一段。sep 只給「段與段之間少了空白」那一頁用
+ */
+const prop = (name, type, def, desc, sep = ' ') =>
+  `<div class="ds-props__item"><dt class="ds-props__line"><code>${esc(name)}</code>` +
+  `<span>型別 <code class="ds-props__type">${typeParts(type).map((p) => `<span class="ds-props__part">${esc(p)}</span>`).join(sep)}</code></span>` +
+  (def ? `<span>預設 <code class="ds-props__value"><span class="ds-props__part">${esc(def)}</span></code></span>` : '') +
+  `</dt><dd class="ds-props__desc">${desc}</dd></div>`;
+const list = (props) => `<dl class="ds-props" data-testid="props-table">${props.join('')}</dl>`;
 const PROPS_OK = [
-  prop('variant', ["'primary'", "| 'secondary'", "| 'tertiary'", "| 'danger'", "| 'ghost'", "| 'link'"], "'primary'", '按鈕的外觀。主要動作用 primary，一頁通常只放一個。'),
-  prop('size', ["'sm'", "| 'md'", "| 'lg'"], "'md'", '按鈕大小。'),
-  prop('(closeRequest)', ['EventEmitter&lt;SampleCloseReason&gt;'], '', '使用者想關掉時發出。'),
+  prop('variant', "'primary' | 'secondary' | 'tertiary' | 'danger' | 'ghost' | 'link'", "'primary'", '按鈕的外觀。主要動作用 primary，一頁通常只放一個。'),
+  prop('size', "'sm' | 'md' | 'lg'", "'md'", '按鈕大小。'),
+  prop('(closeRequest)', 'EventEmitter<SampleCloseReason>', '', '使用者想關掉時發出。'),
+  // 一段本身就比 320px 的一行還寬：只能從這一段的中間斷開（退路），不可以撐出內容區
+  prop('(selectionChange)', 'EventEmitter<SampleSelectionChangeEventWithLongName>', '', '選取改變時發出。'),
+  // 名稱本身就比 320px 的一行還寬：名稱只能從中間斷開
+  prop('(sampleSelectionChangeWithAVeryLongEventName)', 'boolean', 'false', '名稱很長的屬性。'),
 ];
-/** 寫一頁元件頁：break 是額外加在 custom.css 後面的樣式（模擬樣式被改壞），props 是屬性表的內容 */
-function propsPage(site, file, { breakCss = '', props = PROPS_OK } = {}) {
+/** 寫一頁元件頁：breakCss 加在 custom.css 後面（模擬樣式被改壞）；body 是 .vp-doc 裡的內容；script 放在頁尾 */
+function propsPage(site, file, { breakCss = '', props = PROPS_OK, body = list(props), script = '' } = {}) {
   writeFileSync(
     path.join(site, 'components', file),
     `<!doctype html><html><head><meta charset="utf-8">` +
       ['vars.css', 'vp-doc.css', 'custom.css'].map((f) => `<link rel="stylesheet" href="/main/${f}">`).join('') +
       `<style>body{margin:0} .VPContent{padding:0 24px} ${breakCss}</style></head><body><div id="app"><div class="VPContent"><div class="vp-doc">` +
-      `<table class="ds-table ds-props" data-testid="props-table">${props.join('')}</table></div></div></div></body></html>`,
+      `${body}</div></div></div>${script ? `<script>${script}</script>` : ''}</body></html>`,
   );
 }
-
-test('屬性表：一個屬性一組、不超出內容區 → 通過；1280px、390px 都量到', async () => {
+function propsSite() {
   const site = mkdtempSync(path.join(tmpdir(), 'smoke-props-'));
+  mkdirSync(path.join(site, 'components'));
+  writeFileSync(path.join(site, 'vars.css'), readFileSync(path.join(vpStyles, 'vars.css')));
+  writeFileSync(path.join(site, 'vp-doc.css'), readFileSync(path.join(vpStyles, 'components', 'vp-doc.css')));
+  writeFileSync(path.join(site, 'custom.css'), readFileSync(customCss));
+  return site;
+}
+/** 框架分頁，結構跟 ComponentPage.vue 一樣。切換故意晚 150ms 才生效（模擬畫面還沒更新），冒煙測試要等到真的切過去才量 */
+const TABS_SCRIPT = `
+  const tabs = [...document.querySelectorAll('.ds-fw-tab')];
+  const panels = [...document.querySelectorAll('.ds-fw-panel')];
+  tabs.forEach((t, i) => t.addEventListener('click', () => setTimeout(() => {
+    tabs.forEach((x, j) => { x.setAttribute('aria-selected', String(i === j)); x.classList.toggle('is-active', i === j); });
+    panels.forEach((x, j) => { x.style.display = i === j ? '' : 'none'; });
+  }, 150)));`;
+const tabsBody = (panels) =>
+  `<div class="ds-fw-tabs" role="tablist" aria-label="框架">` +
+  panels.map(([label], i) => `<button type="button" role="tab" class="ds-fw-tab${i ? '' : ' is-active'}" aria-selected="${!i}">${label}</button>`).join('') +
+  `</div>` +
+  panels.map(([label, html], i) => `<div role="tabpanel" class="ds-fw-panel" data-framework="${label.toLowerCase()}"${i ? ' style="display:none"' : ''}>${html}</div>`).join('');
+
+test('屬性表：一個屬性一組、不超出內容區 → 通過；1280px、390px、320px 都量到', async () => {
+  const site = propsSite();
   try {
-    mkdirSync(path.join(site, 'components'));
-    writeFileSync(path.join(site, 'vars.css'), readFileSync(path.join(vpStyles, 'vars.css')));
-    writeFileSync(path.join(site, 'vp-doc.css'), readFileSync(path.join(vpStyles, 'components', 'vp-doc.css')));
-    writeFileSync(path.join(site, 'custom.css'), readFileSync(customCss));
     propsPage(site, 'ok.html');
     const result = await smokeGuides(site, '/main/', { componentIds });
     assert.deepEqual(result.failures, []);
-    assert.equal(result.propsTablesChecked, 2);
+    assert.equal(result.propsTablesChecked, 3);
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
+test('屬性表在框架分頁裡：每個分頁真的切過去才量；沒有屬性的分頁不算一張', async () => {
+  const site = propsSite();
+  try {
+    // 第二個分頁（Vue）的屬性表名稱列下面畫了線：要切到 Vue 才量得到。第三個分頁沒有屬性
+    propsPage(site, 'tabs.html', {
+      breakCss: '[data-framework=vue] .ds-props__line{border-bottom:1px solid}',
+      body: tabsBody([['Angular', list(PROPS_OK)], ['Vue', list(PROPS_OK.slice(0, 2))], ['React', '<h3>屬性</h3><p>沒有輸入屬性。</p>']]),
+      script: TABS_SCRIPT,
+    });
+    const result = await smokeGuides(site, '/main/', { componentIds });
+    const all = result.failures.join('\n');
+    assert.equal(result.failures.length, 1, all);
+    assert.match(all, /屬性表（Vue、1280px）屬性 variant 的名稱列和說明列之間畫了線/);
+    assert.doesNotMatch(all, /Angular|React/);
+    // Angular、Vue 各 3 種寬度；React 沒有屬性表，不算
+    assert.equal(result.propsTablesChecked, 6);
   } finally {
     rmSync(site, { recursive: true, force: true });
   }
 });
 
 test('屬性表樣式或內容被改壞 → 每一種都失敗，指出是哪一種', async () => {
-  const site = mkdtempSync(path.join(tmpdir(), 'smoke-props-'));
+  const site = propsSite();
   // 每一頁：改壞的方式、預期的訊息
   const cases = [
-    ['overflow.html', { breakCss: '.ds-props__line{flex-wrap:nowrap}' }, /390px）超出內容區 \d+px/],
-    ['narrow.html', { breakCss: '.vp-doc table.ds-props{display:block}' }, /1280px）比內容區窄 \d+px/],
-    ['line.html', { breakCss: '.ds-props .ds-props__meta td{border-bottom-width:1px}' }, /名稱列和說明列之間畫了線/],
-    ['bg.html', { breakCss: '.vp-doc table.ds-props tr:nth-child(2n){background-color:var(--vp-c-bg-soft)}' }, /名稱列和說明列底色不同/],
-    ['gap.html', { breakCss: '.ds-props .ds-props__desc td{padding-top:16px}' }, /說明離名稱列 \d+px/],
+    ['overflow.html', { breakCss: '.ds-props__line{flex-wrap:nowrap} .ds-props__line>*{flex-shrink:0}' }, /390px）超出內容區 \d+px/],
+    // 退路被拿掉：比一行還寬的那一段不能斷開，320px 撐出內容區
+    ['fallback.html', { breakCss: '.ds-props__part{white-space:nowrap}' }, /320px）超出內容區 \d+px/],
+    ['narrow.html', { breakCss: '.vp-doc dl.ds-props{display:inline-block}' }, /1280px）比內容區窄 \d+px/],
+    ['line.html', { breakCss: '.ds-props__line{border-bottom:1px solid}' }, /名稱列和說明列之間畫了線/],
+    ['bg.html', { breakCss: '.ds-props__desc{background-color:var(--vp-c-bg-soft)}' }, /名稱列和說明列底色不同/],
+    ['sep.html', { breakCss: '.ds-props__item{border-bottom-width:0}' }, /下面沒有線，跟下一個屬性分不開/],
+    // 說明清單的 dd 預設往右縮 40px：沒蓋掉就跟名稱對不齊
+    ['align.html', { breakCss: '.ds-props__desc{margin-left:40px}' }, /說明沒有跟名稱對齊/],
+    ['gap.html', { breakCss: '.ds-props__desc{padding-top:16px}' }, /說明離名稱列 \d+px/],
     ['items.html', { breakCss: '.ds-props__line{gap:0}' }, /名稱、型別、預設擠在一起/],
     ['label.html', { breakCss: '.ds-props__type{display:block}' }, /「型別」跟後面的值不在同一行/],
-    ['part.html', { breakCss: '.ds-table .ds-props__part{white-space:normal} .ds-props__type{display:inline-block;width:90px}' }, /型別「[^」]+」從中間斷開/],
-    ['space.html', { props: [prop('size', ["'sm'", "| 'md'", "| 'lg'"], "'md'", '按鈕大小。', '')] }, /型別段與段之間少了空白/],
+    // 只有段換到下一行、值的框還留一小截在標籤那一行：要看段的位置才抓得到
+    ['label-part.html', { breakCss: '.ds-props__part{display:block}' }, /「型別」跟後面的值不在同一行/],
+    // 放得下一行的段從中間斷開（段改回一般的行內文字，型別框又變窄）
+    ['part.html', { breakCss: '.ds-props__part{display:inline} .ds-props__type{display:inline-block;width:90px}' }, /型別「[^」]+」從中間斷開/],
+    ['space.html', { props: [prop('size', "'sm' | 'md' | 'lg'", "'md'", '按鈕大小。', '')] }, /型別段與段之間少了空白/],
   ];
   try {
-    mkdirSync(path.join(site, 'components'));
-    writeFileSync(path.join(site, 'vars.css'), readFileSync(path.join(vpStyles, 'vars.css')));
-    writeFileSync(path.join(site, 'vp-doc.css'), readFileSync(path.join(vpStyles, 'components', 'vp-doc.css')));
-    writeFileSync(path.join(site, 'custom.css'), readFileSync(customCss));
     for (const [file, opts] of cases) propsPage(site, file, opts);
     const result = await smokeGuides(site, '/main/', { componentIds });
     const all = result.failures.join('\n');
@@ -286,6 +338,32 @@ test('屬性表樣式或內容被改壞 → 每一種都失敗，指出是哪一
       assert.ok(f, `${file} 沒有失敗\n${all}`);
       assert.match(f, want, file);
     }
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
+test('「型別」換到下一行、但值加上框的左右留白本來就放不下 → 不算問題', async () => {
+  const site = propsSite();
+  try {
+    // 把內容區的寬度調到「標籤＋8px＋值」放得下、真的「標籤＋空白（約 3.5px）＋框的左右留白（共 12px）＋值」放不下：
+    // 值換到下一行是對的。檢查少算框的留白時，會誤以為放得下而報錯（約 197.7～205.2px 之間，取中間 201.7px）
+    propsPage(site, 'tight.html', {
+      props: [prop('x', 'SampleTightFitTypeName', '', '說明。')],
+      script: `
+        const line = document.querySelector('.ds-props__line');
+        const span = line.children[1];
+        const label = document.createRange(); label.setStart(span.firstChild, 0); label.setEnd(span.firstChild, 2);
+        const code = span.querySelector('code'); const part = code.querySelector('.ds-props__part');
+        const cs = getComputedStyle(code); const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        const pl = parseFloat(getComputedStyle(line).paddingLeft) + parseFloat(getComputedStyle(line).paddingRight);
+        const want = label.getBoundingClientRect().width + 8 + part.getBoundingClientRect().width + pad - 8;
+        document.querySelector('.vp-doc').style.width = (want + pl + 2) + 'px';
+        if (Math.abs(label.getClientRects()[0].top - part.getClientRects()[0].top) < 4) throw new Error('前提不成立：值沒有換到下一行，這一頁沒測到');`,
+    });
+    const result = await smokeGuides(site, '/main/', { componentIds });
+    assert.deepEqual(result.failures, []);
+    assert.equal(result.propsTablesChecked, 3);
   } finally {
     rmSync(site, { recursive: true, force: true });
   }

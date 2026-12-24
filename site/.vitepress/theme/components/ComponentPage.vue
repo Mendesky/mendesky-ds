@@ -8,7 +8,7 @@ import { computed, ref } from 'vue';
 import { data } from '../../ds.data.mts';
 import { storyUrl, storybookDocsUrl } from '../links';
 import RefText from './RefText.vue';
-// 屬性表的型別在哪裡換行：「|」前後、物件型別的「;」後面（scripts/type-parts.mjs）
+// 屬性表的型別在哪裡換行：「|」前面、物件型別的「;」後面（scripts/type-parts.mjs）
 import { typeParts } from '../../../../scripts/type-parts.mjs';
 
 type Note = { type: 'info' | 'warn' | 'warning'; content: string } | string;
@@ -150,24 +150,23 @@ const examples = computed(() => [
 
         <h3>屬性</h3>
         <p v-if="!fw.api.props.length">沒有輸入屬性。</p>
-        <!-- 一個屬性一組：第一列寫名稱、型別、預設，放不下就折到下一行；第二列是說明，占滿整寬。
+        <!-- 一個屬性一組：第一行寫名稱、型別、預設，放不下就折到下一行；下面是說明，占滿整寬。
              原本名稱、型別、預設、說明四欄並排，按鈕頁四欄最少要 697px，內容區在 1280px 寬時只有 624px，
              說明欄只剩 8～14 個字寬，表格還要左右捲（2026-12-22 使用者看過比較頁選這個版面）。
-             型別只在「|」前後與物件型別的「;」後面換行，不從型別名稱中間斷開 -->
-        <table v-else class="ds-table ds-props" data-testid="props-table">
-          <tbody v-for="p in fw.api.props" :key="p.name">
-            <tr class="ds-props__meta">
-              <td>
-                <div class="ds-props__line">
-                  <code>{{ p.name }}</code>
-                  <span>型別 <code class="ds-props__type"><template v-for="(part, k) in typeParts(p.type)" :key="k"><template v-if="k">{{ ' ' }}</template><span class="ds-props__part">{{ part }}</span></template></code></span>
-                  <span v-if="p.default">預設 <code>{{ p.default }}</code></span>
-                </div>
-              </td>
-            </tr>
-            <tr class="ds-props__desc"><td><RefText :text="p.desc ?? p.description" :refs="false" /></td></tr>
-          </tbody>
-        </table>
+             用說明清單（dl）而不是表格：一組是「名稱 → 說明」，報讀軟體念成清單的一項，名稱是說明的標題。
+             表格只有一欄、一個屬性兩列，報讀軟體拿到的列數是屬性數的兩倍，名稱也不會當成說明的標題（2026-12-23 審查，
+             Chromium、WebKit 的無障礙樹都看過）。
+             型別只在「|」前面與物件型別的「;」後面換行，不從型別名稱中間斷開；預設值整個是一段 -->
+        <dl v-else class="ds-props" data-testid="props-table">
+          <div v-for="p in fw.api.props" :key="p.name" class="ds-props__item">
+            <dt class="ds-props__line">
+              <code>{{ p.name }}</code>
+              <span>型別 <code class="ds-props__type"><template v-for="(part, k) in typeParts(p.type)" :key="k"><template v-if="k">{{ ' ' }}</template><span class="ds-props__part">{{ part }}</span></template></code></span>
+              <span v-if="p.default">預設 <code class="ds-props__value"><span class="ds-props__part">{{ p.default }}</span></code></span>
+            </dt>
+            <dd class="ds-props__desc"><RefText :text="p.desc ?? p.description" :refs="false" /></dd>
+          </div>
+        </dl>
 
         <template v-if="fw.api.usage.length">
           <h3>程式碼範例</h3>

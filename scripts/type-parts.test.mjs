@@ -3,17 +3,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { typeParts } from './type-parts.mjs';
 
-test('聯集：在「|」前後拆開，「|」自己一段', () => {
-  assert.deepEqual(typeParts("'section' | 'card' | 'accent'"), ["'section'", '|', "'card'", '|', "'accent'"]);
+test('聯集：只在「|」前面拆開，「|」跟著後面的成員，換行時「|」在下一行的開頭', () => {
+  assert.deepEqual(typeParts("'section' | 'card' | 'accent'"), ["'section'", "| 'card'", "| 'accent'"]);
 });
 
 test('物件型別：在「;」後面拆開；跟「|」一起時兩種都拆', () => {
-  assert.deepEqual(typeParts('{ year: number; month: number; day: number } | null'), ['{ year: number;', 'month: number;', 'day: number }', '|', 'null']);
+  assert.deepEqual(typeParts('{ year: number; month: number; day: number } | null'), ['{ year: number;', 'month: number;', 'day: number }', '| null']);
   assert.deepEqual(typeParts('EventEmitter<{ contextId: string; optionId: string }>'), ['EventEmitter<{ contextId: string;', 'optionId: string }>']);
 });
 
 test('其他空白不拆：函式型別、泛型裡的逗號後面照樣連在一起', () => {
-  assert.deepEqual(typeParts('(() => boolean) | null'), ['(() => boolean)', '|', 'null']);
+  assert.deepEqual(typeParts('(() => boolean) | null'), ['(() => boolean)', '| null']);
   assert.deepEqual(typeParts('Record<string, string>'), ['Record<string, string>']);
   assert.deepEqual(typeParts('string'), ['string']);
 });

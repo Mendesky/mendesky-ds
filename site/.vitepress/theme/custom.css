@@ -11,20 +11,19 @@
 }
 .ds-table { display: table; width: 100%; font-size: 14px; }
 .ds-table code { white-space: nowrap; }
-/* 元件頁的屬性表（ComponentPage.vue）：一個屬性一組，第一列名稱、型別、預設，第二列說明占滿整寬（2026-12-22 使用者選定） */
-/* 照表格排、寬度等於內容區：VitePress 的 .vp-doc table { display: block } 比 .ds-table 優先，不蓋回來會變成表格裡左右捲 */
-.vp-doc table.ds-props { display: table; }
-/* 不隔列換底色：一組有兩列，換底色看起來像兩個屬性 */
-.vp-doc table.ds-props tr { background-color: var(--vp-c-bg); }
-/* 名稱那一列和說明那一列之間不畫線，線只畫在屬性和屬性之間 */
-.ds-props .ds-props__meta td { border-bottom-width: 0; }
-.ds-props .ds-props__desc { border-top-width: 0; }
-.ds-props .ds-props__desc td { border-top-width: 0; padding-top: 0; }
+/* 元件頁的屬性清單（ComponentPage.vue 的 dl）：一個屬性一組，第一行名稱、型別、預設，下面是說明占滿整寬（2026-12-22 使用者選定）。
+   框線、留白、字級照 VitePress 表格的樣子（.vp-doc td：1px 框線、8px 16px 留白、14px）：從表格改成說明清單時，畫面不變 */
+.vp-doc dl.ds-props { margin: 20px 0; border-top: 1px solid var(--vp-c-divider); font-size: 14px; }
+/* 線只畫在屬性和屬性之間，名稱那一行和說明之間不畫 */
+.ds-props__item { border: 1px solid var(--vp-c-divider); border-top: 0; }
 /* 名稱、型別、預設之間空開，放不下就折到下一行 */
-.ds-props__line { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-/* 型別只在段與段之間換行（「|」前後、物件型別的「;」後面，ComponentPage.vue 的 typeParts）：整段可以換行，每一段不換行 */
-.ds-table .ds-props__type { white-space: normal; }
-.ds-props__part { white-space: nowrap; }
+.ds-props__line { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 8px 16px; }
+.ds-props__desc { margin: 0; padding: 0 16px 8px; }
+/* 型別只在段與段之間換行（「|」前面、物件型別的「;」後面，ComponentPage.vue 的 typeParts），預設值整個是一段。
+   每一段是行內區塊：放得下一行就整段不斷開；一段本身就比一行寬（手機比 390px 還窄、長的事件型別）才從這一段的中間斷開，
+   不撐出內容區、不讓整頁左右捲（2026-12-23 審查，320px 量過）。名稱同理：只有名稱本身比一行寬才斷開 */
+.ds-props__part { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.ds-props__line > code { white-space: normal; overflow-wrap: anywhere; }
 .ds-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, 0.1); vertical-align: middle; margin-right: 6px; }
 .ds-pattern { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 4px 20px 16px; margin: 20px 0; }
 .ds-pattern h3 { margin-top: 16px; }
