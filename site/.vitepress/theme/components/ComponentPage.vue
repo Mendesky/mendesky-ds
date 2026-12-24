@@ -161,8 +161,8 @@ const examples = computed(() => [
           <div v-for="p in fw.api.props" :key="p.name" class="ds-props__item">
             <dt class="ds-props__line">
               <code>{{ p.name }}</code>
-              <span>型別 <code class="ds-props__type"><template v-for="(part, k) in typeParts(p.type)" :key="k"><template v-if="k">{{ ' ' }}</template><span class="ds-props__part">{{ part }}</span></template></code></span>
-              <span v-if="p.default">預設 <code class="ds-props__value"><span class="ds-props__part">{{ p.default }}</span></code></span>
+              <span>型別 <code class="ds-props__type"><template v-for="(part, k) in typeParts(p.type)" :key="k"><span v-if="k" class="ds-props__gap">{{ ' ' }}</span><span class="ds-props__part"><span class="ds-props__text">{{ part }}</span></span></template></code></span>
+              <span v-if="p.default">預設 <code class="ds-props__value"><span class="ds-props__part"><span class="ds-props__text">{{ p.default }}</span></span></code></span>
             </dt>
             <dd class="ds-props__desc"><RefText :text="p.desc ?? p.description" :refs="false" /></dd>
           </div>

@@ -94,18 +94,24 @@ export const PROPS_WIDTHS = [1280, 390, 320];
 /**
  * 量一張屬性清單，回傳 { measured, problems }。在瀏覽器裡執行（page.evaluate）。
  * panel：第幾個框架分頁（.ds-fw-panel）；沒有分頁的頁面傳 -1，量整個內容區。
- * 這個分頁沒有屬性清單（「沒有輸入屬性」）→ measured: false、沒有問題；有清單卻看不到（分頁沒切過去）→ 算問題。
+ * 這個分頁沒有屬性清單、寫著「沒有輸入屬性」→ measured: false、沒有問題；沒有清單也沒寫 → 算問題；有清單卻看不到（分頁沒切過去）→ 算問題。
  * 版面：dl.ds-props 裡一個屬性一個 .ds-props__item，dt.ds-props__line 放名稱、「型別」、「預設」，dd.ds-props__desc 是說明
  */
 export function propsTableProblems(panel) {
   const out = [];
   const scope = panel >= 0 ? document.querySelectorAll('.VPContent .ds-fw-panel')[panel] : document.querySelector('.VPContent');
   const table = scope?.querySelector('dl.ds-props');
-  if (!table) return { measured: false, problems: out };
+  if (!table) {
+    if (!/沒有輸入屬性/.test(scope?.textContent ?? '')) out.push('沒有屬性清單，也沒寫「沒有輸入屬性」');
+    return { measured: false, problems: out };
+  }
   if (!table.offsetParent) return { measured: false, problems: ['看不到（分頁沒有切過去）'] };
   const content = (table.closest('.vp-doc') ?? table.parentElement).getBoundingClientRect();
   const tr = table.getBoundingClientRect();
-  const right = Math.max(tr.right, ...[...table.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
+  // 元素的外框量不到溢出的文字（說明裡一串不能斷的字撐出 dd，dd 的外框不變），所以文字也一行一行量
+  const text = document.createRange();
+  text.selectNodeContents(table);
+  const right = Math.max(tr.right, ...[...table.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right), ...[...text.getClientRects()].map((x) => x.right));
   const over = Math.round(right - content.right);
   if (over > 1) out.push(`超出內容區 ${over}px`);
   else if (tr.width < content.width - 1) out.push(`比內容區窄 ${Math.round(content.width - tr.width)}px`);
@@ -113,6 +119,17 @@ export function propsTableProblems(panel) {
   const once = new Set();
   const add = (key, msg) => { if (!once.has(key)) { once.add(key); out.push(msg); } };
   const lineRects = (el) => { const r = document.createRange(); r.selectNodeContents(el); return [...r.getClientRects()].filter((x) => x.width > 0); };
+  // 只量字：裡面元素的框（例如有上下留白的灰底）不算一行
+  const textRects = (el) => {
+    const out = [];
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      out.push(...[...r.getClientRects()].filter((x) => x.width > 0));
+    }
+    return out;
+  };
   for (const item of table.children) {
     const line = item.querySelector(':scope > dt.ds-props__line');
     const desc = item.querySelector(':scope > dd.ds-props__desc');
@@ -154,13 +171,15 @@ export function propsTableProblems(panel) {
       const cs = getComputedStyle(code);
       const box = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
       const fits = label && label.width + 8 + box + first.getBoundingClientRect().width <= lineWidth;
-      if (label && value && fits && Math.abs(label.top - value.top) > 4) add('label', `屬性 ${name} 的「${it.firstChild.textContent.trim()}」跟後面的值不在同一行`);
+      // 同一行：上緣差不到半行（字型、行內區塊的對齊會差幾 px；換到下一行至少差一整行）
+      const half = (px(getComputedStyle(line).lineHeight) || 20) / 2;
+      if (label && value && fits && Math.abs(label.top - value.top) > half) add('label', `屬性 ${name} 的「${it.firstChild.textContent.trim()}」跟後面的值不在同一行`);
     }
     // 型別：每一段不從中間斷開（那一段本身比一行還寬時只能斷開，是退路）；段與段之間有空白（複製出來的型別跟原本一樣）
     const type = line.querySelector('.ds-props__type');
     if (type) {
       for (const part of line.querySelectorAll('.ds-props__part')) {
-        const rects = lineRects(part);
+        const rects = textRects(part);
         const lines = new Set(rects.map((x) => Math.round(x.top)));
         // 這一段不斷開時有多寬：複製一份不換行的量（斷開的各行加起來不準，斷行處的空白會被吃掉）
         const probe = part.cloneNode(true);
@@ -169,6 +188,22 @@ export function propsTableProblems(panel) {
         const natural = probe.getBoundingClientRect().width;
         probe.remove();
         if (lines.size > 1 && natural <= lineWidth) add('part', `屬性 ${name} 的型別「${part.textContent}」從中間斷開`);
+        // 斷開的每一行都要有灰底，跟沒斷開時一樣：每一行的字都要被一個有底色的框蓋住（這一段、裡面的元素、外層的值的框）
+        if (lines.size > 1) {
+          const painted = (e) => { const c = getComputedStyle(e).backgroundColor; return c !== 'transparent' && !/,\s*0\)$/.test(c); };
+          const ups = [];
+          for (let e = part.parentElement; e && e !== line; e = e.parentElement) ups.push(e);
+          const boxes = [part, ...part.querySelectorAll('*'), ...ups].filter(painted).flatMap((e) => [...e.getClientRects()]);
+          const bare = rects.some((t) => !boxes.some((b) => b.top <= t.top + 1 && b.bottom >= t.bottom - 1 && b.left <= t.left + 1 && b.right >= t.right - 1));
+          if (bare) add('partbg', `屬性 ${name} 的「${part.textContent}」斷開後，有一行沒有灰底`);
+          // 每一塊灰底只比同一行的字多一點（左右留白）：外層的值的框在最後一行畫一整條跟段一樣寬的灰底，看起來像另一個值
+          const all = textRects(part.closest('code') ?? part.parentElement);
+          const wide = boxes.some((b) => {
+            const on = all.filter((t) => t.top < b.bottom - 1 && t.bottom > b.top + 1);
+            return on.length && (b.left < Math.min(...on.map((t) => t.left)) - 8 || b.right > Math.max(...on.map((t) => t.right)) + 8);
+          });
+          if (wide) add('partwide', `屬性 ${name} 的「${part.textContent}」斷開後，有一行的灰底比字寬很多，看起來像另一個值`);
+        }
       }
       const parts = [...type.querySelectorAll('.ds-props__part')].map((x) => x.textContent);
       if (type.textContent.replace(/\s+/g, ' ').trim() !== parts.join(' ')) add('space', `屬性 ${name} 的型別段與段之間少了空白（${type.textContent}）`);

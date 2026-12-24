@@ -228,8 +228,8 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
  */
 const prop = (name, type, def, desc, sep = ' ') =>
   `<div class="ds-props__item"><dt class="ds-props__line"><code>${esc(name)}</code>` +
-  `<span>型別 <code class="ds-props__type">${typeParts(type).map((p) => `<span class="ds-props__part">${esc(p)}</span>`).join(sep)}</code></span>` +
-  (def ? `<span>預設 <code class="ds-props__value"><span class="ds-props__part">${esc(def)}</span></code></span>` : '') +
+  `<span>型別 <code class="ds-props__type">${typeParts(type).map((p) => `<span class="ds-props__part"><span class="ds-props__text">${esc(p)}</span></span>`).join(sep && `<span class="ds-props__gap">${sep}</span>`)}</code></span>` +
+  (def ? `<span>預設 <code class="ds-props__value"><span class="ds-props__part"><span class="ds-props__text">${esc(def)}</span></span></code></span>` : '') +
   `</dt><dd class="ds-props__desc">${desc}</dd></div>`;
 const list = (props) => `<dl class="ds-props" data-testid="props-table">${props.join('')}</dl>`;
 const PROPS_OK = [
@@ -240,6 +240,8 @@ const PROPS_OK = [
   prop('(selectionChange)', 'EventEmitter<SampleSelectionChangeEventWithLongName>', '', '選取改變時發出。'),
   // 名稱本身就比 320px 的一行還寬：名稱只能從中間斷開
   prop('(sampleSelectionChangeWithAVeryLongEventName)', 'boolean', 'false', '名稱很長的屬性。'),
+  // 說明裡有一串不能斷、比 320px 的一行還寬的字（沒包成程式碼）：說明也要能從中間斷開
+  prop('(sampleClose)', 'EventEmitter<string>', '', '收到 EventEmitter&lt;SampleSelectionChangeEventWithLongNameReason&gt; 之後關掉。'),
 ];
 /** 寫一頁元件頁：breakCss 加在 custom.css 後面（模擬樣式被改壞）；body 是 .vp-doc 裡的內容；script 放在頁尾 */
 function propsPage(site, file, { breakCss = '', props = PROPS_OK, body = list(props), script = '' } = {}) {
@@ -306,6 +308,28 @@ test('屬性表在框架分頁裡：每個分頁真的切過去才量；沒有�
   }
 });
 
+test('框架分頁點了切不過去，或分頁沒有屬性清單也沒寫「沒有輸入屬性」→ 失敗，指出是哪一個分頁', async () => {
+  const site = propsSite();
+  try {
+    // Vue 分頁點了沒反應（只有 Angular 的分頁接上切換）；React 分頁什麼都沒寫
+    propsPage(site, 'stuck.html', {
+      body: tabsBody([['Angular', list(PROPS_OK)], ['Vue', list(PROPS_OK.slice(0, 2))]]),
+      script: TABS_SCRIPT.replace('tabs.forEach((t, i) =>', 'tabs.slice(0, 1).forEach((t, i) =>'),
+    });
+    propsPage(site, 'empty.html', {
+      body: tabsBody([['Angular', list(PROPS_OK)], ['React', '<h3>屬性</h3>']]),
+      script: TABS_SCRIPT,
+    });
+    const result = await smokeGuides(site, '/main/', { componentIds });
+    const all = result.failures.join('\n');
+    assert.equal(result.failures.length, 2, all);
+    assert.match(result.failures.find((f) => f.startsWith('components/stuck.html：')) ?? '', /屬性表（Vue、1280px）切不到這個分頁（點了 3 秒還沒換過去）/, all);
+    assert.match(result.failures.find((f) => f.startsWith('components/empty.html：')) ?? '', /屬性表（React、1280px）沒有屬性清單，也沒寫「沒有輸入屬性」/, all);
+  } finally {
+    rmSync(site, { recursive: true, force: true });
+  }
+});
+
 test('屬性表樣式或內容被改壞 → 每一種都失敗，指出是哪一種', async () => {
   const site = propsSite();
   // 每一頁：改壞的方式、預期的訊息
@@ -327,6 +351,14 @@ test('屬性表樣式或內容被改壞 → 每一種都失敗，指出是哪一
     // 放得下一行的段從中間斷開（段改回一般的行內文字，型別框又變窄）
     ['part.html', { breakCss: '.ds-props__part{display:inline} .ds-props__type{display:inline-block;width:90px}' }, /型別「[^」]+」從中間斷開/],
     ['space.html', { props: [prop('size', "'sm' | 'md' | 'lg'", "'md'", '按鈕大小。', '')] }, /型別段與段之間少了空白/],
+    // 說明的退路被拿掉：一串不能斷的字撐出說明，說明的外框不變，要量文字才抓得到
+    ['desc.html', { breakCss: '.ds-props__desc{overflow-wrap:normal}' }, /320px）超出內容區 \d+px/],
+    // 名稱的退路被拿掉：很長的名稱撐出內容區
+    ['name.html', { breakCss: '.ds-props__line>code{overflow-wrap:normal}' }, /320px）超出內容區 \d+px/],
+    // 斷開的那一段只有一行有灰底（灰底只畫在值的框上，段是行內區塊）
+    ['part-bg.html', { breakCss: '.ds-props__text{background:none;box-shadow:none}' }, /斷開後，有一行沒有灰底/],
+    // 灰底改回畫在值的框上：最後一行是一整條跟段一樣寬的灰底
+    ['part-wide.html', { breakCss: '.vp-doc code.ds-props__type{background-color:var(--vp-code-bg)}' }, /斷開後，有一行的灰底比字寬很多/],
   ];
   try {
     for (const [file, opts] of cases) propsPage(site, file, opts);
