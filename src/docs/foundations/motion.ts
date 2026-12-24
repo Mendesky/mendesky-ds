@@ -63,5 +63,5 @@ export const DS_MOTION: MotionDoc = {
       desc: '元素離場時從緩慢開始到快速消失，感覺「果斷離開」',
     },
   },
-  rule: 'Enter 動畫用 enter easing；Exit 動畫用 exit easing。Micro tier 兩者皆可用 ease-out。一律以 token var(--ease-enter)/var(--ease-exit) 套用（定義於 src/styles/core.scss :root），禁止硬寫 cubic-bezier 數值；size/位置 transition 一律帶 var(--ease-enter)。',
+  rule: 'Enter 動畫用 enter easing；Exit 動畫用 exit easing。Micro tier 兩者皆可用 ease-out。一律以 token var(--ease-enter)/var(--ease-exit) 套用（定義於 src/styles/core.scss :root），禁止硬寫 cubic-bezier 數值；size/位置 transition 一律帶 var(--ease-enter)。漸變不用 linear：有時長的 transition、animation 一律用上面兩個 token；linear 只留給即時跟著游標的動畫與無限重複的旋轉。項目加入、移除或寬度會變時，用真的版面做漸變（300ms、var(--ease-enter)），不用瀏覽器的 View Transitions：它拿新舊兩張畫面互相淡化，寬度一變就會疊影、閃一下。拖曳換位置、自己佔一列的項目加入或移除也一樣不用 View Transitions。使用者設了「減少動態」時不播漸變，直接換成新版面。',
 };
