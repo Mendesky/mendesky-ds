@@ -21,7 +21,7 @@
 
 ### 可以這樣做
 
-- 一組可複選的標籤後面接新增項目，包進群組。用鍵盤的人進來只按一次 Tab，用方向鍵挑。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.24.0/components/iframe.html?id=check-chip-group--with-inline-add&viewMode=story)）
+- 一組可複選的標籤後面接新增項目，包進群組。用鍵盤的人進來只按一次 Tab，用方向鍵挑。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.25.0/components/iframe.html?id=check-chip-group--with-inline-add&viewMode=story)）
 
 ### 不要這樣做
 
@@ -29,13 +29,13 @@
 
 ## 用法
 
-### Angular（v0.24.0）
+### Angular（v0.25.0）
 
 `app-check-chip-group`
 
 包住一組 app-check-chip（可接 app-inline-add）· 整組一個 Tab 停點、方向鍵／Home／End 移動 · 放在 app-field 裡自動念欄位標題 · ariaLabel
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.24.0/components/?path=/docs/check-chip-group--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.25.0/components/?path=/docs/check-chip-group--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
