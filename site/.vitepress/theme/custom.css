@@ -11,6 +11,37 @@
 }
 .ds-table { display: table; width: 100%; font-size: 14px; }
 .ds-table code { white-space: nowrap; }
+/* 元件頁的屬性清單（ComponentPage.vue 的 dl）：一個屬性一組，第一行名稱、型別、預設，下面是說明占滿整寬（2026-12-22 使用者選定）。
+   框線、留白、字級照 VitePress 表格的樣子（.vp-doc td：1px 框線、8px 16px 留白、14px）：從表格改成說明清單時，畫面不變 */
+.vp-doc dl.ds-props { margin: 20px 0; border-top: 1px solid var(--vp-c-divider); font-size: 14px; }
+/* 線只畫在屬性和屬性之間，名稱那一行和說明之間不畫 */
+.ds-props__item { border: 1px solid var(--vp-c-divider); border-top: 0; }
+/* 名稱、型別、預設之間空開，放不下就折到下一行 */
+.ds-props__line { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 8px 16px; }
+/* 說明裡一串不能斷、比一行還寬的字（例如沒包成程式碼的型別名稱）從中間斷開，不撐出內容區（2026-12-24 第二輪審查） */
+.ds-props__desc { margin: 0; padding: 0 16px 8px; overflow-wrap: anywhere; }
+/* 型別只在段與段之間換行（「|」前面、物件型別的「;」後面，ComponentPage.vue 的 typeParts），預設值整個是一段。
+   每一段是行內區塊：放得下一行就整段不斷開；一段本身就比一行寬（手機比 390px 還窄、長的事件型別）才從這一段的中間斷開，
+   不撐出內容區、不讓整頁左右捲（2026-12-23 審查，320px 量過）。名稱同理：只有名稱本身比一行寬才斷開 */
+.ds-props__part { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.ds-props__line > code { white-space: normal; overflow-wrap: anywhere; }
+/* 段被迫斷開時，每一行都要有灰底，跟沒斷開時一樣（2026-12-24 第二輪審查）。
+   值的框（code）是行內元素、段是行內區塊：值的框的灰底只畫在段的最後一行，而且跟整段一樣寬，看起來像另一個值。
+   所以值的框不畫灰底，改由段裡的字（再包一層行內元素）畫：上下留白 3px 跟值的框一樣（行內元素的上下留白不影響排版），
+   斷開的每一行各畫一塊。段與段之間的空白（.ds-props__gap）也自己畫，接成一整條。
+   值的頭尾：第一段左邊、最後一段右邊加 6px 留白補回值的框的左右留白，再用 -6px 邊界抵掉，排版不變；圓角只放在頭尾。
+   不用陰影往外延：陰影照抄圓角，只有一個字的值，兩邊的圓角蓋不住接縫，灰底上下緣有缺口（2026-12-24 第三輪審查）。
+   灰底是半透明色，兩塊疊在一起會變深，所以每一塊只畫自己的位置、不互相蓋。切換深淺色時跟名稱一樣漸變 0.5 秒 */
+.vp-doc code.ds-props__type, .vp-doc code.ds-props__value { background-color: transparent; }
+.ds-props__text, .ds-props__gap {
+  background-color: var(--vp-code-bg);
+  padding: 3px 0;
+  transition: background-color 0.5s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ds-props__part:first-child > .ds-props__text { padding-left: 6px; margin-left: -6px; border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+.ds-props__part:last-child > .ds-props__text { padding-right: 6px; margin-right: -6px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
 .ds-swatch { display: inline-block; width: 18px; height: 18px; border-radius: 4px; border: 1px solid rgba(0, 0, 0, 0.1); vertical-align: middle; margin-right: 6px; }
 .ds-pattern { border: 1px solid var(--vp-c-divider); border-radius: 10px; padding: 4px 20px 16px; margin: 20px 0; }
 .ds-pattern h3 { margin-top: 16px; }
