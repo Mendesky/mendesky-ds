@@ -63,5 +63,5 @@ export const DS_MOTION: MotionDoc = {
       desc: '元素離場時從緩慢開始到快速消失，感覺「果斷離開」',
     },
   },
-  rule: 'Enter 動畫用 enter easing；Exit 動畫用 exit easing。Micro tier 兩者皆可用 ease-out。一律以 token var(--ease-enter)/var(--ease-exit) 套用（定義於 src/styles/core.scss :root），禁止硬寫 cubic-bezier 數值；size/位置 transition 一律帶 var(--ease-enter)。',
+  rule: 'Enter 動畫用 enter easing；Exit 動畫用 exit easing。Micro tier 兩者皆可用 ease-out。一律以 token var(--ease-enter)/var(--ease-exit) 套用（定義於 styles/core.scss :root），禁止硬寫 cubic-bezier 數值；size/位置 transition 一律帶 var(--ease-enter)。漸變不用 linear：有時長的 transition、animation 一律用上面兩個 token；linear 只留給即時跟著使用者操作的動畫（例如跟著游標、跟著捲動位置）。例外：會一直重複播放的動畫（骨架閃光、不確定進度條、空狀態放大鏡擺動、載入中轉圈這類）不受上面兩個 token 的限制，曲線依動畫選：轉圈用 linear，來回擺動、掃過用 ease-in-out 這類兩頭都慢下來的曲線。原因是兩個 token 都只在一頭慢下來，重複播放時每一輪結尾會頓一下，再跳回起點。項目加入、移除或寬度會變時，用真的版面做漸變（300ms、var(--ease-enter)），不用瀏覽器的 View Transitions：它拿新舊兩張畫面互相淡化，寬度一變就會疊影、閃一下。換位置（拖曳放下、選單移動）、自己佔一列的項目加入或移除也一樣不用 View Transitions。使用者設了「減少動態」時，加入、移除、換位置都不播漸變，直接換成新版面。',
 };
