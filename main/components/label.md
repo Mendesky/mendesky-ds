@@ -33,13 +33,13 @@
 
 ## 用法
 
-### Angular（v0.25.1）
+### Angular（v0.26.0）
 
 `app-label`
 
-color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purple|GreenOutline|Kanban×5 等（完整值域見 props）· size: XXS|XS|S|M|L · text · [showLeftIcon] leftIconName（指定左側 app-icon，覆蓋內建打勾）· [wrap] 長文字折行 / [truncate] 單行省略
+color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purple|GreenOutline|Kanban×5 等（完整值域見 props）· size: XXS|XS|S|M|L · shape: default|round（全圓角） · text · [showLeftIcon] leftIconName（指定左側 app-icon，覆蓋內建打勾）· [wrap] 長文字折行 / [truncate] 單行省略
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.25.1/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.0/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -47,6 +47,7 @@ color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purpl
 | --- | --- | --- | --- |
 | `color` | `LabelColor` | `'LightWhite'` | White \| Transparent \| GreyOutline \| LightWhite \| SoftBlue \| Red \| Salmon \| Salmon90 (#794234 實心白字，深一階的 Salmon) \| Green \| Grey25 \| Blue \| SeaGreen \| Grey70 \| Grey80 (#686868 實心白字，白字 5.57:1，深一階的 Grey70) \| Grey16 \| Error \| GreenAll \| Golden \| Purple (#8b5c91 實心白字) \| GreenOutline (白底 #5a8c2c 框與字、字重 600) \| KanbanDraft (#d3d3d3) \| KanbanOpened (#bac6fd) \| KanbanDealClosed (#8293da) \| KanbanArchiving (#5866a0) \| KanbanArchived (#333d66)。放在選單項目、結果清單的列、選單裡的 ghost 按鈕上，那一項滑過或選中變成實心底時：透明底的 LightWhite、Transparent、GreyOutline 字跟著變白；其他有自己底色的顏色字色不變（標籤在自己身上把 --text/body、--text/title、--text/body-light 還原成預設值），所以在外層改寫這三個變數，對有底色的標籤也不生效。 |
 | `size` | `LabelSize` | `'L'` | XXS（12px/500，欄位 badge 用）\| XS \| S \| M \| L |
+| `shape` | `'default' \| 'round'` | `'default'` | 外框形狀。default 是圓角 4px。round 是全圓角（膠囊形），左右內距至少 8px，字不會貼到圓弧：XS、XXS 從 4px 加到 8px，S、M 本來就是 8px，L 維持 12px；上下內距不變。有框的顏色（White、GreyOutline 等）框也跟著變全圓角。全圓角給一行的短標籤用：開 wrap 折成三行以上時，第一行和最後一行的字會壓到圓弧，會折行的標籤用 default。 |
 | `text` | `string` | `'Label'` | 顯示文字 |
 | `showLeftIcon` | `boolean` | `false` | 顯示內建左側打勾 icon（Done-OK 樣式） |
 | `leftIconName` | `string` | `''` | 指定左側 icon（icon.registry key，如 Alert-Info）；設定時以 app-icon 渲染、覆蓋內建打勾 |
@@ -65,6 +66,12 @@ color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purpl
   size="M"
   text="已發布"
 ></app-label>
+```
+
+**全圓角**
+
+```html
+<app-label color="White" size="XXS" shape="round" text="10000001"></app-label>
 ```
 
 ### Vue（試做）（v0.3.0）
