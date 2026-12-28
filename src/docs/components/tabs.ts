@@ -75,7 +75,7 @@ export const tabsSpec: ComponentSpec = {
     { text: '「新增一組」這類跟頁籤有關、但本身不是頁籤的按鈕，放進尾端自訂內容。它不會被當成頁籤念，方向鍵也不會停在它上面。', story: 'with-trailing' },
     { text: '頁籤的文字盡量短，一兩個詞就好。內容的完整標題寫在下方內容區裡。' },
     { text: '小標籤只放一兩個、每個兩三個字。它會讓頁籤變寬，頁籤列更容易放不下。', story: 'pill-with-tags' },
-    { text: '名稱前面要放編號這類短文字時，用前置小標籤，White 加全圓角。' },
+    { text: '名稱前面要放編號這類短文字時，用前置小標籤，White 加全圓角。', story: 'pill-with-prefix' },
     { text: '頁籤平分寬度時，代表全部的那一顆設 `contentWidth` 和 `dividerAfter`：它照內容寬，後面畫一條線跟一顆顆的項目分開。' },
     { text: '膠囊外觀的尾端動作用 32px 圓形圖示按鈕，一律設 `ariaLabel` 和 `tooltip`。', story: 'pill-overflow' },
   ],
