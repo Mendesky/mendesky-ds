@@ -202,8 +202,8 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--button\\/warning',
-        value: '#ff7373',
-        desc: '警告色',
+        value: '#c94848',
+        desc: '警告色（Color/Red/85），跟錯誤色同值，配白字對比 4.66:1',
       },
       {
         name: '--button\\/error',
