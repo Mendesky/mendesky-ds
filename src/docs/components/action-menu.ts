@@ -4,7 +4,7 @@ export const actionMenuSpec: ComponentSpec = {
   id: 'action-menu',
   name: 'Action Menu',
   group: '展示元件',
-  when: '右鍵或 More 按鈕展開的浮層，有兩種用法。當選單用時，每一項都放 #menu-item。放了 #menu-item 才是選單：報讀軟體會念出「選單」和 `ariaLabel` 設的名稱，鍵盤與焦點也改照選單的規則走，規則寫在下面的無障礙說明。當篩選面板這類一般浮層用時，裡面放 #button、#check-chip、輸入框，鍵盤與焦點照一般浮層的規則走（見下方無障礙說明），不會被念成選單。兩種都不要自己手刻 `<button>`、`<div>` 當選項。選項要等資料回來才知道有哪些時（例如要先查使用者的權限），設 `loading`：選單先打開、顯示骨架列，內容回來再換上 #menu-item；載入中的外框也算選單。',
+  when: '右鍵或 More 按鈕展開的浮層，有兩種用法。當選單用時，每一項都放 #menu-item。放了 #menu-item 才是選單：報讀軟體會念出「選單」和 `ariaLabel` 設的名稱，鍵盤與焦點也改照選單的規則走，規則寫在下面的無障礙說明。當篩選面板這類一般浮層用時，裡面放 #button、#check-chip、輸入框，鍵盤與焦點照一般浮層的規則走（見下方無障礙說明），不會被念成選單；把 `variant` 設成 panel，外框內距從 5px 換成 12px，裡面的標題、按鈕組、輸入框不用再自己補內距。兩種都不要自己手刻 `<button>`、`<div>` 當選項。選項要等資料回來才知道有哪些時（例如要先查使用者的權限），設 `loading`：選單先打開、顯示骨架列，內容回來再換上 #menu-item；載入中的外框也算選單。',
   notes: [
     '（2026-08-13 使用者拍板）卡片底色與邊框以實作為準：底色 rgba(255,255,255,0.45)（不是 0.72）、邊框用 --border/white 純白（不是 0.85 半透明）。已寫進上方視覺規格表，勿再視為漂移回報。',
     '（2026-04 更新，2026-12 修訂）元件自動 portal 到 document.body，父層不再需要 position:relative。使用 position:fixed 定位，解決 transform/overflow:hidden 容器裁切問題。anchor 追蹤由浮層定位服務以事件驅動完成（document capture-phase scroll、window resize、trigger 和面板自己的 ResizeObserver、visualViewport 變化），非 rAF 輪詢；rAF 用於 attach 後的初始定位與同幀節流，載入完成的高度補間（0.3 秒）期間也每一幀重算一次。面板自己變了大小、觸發鈕沒動時（內容晚到、篩選後變矮），留在現在開的那一側，這一側放不下、另一側放得下才換到另一側，不會在觸發鈕上下來回跳；上下兩側都放不下時留在這一側、夾在視窗內，這時會蓋住觸發鈕。右邊界用扣掉捲軸的視窗寬度夾，頁面有佔寬度的捲軸時，沒固定寬度的面板不會被擠窄。context-menu 模式（attachAtPoint）不追蹤捲動。',
@@ -27,12 +27,15 @@ export const actionMenuSpec: ComponentSpec = {
   ],
   dos: [
     { text: '篩選面板這類裡面有輸入框、要按「套用」才算數的浮層，把 `autoCloseOnAction` 設成 false。預設點裡面任何地方都會關掉，使用者勾到一半面板就不見了。' },
+    { text: '把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡，外框上寫的寬度不用跟著改。' },
   ],
   donts: [
     { text: '選單沒設 `ariaLabel`。報讀軟體念得出這是一個選單，卻不知道是什麼選單。' },
     { text: '要做成選單，卻把 #menu-item 包在自己寫的元件裡再放進來。包起來的項目不算進選單：外框不是選單，項目變回一般的按鈕，報讀軟體不會念成選單項目。' },
     { text: '把選單放在比按鈕寬的外層裡，又沒設 `anchorEl`。選單貼的是那一層，不是按鈕，按鈕在右邊時選單會出現在左邊。' },
     { text: '載入失敗的「重試」沒設 #menu-item 的 `keepMenuOpen`。點了選項預設會關選單，使用者按了重試，選單就不見了，看不到重新載入的結果。' },
+    { text: '用預設的選單內距當面板，再讓裡面每一塊自己補「12px 減 5px」。第一塊沒補到時（例如沒有標題、第一塊是一排按鈕），上緣只剩 5px；改成 `variant` 設 panel，由外框統一給。' },
+    { text: '放 #menu-item 的選單設成 panel。選項離外框太遠，跟其他選單不一致。' },
   ],
   a11y: {
     keyboard: [
@@ -85,7 +88,7 @@ export const actionMenuSpec: ComponentSpec = {
         ],
         [
           'border-radius / padding',
-          '10px / 5px',
+          '10px / 選單 5px；面板（`variant` 設 panel）--spacing/sm（12px）。內距算在寬度裡（border-box），兩種外框寬度一樣',
         ],
         [
           '寬度',
