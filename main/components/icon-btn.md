@@ -32,13 +32,13 @@
 
 ## 用法
 
-### Angular（v0.25.0）
+### Angular（v0.25.1）
 
 `app-icon-btn`
 
 size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|Modal|SectionBtn|Drag|Block|Block-Transparent|PrimaryFilled · [active] [toggle] [disabled] [loading] loadingSize loadingLabel tooltip tooltipPos · ariaLabel · ariaHaspopup [ariaExpanded] · (btnClick)
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.25.0/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.25.1/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -55,7 +55,7 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 | `ariaLabel` | `string` |  | 無障礙標籤，建議每顆按鈕都設定 |
 | `ariaHaspopup` | `IconBtnAriaHaspopup \| null` | `null` | 這顆按鈕會打開選單，套在內層 button 的 aria-haspopup。目前只接受 'menu'，用在打開放了 app-menu-item 的 app-action-menu 的按鈕，例如 More；null 不輸出。Safari 關閉選單後，要同時有它和 ariaExpanded 才認得出觸發鈕、把焦點還給它。 |
 | `ariaExpanded` | `boolean \| null` | `null` | 選單現在開著沒，套在內層 button 的 aria-expanded。綁選單的開關狀態，true／false 照實輸出；null 不輸出。 |
-| `tooltip` | `string` | `''` | tooltip 文字，有值才顯示 |
+| `tooltip` | `string` | `''` | tooltip 文字。這個或 shortcutHint 有值才顯示（只設 shortcutHint 時只顯示它）。滑鼠停在按鈕上 0.3 秒後出現；停用時滑過也會出現。用鍵盤（Tab）移到按鈕上也會出現，焦點離開才收起，滑鼠經過再移開不收（2026-12-28 起）。按下按鈕（點擊、Enter、空白鍵）就收起，焦點留著，要移開再回來才會再出現：打開的浮層沒把焦點搬進去時，提示才不會浮在上面、吃掉關浮層的 Esc。按下後焦點還在、字又變了（換成「產生 PDF 中…」「已複製」），照焦點顯示新的字。切到別的視窗再切回來，切走前看得到才再出現。用滑鼠點了按鈕、或焦點被程式移過來（例如選單用滑鼠點選項關掉後）不會因為焦點出現；用 Esc、Enter 關掉選單、焦點回到按鈕時會出現。用鍵盤叫出的提示看得到時，按 Esc 只收起提示，焦點留在按鈕上，外層的對話框不跟著關，再按一次才往外傳；滑過出現的不攔，Esc 收起提示、同時傳給外層（用滑鼠點開浮層後焦點留在按鈕上，第一次 Esc 照常關浮層）；寫在 app-action-menu 的內容裡（同一個範本裡，包在 div、@for 裡也算；例如色票）時例外，Esc 照選單直接關。同時只有一個提示：鍵盤叫出的開著時滑過別顆，前一個收起。停用的按鈕 Tab 停不到；載入中的停得到，也會出現。觸控裝置（手機、平板；平板接了鍵盤、觸控板也算）不顯示提示 |
 | `tooltipPos` | `'Down' \| 'Top' \| 'Left' \| 'Right'` | `'Down'` | tooltip 箭頭方向（Down = tooltip 在上方，Top = 在下方） |
 | `shortcutHint` | `string` | `''` | 鍵盤快速鍵提示（e.g. "⌘N"），有值時自動 append 到 tooltip，顯示為「tooltip（shortcutHint）」。 |
 | `(btnClick)` | `EventEmitter<void>` |  | 點擊事件（disabled 或 loading 時不觸發） |
