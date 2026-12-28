@@ -27,7 +27,7 @@ export const actionMenuSpec: ComponentSpec = {
   ],
   dos: [
     { text: '篩選面板這類裡面有輸入框、要按「套用」才算數的浮層，把 `autoCloseOnAction` 設成 false。預設點裡面任何地方都會關掉，使用者勾到一半面板就不見了。' },
-    { text: '把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡，外框上寫的寬度不用跟著改。' },
+    { text: '把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡：外框寫了寬度時寬度不變；外框跟著內容變寬時，面板比選單寬 14px，裡面原本自己補的內距拿掉就扯平。' },
   ],
   donts: [
     { text: '選單沒設 `ariaLabel`。報讀軟體念得出這是一個選單，卻不知道是什麼選單。' },
@@ -35,7 +35,7 @@ export const actionMenuSpec: ComponentSpec = {
     { text: '把選單放在比按鈕寬的外層裡，又沒設 `anchorEl`。選單貼的是那一層，不是按鈕，按鈕在右邊時選單會出現在左邊。' },
     { text: '載入失敗的「重試」沒設 #menu-item 的 `keepMenuOpen`。點了選項預設會關選單，使用者按了重試，選單就不見了，看不到重新載入的結果。' },
     { text: '用預設的選單內距當面板，再讓裡面每一塊自己補「12px 減 5px」。第一塊沒補到時（例如沒有標題、第一塊是一排按鈕），上緣只剩 5px；改成 `variant` 設 panel，由外框統一給。' },
-    { text: '放 #menu-item 的選單設成 panel。選項離外框太遠，跟其他選單不一致。' },
+    { text: '當選單用的（放 #menu-item，或一排 #button 當選項）設成 panel。選項離外框太遠，跟其他選單不一致。' },
   ],
   a11y: {
     keyboard: [
@@ -88,7 +88,7 @@ export const actionMenuSpec: ComponentSpec = {
         ],
         [
           'border-radius / padding',
-          '10px / 選單 5px；面板（`variant` 設 panel）--spacing/sm（12px）。內距算在寬度裡（border-box），兩種外框寬度一樣',
+          '10px / 選單 5px；面板（`variant` 設 panel）--spacing/sm（12px）。內距算在寬度裡（border-box）：寫了寬度、或停在最窄 200px 時兩種外框一樣寬；跟著內容變寬時，面板比選單寬 14px',
         ],
         [
           '寬度',
