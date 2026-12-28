@@ -18,6 +18,20 @@
   .label--xs  { padding: 0 4px; }
   .label--xxs { padding: 0 4px; }
 
+  /* ─── Shape ─── */
+  /* 全圓角（shape="round"）：上下內距照尺寸，左右至少 8px，字不貼到圓弧。S、M 本來就是 8px，L 本來 12px，維持。
+     .label--round 跟上面的 .label 一樣只有一個 class，要寫在 .label 後面才蓋得過圓角 4px；
+     .label--round.label--xs 比 .label--xs 多一個 class，不管寫在哪裡都蓋得過左右 4px */
+  .label--round {
+    border-radius: 999px;
+  }
+
+  .label--round.label--xs,
+  .label--round.label--xxs {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
   /* XXS：縮小字體（12px + medium），優先級高於 color text class */
   .label--xxs .label__text {
     font-size: 12px;
