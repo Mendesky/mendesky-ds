@@ -2,7 +2,7 @@
 
 分組：展示元件
 
-右鍵或 More 按鈕展開的浮層，有兩種用法。當選單用時，每一項都放 [Menu Item](menu-item.md)。放了 [Menu Item](menu-item.md) 才是選單：報讀軟體會念出「選單」和 `ariaLabel` 設的名稱，鍵盤與焦點也改照選單的規則走，規則寫在下面的無障礙說明。當篩選面板這類一般浮層用時，裡面放 [Button](button.md)、[Check Chip](check-chip.md)、輸入框，鍵盤與焦點照一般浮層的規則走（見下方無障礙說明），不會被念成選單。兩種都不要自己手刻 `<button>`、`<div>` 當選項。選項要等資料回來才知道有哪些時（例如要先查使用者的權限），設 `loading`：選單先打開、顯示骨架列，內容回來再換上 [Menu Item](menu-item.md)；載入中的外框也算選單。
+右鍵或 More 按鈕展開的浮層，有兩種用法。當選單用時，每一項都放 [Menu Item](menu-item.md)。放了 [Menu Item](menu-item.md) 才是選單：報讀軟體會念出「選單」和 `ariaLabel` 設的名稱，鍵盤與焦點也改照選單的規則走，規則寫在下面的無障礙說明。當篩選面板這類一般浮層用時，裡面放 [Button](button.md)、[Check Chip](check-chip.md)、輸入框，鍵盤與焦點照一般浮層的規則走（見下方無障礙說明），不會被念成選單；把 `variant` 設成 panel，外框內距從 5px 換成 12px，裡面的標題、按鈕組、輸入框不用再自己補內距。兩種都不要自己手刻 `<button>`、`<div>` 當選項。選項要等資料回來才知道有哪些時（例如要先查使用者的權限），設 `loading`：選單先打開、顯示骨架列，內容回來再換上 [Menu Item](menu-item.md)；載入中的外框也算選單。
 
 ## 部位
 
@@ -25,6 +25,7 @@
 ### 可以這樣做
 
 - 篩選面板這類裡面有輸入框、要按「套用」才算數的浮層，把 `autoCloseOnAction` 設成 false。預設點裡面任何地方都會關掉，使用者勾到一半面板就不見了。
+- 把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡：外框寫了寬度時寬度不變；外框跟著內容變寬時，面板比選單寬 14px，裡面原本自己補的內距拿掉就扯平。
 
 ### 不要這樣做
 
@@ -32,6 +33,8 @@
 - 要做成選單，卻把 [Menu Item](menu-item.md) 包在自己寫的元件裡再放進來。包起來的項目不算進選單：外框不是選單，項目變回一般的按鈕，報讀軟體不會念成選單項目。
 - 把選單放在比按鈕寬的外層裡，又沒設 `anchorEl`。選單貼的是那一層，不是按鈕，按鈕在右邊時選單會出現在左邊。
 - 載入失敗的「重試」沒設 [Menu Item](menu-item.md) 的 `keepMenuOpen`。點了選項預設會關選單，使用者按了重試，選單就不見了，看不到重新載入的結果。
+- 用預設的選單內距當面板，再讓裡面每一塊自己補「12px 減 5px」。第一塊沒補到時（例如沒有標題、第一塊是一排按鈕），上緣只剩 5px；改成 `variant` 設 panel，由外框統一給。
+- 當選單用的（放 [Menu Item](menu-item.md)，或一排 [Button](button.md) 當選項）設成 panel。選項離外框太遠，跟其他選單不一致。
 
 ## 用法
 
@@ -165,7 +168,7 @@
 | background | rgba(255,255,255,0.45) + backdrop-filter: blur(15px) |
 | border | 1px solid var(--border/white)（＝#ffffff 純白，非半透明） |
 | box-shadow | 0 4px 40px -10px rgba(0,0,0,0.28) |
-| border-radius / padding | 10px / 5px |
+| border-radius / padding | 10px / 選單 5px；面板（`variant` 設 panel）--spacing/sm（12px）。內距算在寬度裡（border-box）：寫了寬度、或停在最窄 200px 時兩種外框一樣寬；跟著內容變寬時，面板比選單寬 14px |
 | 寬度 | 最窄 200px，再寬就跟著最寬的一項走，不設上限。[Menu Item](menu-item.md) 的說明一行最多約 16 個字，超過就換行，不會把選單撐寬 |
 | z-index / 定位 | 9999 起遞增（浮層定位服務以 inline style 指定，下限 9999、每開一個 portal +1；元件 CSS 的 z-index:1000 被 inline 蓋掉、不生效）/ position:fixed; portal 到 document.body，anchor 追蹤為事件驅動（非 rAF 輪詢） |
 | 進出場動畫 | 打開：opacity 0→1 + scale 0.9→1，150ms var(--ease-enter)；關閉：1→0 + 1→0.9，100ms var(--ease-exit)。縮放原點在觸發點那一側，面板翻到上方時跟著翻；減少動態只淡入淡出。規則見動效指南「彈出元件的進出場」 |
