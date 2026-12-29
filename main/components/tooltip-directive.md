@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.26.4）
+### Angular（v0.26.5）
 
 `[appTooltip]`
 
 [appTooltip]="text" · appTooltipDirection: top|bottom|left|right · appTooltipStyle: default|warning|grey · appTooltipOnlyWhenTruncated · appTooltipWrap · appTooltipFocusTrigger: any|keyboard · appTooltipShowOnTap · appTooltipExclusive · appTooltipEscapeStops: boolean|'focus' · [appTooltipFallbackPlacements] · appTooltipShowWhenTextAppears · [appTooltipIsTruncated] · [appTooltipHoverTarget] · appTooltipFocusWithin · appTooltipHideOnPress
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.4/components/?path=/docs/tooltip-directive--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/tooltip-directive--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

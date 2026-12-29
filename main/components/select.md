@@ -38,13 +38,13 @@
 
 ## 用法
 
-### Angular（v0.26.4）
+### Angular（v0.26.5）
 
 `app-select`
 
 options: SelectOption[]（{ value, label, disabled?, status?: { label } }）· placeholder size: S|M|L · [clearable] errorMessage errorPosition: top|bottom · truncate: end|middle · CVA 控制 value/isDisabled
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.4/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

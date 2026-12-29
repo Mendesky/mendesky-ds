@@ -26,13 +26,13 @@
 
 ## 用法
 
-### Angular（v0.26.4）
+### Angular（v0.26.5）
 
 `app-divider`
 
 display: Row|Column · propClass: White|Grey20|Grey30|Grey40 · [showLabel] labelText
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.4/components/?path=/docs/divider--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/divider--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
