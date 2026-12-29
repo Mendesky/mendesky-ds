@@ -32,6 +32,7 @@ import { inlineEditSpec } from './inline-edit.js';
 import { inputSpec } from './input.js';
 import { kanbanMinimapSpec } from './kanban-minimap.js';
 import { keyboardHelpSpec } from './keyboard-help.js';
+import { keycapSpec } from './keycap.js';
 import { labelSpec } from './label.js';
 import { listSpec } from './list.js';
 import { listTagSpec } from './list-tag.js';
@@ -58,6 +59,7 @@ import { selectSpec } from './select.js';
 import { sortHeaderSpec } from './sort-header.js';
 import { sideNavSpec } from './side-nav.js';
 import { spinnerSpec } from './spinner.js';
+import { statusDotSpec } from './status-dot.js';
 import { stepperSpec } from './stepper.js';
 import { tabsSpec } from './tabs.js';
 import { templateEditorSpec } from './template-editor.js';
@@ -102,6 +104,7 @@ export const COMPONENT_SPECS = [
     inputSpec,
     kanbanMinimapSpec,
     keyboardHelpSpec,
+    keycapSpec,
     labelSpec,
     listSpec,
     listTagSpec,
@@ -128,6 +131,7 @@ export const COMPONENT_SPECS = [
     sortHeaderSpec,
     sideNavSpec,
     spinnerSpec,
+    statusDotSpec,
     stepperSpec,
     tabsSpec,
     templateEditorSpec,
