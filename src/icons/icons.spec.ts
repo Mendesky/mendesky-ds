@@ -91,7 +91,7 @@ describe('ICON_REGISTRY — 2px 線條', () => {
     'Account', 'Role', 'Megaphone', 'Shield', 'Key', 'BellRing',
     'Person', 'IdCard', 'SignIn', 'FileKey', 'Pulse', 'Mails', 'MessageText', 'AppWindow', 'VersionTag',
     'Stamp', 'Menu', 'Crown', 'CustomerDevelopment', 'AddressBook',
-    'DoubleCheck',
+    'DoubleCheck', 'Maximize', 'RestoreSize',
   ];
 
   function shapesOf(name: string): Element[] {
