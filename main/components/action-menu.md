@@ -35,13 +35,13 @@
 
 ## 用法
 
-### Angular（v0.26.1）
+### Angular（v0.26.4）
 
 `app-action-menu`
 
-<ng-content> 直接放 app-menu-item 就是選單（要寫在同一個範本；ariaLabel 取名、選單的鍵盤與焦點規則）；選項還在載入時設 loading，載入中外框也是選單；篩選面板放 app-button、app-check-chip。點外面會發 (closeMenu)，由父層關閉
+<ng-content> 直接放 app-menu-item 就是選單（要寫在同一個範本；ariaLabel 取名、選單的鍵盤與焦點規則）；選項還在載入時設 loading，載入中外框也是選單；篩選面板放 app-button、app-check-chip，設 variant="panel" 讓外框內距是 12px。點外面會發 (closeMenu)，由父層關閉
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.1/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.4/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -61,6 +61,7 @@
 | `ariaLabel` | `string` | `''` | 選單的名稱。外框是選單時（放了 app-menu-item，或 loading 為 true）輸出成外框的 aria-label，報讀軟體打開選單會先念它；用畫面上看得到的字，例如「排序」「每頁顯示筆數」。選單一定要設：沒設時載入中退回念「載入中」，內容回來後選單沒有名稱。外框不是選單時不輸出：拿 app-action-menu 當選項旁邊的面板時，外框直接寫 role="dialog" 和 aria-label 屬性取名，不要用 ariaLabel。 |
 | `loading` | `boolean` | `false` | 選項還在載入（例如使用者的權限還沒回來）時設 true：選單照常打開，裡面是 loadingRows 條骨架列。載入中不要放 app-menu-item；設回 false 的同一次畫面更新放進選項，至少一項。載入失敗時只放一項「重試」：description 寫「可用操作載入失敗」（標題下方顯示這行說明），並設 keepMenuOpen，按了不關選單；使用端在 itemClick 裡把 loading 設回 true，選單回到骨架，內容回來時焦點一樣移到第一項。沒設 keepMenuOpen 的話，autoCloseOnAction 預設 true，按了「重試」會發 (closeMenu)，選單就關了。載入中外框就是選單：role="menu"、aria-busy="true"，名稱是「{ariaLabel}，載入中」（沒設 ariaLabel 時是「載入中」），打開時焦點停在外框（報讀軟體念出名稱、Esc 照樣關）；骨架列 aria-hidden 不念；強制色彩模式下骨架畫成系統灰的實心條。使用端自己在外框寫了 role（例如選項旁邊的面板寫 role="dialog"）：載入中保留使用端的 role，只加 aria-busy="true" 和 tabindex="-1"，載入完 tabindex 還原成使用端原本的值（原本沒有就拿掉）；使用端自己寫的 aria-label 也保留，但設了 ariaLabel 時載入中名稱一樣是「{ariaLabel}，載入中」，載入完才還原成使用端原本的值。內容回來後焦點移到第一項（有已選中的單選項時移到那一項；按了「重試」、下一幀之前就又失敗回來也一樣），載入中焦點已經被移到選單外就不搶；高度從骨架補間到內容（300ms、--ease-enter），選項淡入 150ms，減少動態時直接換上；往上開的選單下緣在補間的每一幀都貼著觸發鈕。打開時就在載入中的，上下方向先用骨架的高度決定：內容回來比骨架矮就留在這一側；比骨架高、這一側放不下、另一側放得下，就換到另一側，不會蓋住觸發鈕。上下兩側都放不下時會夾在視窗內、蓋住觸發鈕：減少動態時留在原本這一側；有補間時每一幀都用當下的高度重新判斷，另一側的空間比這一側大的話，高度長到這一側放不下、另一側還放得下時會先換過去，最後停在那一側夾住，補間途中方向會跳一次。DS v0.21.18 起。 |
 | `loadingRows` | `number` | `3` | 載入中的骨架列數，至少 1。放這次最多可能出現的項數：一列骨架約等於一個單行選項（32px），帶說明（description）的選項算 2 列，分隔線不用算。算少了通常不會蓋住觸發鈕：內容比骨架高、這一側放不下、另一側放得下時，選單換到另一側，只是內容回來時會換一次方向（上下都放不下時夾在視窗內，會蓋住觸發鈕，跟算多算少無關）；算多了內容回來時高度往回縮。DS v0.21.18 起。 |
+| `variant` | `'menu' \| 'panel'` | `'menu'` | 外框內距。menu（預設）是 5px，給放 app-menu-item 或一排按鈕當選項的選單用。panel 是 --spacing/sm（12px），給把選單當面板外框、裡面自己排版的用，例如篩選面板、通知面板：裡面的標題、按鈕組、輸入框、分隔線不用再自己補內距，第一塊是標題還是按鈕組，離外框都是 12px。只改內距，關閉時機、焦點、角色照其他設定；篩選面板通常也要設 autoCloseOnAction="false"。內距算在寬度裡（border-box）：寫了 width，或內容窄、外框停在最小寬度時，改成 panel 外框寬度不變；沒寫 width、外框跟著內容變寬時，panel 比 menu 寬 14px（左右各多 7px），裡面原本自己補的內距拿掉就扯平。當選單用的（放 app-menu-item，或一排 app-button 當選項）不要用 panel：選項離外框太遠，跟其他選單不一致。 |
 | `(closeMenu)` | `EventEmitter<void>` |  | 應關閉選單時觸發：點選單外面、按 Esc，或 autoCloseOnAction=true 時點選單內部。放了 app-menu-item 時，按 Tab 也會觸發，點內部則只有點到可以用的選項才算，設了 opensPanel 或 keepMenuOpen 的選項不算。 |
 
 #### 事件
@@ -89,13 +90,14 @@
 </div>
 ```
 
-**複雜篩選面板（autoCloseOnAction="false"）：不放 app-menu-item，不會變成選單**
+**複雜篩選面板（variant="panel"、autoCloseOnAction="false"）：不放 app-menu-item，不會變成選單**
 
 ```html
 <div class="filter-wrap">
   <button (click)="toggleFilter('kanban', $event)">看板</button>
 
   <app-action-menu *ngIf="activeFilter() === 'kanban'"
+    variant="panel"
     style="min-width:220px"
     [autoCloseOnAction]="false"
     (closeMenu)="activeFilter.set(null)">
