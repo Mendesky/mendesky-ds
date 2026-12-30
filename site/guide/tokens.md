@@ -141,7 +141,11 @@ Figma 小於 16px 的字級，實作用 `1em`。原因與字型 class 見[字型
 ## 深色模式
 
 ::: warning 元件還沒全部支援
-token 都定了深色值，元件分批改用。Angular 版已經有深色樣子的元件：<ComponentLink id="button" />、<ComponentLink id="icon-btn" />、<ComponentLink id="label" />、<ComponentLink id="badge" />、<ComponentLink id="status-dot" />、<ComponentLink id="divider" />。其他元件還沒改完。元件全部改完之前，產品先不要打開深色，不然會看到深淺混在一起的畫面。
+token 都定了深色值，元件分批改用。Angular 版已經有深色樣子的元件：<ComponentLink id="button" />、<ComponentLink id="icon-btn" />、<ComponentLink id="label" />、<ComponentLink id="badge" />、<ComponentLink id="status-dot" />、<ComponentLink id="divider" />。
+
+表單元件也有了：<ComponentLink id="input" />、<ComponentLink id="textarea" />、<ComponentLink id="number-input" />、<ComponentLink id="select" />、<ComponentLink id="autocomplete" />、<ComponentLink id="search-field" />、<ComponentLink id="date-picker" />、<ComponentLink id="cell-btn" />、<ComponentLink id="checkbox" />、<ComponentLink id="check-chip" />、<ComponentLink id="radio-chip" />、<ComponentLink id="toggle" />、<ComponentLink id="option-card" />、<ComponentLink id="inline-edit" />、<ComponentLink id="upload-dropzone" />。下拉選單和自動完成打開後的選項面板還是淺色。
+
+其他元件還沒改完，例如選單、浮層、表格。元件全部改完之前，產品先不要打開深色，不然會看到深淺混在一起的畫面。
 :::
 
 在 `<html>` 加 `data-theme` 打開：
