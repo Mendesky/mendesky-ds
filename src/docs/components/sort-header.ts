@@ -19,7 +19,7 @@ export const sortHeaderSpec: ComponentSpec = {
   ],
   anatomy: [
     { name: '前置圖示', description: '有給 `leftIcon` 才出現。12px，顏色跟欄名一樣。' },
-    { name: '欄名', description: '`label` 的文字。固定一行，放不下時尾端用刪節號。' },
+    { name: '欄名', description: '`label` 的文字。預設固定一行，放不下時尾端用刪節號。設了 `labelBreaks`（把欄名切成幾段，例如「預計」「完成日」）就可以在段和段之間換行；幾段接起來要等於 `label`，不一樣就當作沒設。' },
     { name: '排序圖示', description: '12px，接在欄名後面。沒在排序時是通用的排序符號，平常看不到；正在排序時是升冪或降冪的方向圖示，一直顯示。' },
   ],
   states: [

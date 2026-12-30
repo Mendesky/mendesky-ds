@@ -167,7 +167,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
         'Toast 出現 → 焦點不搶，使用者若要 undo 主動 Tab 過去',
       ],
       aria: [
-        'Dialog：role="alertdialog" aria-modal="true" aria-labelledby=title-id aria-describedby=body-id',
+        'Dialog：role="dialog" aria-modal="true"；aria-labelledby 接標題、aria-describedby 接內容（Angular 版還沒接，見 #dialog）',
         'Toast：role="status" aria-live="polite"（undo action 用 button 讓螢幕閱讀器可達）',
       ],
     },
@@ -1180,7 +1180,7 @@ export const DS_PATTERNS: Record<string, PatternDoc> = {
           '#action-menu 沒放 #menu-item 的浮層：只收浮層裡面的按鍵。焦點不在浮層裡（例如落到頁面上，或還在錨點的輸入框）時按 Esc，會直接傳到外層。焦點所在的按鈕被自己的動作停用時，焦點不會移走',
           '#date-picker：選擇器上的 Enter、空白鍵會傳到外層，包含打開面板的那一下，以及在格子上按住 Enter 選取、焦點回到選擇器之後的連發',
           '#select：按 Esc 關閉後，焦點離開欄位，不回到欄位（Vue 試做版 v0.4.0 也是）；關掉之後的 Esc 連發會傳到外層',
-          '#autocomplete：只在下拉開著時攔下 Esc。按住 Esc 時，關掉下拉之後的連發會傳到外層',
+          '#autocomplete：只在下拉開著時攔下 Esc。按住 Esc 時，關掉下拉之後的連發會傳到外層；單選時按住 Enter 選定，下拉關掉之後的連發也會傳到外層',
         ],
         rationale: '這條原則是目標，元件還在補。把這些元件放進對話框，或頁面有鍵盤快捷鍵時，要知道哪裡還會漏出去。',
       },

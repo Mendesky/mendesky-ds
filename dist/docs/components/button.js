@@ -6,6 +6,10 @@ export const buttonSpec = {
     notes: [
         {
             type: 'info',
+            content: 'Vue 試做版 v0.4.0 跟這份規格不同的地方：outlined、tonal 還沒有危險色，配 `color="danger"` 時沒有底色、框線和文字色；filled、ghost 的危險色還是舊的淺紅（filled 平常是 #ff7373）。沒有 `disabledReason`、`loadingLabel`。載入中是原生停用，焦點會掉到頁面，沒給 `loadingText` 時也沒有名稱。',
+        },
+        {
+            type: 'info',
             content: '自己在按鈕裡放圖示時，顏色寫 `color: currentColor`，別寫死，這樣圖示才會跟著按鈕的文字變色。尺寸照按鈕大小挑：XXS、XS、S 用 `size="12"`，M 用 `size="16"`，L 用 `size="24"`，跟按鈕內建的左右圖示一樣。',
         },
         {
@@ -49,7 +53,7 @@ export const buttonSpec = {
             '設了 `ariaHaspopup`，報讀軟體會念出按下這顆按鈕會打開選單；`ariaExpanded` 則念出選單現在是開著還是關著。',
             '載入中沒給 `loadingText` 時，按鈕名稱跟載入前一樣：按鈕裡的字看不見，報讀軟體照念。給了 `loadingText`，名稱就換成它。',
             '名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled`、沒設 `disabledReason` 時不填字。',
-            '停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，報讀軟體不會念。',
+            '停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，Angular 版不會念；Vue 試做版 v0.4.0 移到按鈕上就會念出原因，不用先按。',
             '停用並說明原因的按鈕，報讀軟體念完名稱與「停用」，接著念出原因。',
         ],
         motion: ['載入轉圈跟 #spinner 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。'],
