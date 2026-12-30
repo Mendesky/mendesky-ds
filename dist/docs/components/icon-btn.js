@@ -24,6 +24,7 @@ export const iconBtnSpec = {
             type: 'info',
             content: '頁面上主要的新增入口（例如頁首的新增鈕）用實心主色：propClass 設為 PrimaryFilled，深藍底配白色圖示、圓角方形，size 搭配 12（圖示 12 px，按鈕 24×24）。顏色跟 #button 的主要按鈕（filled primary）一樣：平常 #1a6489（6.51:1），滑過變淺成 #287ea9（4.52:1），按下變深成 #0f4a67（9.56:1）。沒有元件可用的地方（例如空狀態裡的 [+]）用全域 class `.app-action-cta-btn`，外觀相同。它只有圖示，一律要設 `ariaLabel`，用滑過時提示的同一句話，報讀軟體才念得出這顆按鈕要做什麼。',
         },
+        { type: 'info', content: '放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。' },
     ],
     anatomy: [
         { name: '外框', description: '按鈕本身。大部分外觀是圓形；Block、Block-Transparent、PrimaryFilled 是 4 px 圓角的方形。大小跟著 `size`：12 是 24 px、16- 是 20 px、16 是 32 px（CardBtn 是 28 px）、24 是 44 px、32 是 60 px、36 是 68 px、48 是 88 px。Block 和 Block-Transparent 不固定大小，貼著圖示。' },
