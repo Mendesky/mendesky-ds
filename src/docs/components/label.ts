@@ -11,7 +11,7 @@ export const labelSpec: ComponentSpec = {
   anatomy: [
     { name: '外框', description: '圓角 4 px 的小框，底色和框線由 `color` 決定。內距看 `size`，L 最大，XS 和 XXS 最小；XXS 的字另外縮成 12 px 中粗，是放在欄位標題旁邊那種小標記的尺寸。`shape` 設成 round 時是全圓角（膠囊形），左右內距至少 8 px，字不會貼到圓弧：XS、XXS 從 4 px 加到 8 px，其他尺寸不變。全圓角給一行的短標籤用：設了 `wrap` 折成三行以上時，第一行和最後一行的字會壓到圓弧，會折行的標籤用 default。' },
     { name: '左側圖示', description: '16 px。開 `showLeftIcon` 顯示內建的打勾；給了 `leftIconName` 就改畫那個圖示，不用另外開 `showLeftIcon`。顏色跟著文字走。' },
-    { name: '編號', description: '開 `showNumberedList` 才有，是文字前面一個 16 px 的小圓，裡面固定寫「01」。白底上是深灰圓白字；小圓會跟底色混色，放在有色底上看起來會更深。' },
+    { name: '編號', description: '開 `showNumberedList` 才有，是文字前面一個 16 px 的小圓，裡面固定寫「01」。一般是深灰圓白字，不跟底色混色。Salmon90、Grey80、Error、Purple、KanbanArchiving、KanbanArchived 反白：圓形用標籤的字色，數字用標籤的底色。透明底的三種（LightWhite、Transparent、GreyOutline）放在有底色的列上時也反白，例如 #menu-item、#result-list 的列滑過時：圓形用那一列的字色，數字用那一列的底色。其他實心彩色的標籤維持深灰圓，數字清楚，但圓形跟底色接近，不明顯。' },
     { name: '文字', description: '`text` 的內容，預設是「Label」。文字色跟著 `color` 一起決定，不用自己設。' },
     { name: '右側圖示', description: '開 `showRightIcon` 才有，是三個點的圖示，顏色跟著文字走。' },
   ],
