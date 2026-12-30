@@ -79,6 +79,12 @@ export const DS_TOKENS: TokenGroup[] = [
         desc: '輸入框、下拉選單這類要靠框線認出來的框',
       },
       {
+        name: '--border\\/control-strong',
+        value: '#d3d3d3',
+        dark: '#6c7683',
+        desc: '同樣是要靠框線認出來的框，淺色比 --border/control 深一階：有值的輸入框、中性外框按鈕、上傳區的虛線框',
+      },
+      {
         name: '--button\\/primary',
         value: '#1a6489',
         desc: '主要按鈕的底（Calm Blue 80），白字',
@@ -93,6 +99,18 @@ export const DS_TOKENS: TokenGroup[] = [
         value: '#3a9ccd',
         dark: '#287ea9',
         desc: '底色是主色藍、上面有白字的地方',
+      },
+      {
+        name: '--button\\/text',
+        value: '#686868',
+        dark: '#c8ced6',
+        desc: '淺底或沒有底色的按鈕上的字。不會跟著選單列滑過時變白，所以不要用 --text/body 代替',
+      },
+      {
+        name: '--button\\/text-danger',
+        value: '#a53b3b',
+        dark: '#f08080',
+        desc: '淺灰底的危險按鈕上的紅字',
       },
       {
         name: '--button\\/disabled-bg',
