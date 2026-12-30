@@ -142,7 +142,7 @@
 
 ## 注意事項
 
-- （2026-08-13 使用者拍板）毛玻璃卡片底色以實作為準＝rgba(255,255,255,0.8)（不是 0.85）。此值只在 frostedGlass=true 時生效；預設卡片是不透明 #ffffff。
+- （2026-08-13 使用者拍板）毛玻璃卡片底色以實作為準＝rgba(255,255,255,0.8)（不是 0.85）。此值只在 frostedGlass=true 時生效；預設卡片是不透明的 --surface/card（#ffffff）。深色模式兩種都不透明，見下方視覺規格。
 - [Dialog](dialog.md) 適合固定格式的小型確認對話框；[Modal Shell](modal-shell.md) 適合需要自訂 header / body / footer 的大型 Modal（例：多步驟精靈、詳情面板）。
 - **注意**：modal-shell 會把元件本身的元素搬到 document.body（防止 overflow:hidden 裁切 backdrop-filter），因此父層穿透元件樣式封裝的寫法無法打到 .modal-card 內部樣式。如需修改卡片行為請用元件屬性（例：overflowVisible）。
 
@@ -152,7 +152,8 @@
 
 | 屬性 | 值 |
 | --- | --- |
-| 卡片背景 | rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明 #ffffff） |
-| 邊框 / 圓角 | border: 1px solid #fff / border-radius: 16px |
+| 卡片背景 | rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明的 --surface/card，#ffffff）。深色模式兩種都是不透明的 --surface/card（#1a1f26），Angular v0.31.1（含）以前的版本毛玻璃卡片還沒有這個深色樣式 |
+| 遮罩 | 一般是 rgba(100,116,139,0.25)，深色模式是 rgba(0,0,0,0.5)。加深的（darkBackdrop）是 rgba(15,23,42,0.5)，深色模式是 rgba(0,0,0,0.7)。深色模式不沿用淺色的灰藍：放在深色頁面上會比頁面還亮。Angular v0.31.1（含）以前的版本還沒有這個深色樣式 |
+| 邊框 / 圓角 | border: 1px solid var(--border/white)（#ffffff，深色模式是 #323a45）/ border-radius: 16px |
 | 陰影 | 0px 4px 40px -10px rgba(0,0,0,0.2) |
 | 動畫 Tier | Panel — 450ms / 進場: cubic-bezier(0,0,0.2,1) / 退場: cubic-bezier(0.4,0,1,1) |

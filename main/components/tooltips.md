@@ -49,9 +49,9 @@ propClass: Down|Top|Left|Right · styles: Default|Dark · text
 
 | styles | 背景 | 文字色 |
 | --- | --- | --- |
-| Default | #ffffff（白色） | #686868（--text/body） |
-| Grey | #939393（--button/neutral） | #ffffff |
-| Warning | #c94848（--icon/warning） | #ffffff |
+| Default | #ffffff（--tooltip/background），深色 #2a313b | #686868（--text/body），深色 #b3bac5 |
+| Grey | #939393（--button/neutral），深色 #5f6873（--button/neutral-dark） | #ffffff，深色也是。深色的灰底要換深一階，白字才有 5.65:1；Angular v0.31.1（含）以前的版本還沒有這個深色樣式 |
+| Warning | #c94848（--button/error），深淺同色 | #ffffff，深色也是。不要用 --icon/warning：它深色時是淺紅 #f08080，白字只有 2.59:1 |
 
 ### 方向說明（propClass）
 
