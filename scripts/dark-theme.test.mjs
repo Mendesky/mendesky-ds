@@ -78,6 +78,12 @@ const KNOWN_FAILS = [
   ['option/danger-pressed', 'surface/panel', 3, '按住當下才有的底，放開就回到滑過的底；再亮就跟滑過分不出來'],
   ['option/pressed', 'surface/panel', 3, '同上'],
 ];
+test('深色時，選項按下的底跟滑過的底至少差 1.3 倍，按下去看得出變化', () => {
+  for (const [hover, pressed] of [['option/hover', 'option/pressed'], ['option/danger-hover', 'option/danger-pressed']]) {
+    const r = contrast(color(`--${hover}`, 'dark'), color(`--${pressed}`, 'dark'));
+    assert.ok(r >= 1.3, `${pressed} 跟 ${hover} 只差 ${r.toFixed(2)}`);
+  }
+});
 /** 不要求對比的 token，附理由 */
 const EXEMPT = {
   停用狀態: ['text/disabled', 'button/disabled-bg', 'button/disabled-text', 'input/disabled'],
