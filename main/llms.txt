@@ -65,6 +65,7 @@
 - [Avatar](components/avatar.md): 用戶頭像、個人資料。
 - [Badge](components/badge.md): 未讀徽章：疊在按鈕或項目的右上角，表示「有未讀」或「未讀幾則」。
 - [Ctrl Bar](components/ctrl-bar.md): 頁面或區塊頂部的操作列，左側放篩選/toggle，右側放搜尋/切換。
+- [Data Table 資料表格](components/data-table.md): 要一列一列比較好幾個欄位，或要照某一欄排序時用。
 - [Divider](components/divider.md): 區塊分隔。
 - [Empty State](components/empty-state.md): 區塊沒有內容可以顯示時，在原地說明為什麼沒有。
 - [File List](components/file-list.md): 需要呈現已上傳檔案列表並提供操作時。
