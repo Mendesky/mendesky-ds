@@ -78,6 +78,14 @@ test('說明裡的 token 值跟 core.scss 不同 → 失敗', () => {
   assert.match(errors[0], /#000000/);
 });
 
+test('說明裡的深色值跟 core.scss 不同 → 失敗', () => {
+  const { errors } = run('fnd-token-dark-drift');
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /深色值/);
+  assert.match(errors[0], /#000000/);
+  assert.match(errors[0], /#b3bac5/);
+});
+
 test('token 指向別的 token、備用值跟它解出來的值相同（含兩層、沒有備用值）→ 通過', () => {
   const { errors } = run('fnd-token-ref-ok');
   assert.deepEqual(errors, []);

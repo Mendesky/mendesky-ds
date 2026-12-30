@@ -8,6 +8,8 @@ export interface TokenEntry {
   /** CSS 變數名稱，與 core.scss 寫法相同（含跳脫的斜線，例如 `--text\/body`） */
   name: string;
   value: string;
+  /** 深色模式的值。沒寫＝深淺同值，或還沒有深色值（scripts/dark-theme.test.mjs 列出是哪一種） */
+  dark?: string;
   desc?: string;
 }
 

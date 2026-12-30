@@ -61,3 +61,36 @@ describe('core.scss：收合動畫 .ds-collapse', () => {
     expect(rule!.style.getPropertyPriority('transition-duration')).toBe('important');
   });
 });
+
+describe('core.scss：深色模式的開關', () => {
+  let style: HTMLStyleElement;
+  const root = document.documentElement;
+  const read = (name: string) => getComputedStyle(root).getPropertyValue(name).trim();
+
+  beforeEach(() => {
+    style = document.createElement('style');
+    style.textContent = coreCss;
+    document.head.append(style);
+  });
+  afterEach(() => {
+    style.remove();
+    root.removeAttribute('data-theme');
+  });
+
+  it('不寫 data-theme 是淺色；dark 換成深色；拿掉就回到淺色', () => {
+    expect(read('--text/body')).toBe('#686868');
+    root.dataset['theme'] = 'dark';
+    expect(read('--text/body')).toBe('#b3bac5');
+    expect(getComputedStyle(root).colorScheme).toBe('dark');
+    expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(15, 19, 24)');
+    root.removeAttribute('data-theme');
+    expect(read('--text/body')).toBe('#686868');
+    expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(238, 241, 245)');
+  });
+
+  it('auto 跟著電腦設定', () => {
+    root.dataset['theme'] = 'auto';
+    const osDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    expect(read('--text/body')).toBe(osDark ? '#b3bac5' : '#686868');
+  });
+});

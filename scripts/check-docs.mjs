@@ -158,6 +158,14 @@ export function checkFoundations(root, componentIds) {
       .flatMap((g) => g.tokens)
       .filter((t) => defined.has(t.name) && normalizeValue(t.value) !== normalizeValue(defined.get(t.name)))
       .map((t) => `${t.name}（說明寫 ${t.value}，core.scss 是 ${defined.get(t.name)}）`);
+    // 深色值：core.scss 的 dark-theme mixin 跟說明的 dark 欄要一致（兩邊都要有、值相同）
+    const darkBlock = scss.match(/@mixin dark-theme \{([\s\S]*?)\n\}/)?.[1] ?? '';
+    const darkDefined = scssCustomProperties(darkBlock);
+    const darkDocumented = new Map(tokens.flatMap((g) => g.tokens.filter((t) => t.dark).map((t) => [t.name, t.dark])));
+    const darkBad = [...new Set([...darkDefined.keys(), ...darkDocumented.keys()])]
+      .filter((n) => normalizeValue(darkDefined.get(n) ?? '') !== normalizeValue(darkDocumented.get(n) ?? ''))
+      .map((n) => `${n}（說明寫 ${darkDocumented.get(n) ?? '無'}，core.scss 是 ${darkDefined.get(n) ?? '無'}）`);
+    if (darkBad.length) errors.push(`token：說明的深色值跟 core.scss 不同（${darkBad.length} 個）：${darkBad.join('；')}`);
     if (stale.length) errors.push(`token：說明有、core.scss 已不存在（${stale.length} 個）：${stale.join(', ')}`);
     if (undocumented.length) errors.push(`token：core.scss 有、說明沒寫（${undocumented.length} 個）：${undocumented.join(', ')}`);
     if (drifted.length) errors.push(`token：說明的值跟 core.scss 不同（${drifted.length} 個）：${[...new Set(drifted)].join('；')}`);

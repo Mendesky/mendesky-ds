@@ -4,17 +4,188 @@ import type { TokenGroup } from '../foundation-doc.js';
 
 export const DS_TOKENS: TokenGroup[] = [
   {
+    group: '用途色',
+    desc: 'Surface / Status 等，深淺兩套值',
+    tokens: [
+      {
+        name: '--surface\\/page',
+        value: '#eef1f5',
+        dark: '#0f1318',
+        desc: '頁面底',
+      },
+      {
+        name: '--surface\\/card',
+        value: '#ffffff',
+        dark: '#1a1f26',
+        desc: '卡片、對話框、外框按鈕的底',
+      },
+      {
+        name: '--surface\\/panel',
+        value: '#f1f3f5',
+        dark: '#232932',
+        desc: '下拉選單、選項清單的面板底',
+      },
+      {
+        name: '--surface\\/subtle',
+        value: '#f1f3f5',
+        dark: '#262d37',
+        desc: '滑過的列、表頭、次要按鈕的底',
+      },
+      {
+        name: '--surface\\/strong',
+        value: '#e7e7e7',
+        dark: '#2d343e',
+        desc: '比 --surface/subtle 更深一階的底：進度條軌道、籌碼',
+      },
+      {
+        name: '--surface\\/selected',
+        value: '#eef9ff',
+        dark: '#12303f',
+        desc: '選取的列',
+      },
+      {
+        name: '--text\\/on-fill',
+        value: '#ffffff',
+        desc: '實心色底（按鈕、標籤、狀態點）上的字與圖示。深淺都是白色',
+      },
+      {
+        name: '--text\\/link',
+        value: '#1a6489',
+        dark: '#79d1fc',
+        desc: '連結、選中的頁籤',
+      },
+      {
+        name: '--text\\/error',
+        value: '#c94848',
+        dark: '#f08080',
+        desc: '錯誤字、危險動作的字',
+      },
+      {
+        name: '--text\\/success',
+        value: '#5a8c2c',
+        dark: '#8fd053',
+        desc: '成功字、勾選的圖示',
+      },
+      {
+        name: '--text\\/warning',
+        value: '#755c2c',
+        dark: '#e9c377',
+        desc: '提醒字',
+      },
+      {
+        name: '--border\\/control',
+        value: '#e7e7e7',
+        dark: '#6c7683',
+        desc: '輸入框、下拉選單這類要靠框線認出來的框',
+      },
+      {
+        name: '--button\\/primary',
+        value: '#1a6489',
+        desc: '主要按鈕的底（Calm Blue 80），白字',
+      },
+      {
+        name: '--button\\/primary-pressed',
+        value: '#0f4a67',
+        desc: '主要按鈕按下（Calm Blue 90），白字',
+      },
+      {
+        name: '--button\\/action-fill',
+        value: '#3a9ccd',
+        dark: '#287ea9',
+        desc: '底色是主色藍、上面有白字的地方',
+      },
+      {
+        name: '--button\\/disabled-bg',
+        value: '#e7e7e7',
+        dark: '#2d343e',
+        desc: '停用按鈕的底',
+      },
+      {
+        name: '--button\\/disabled-text',
+        value: '#d3d3d3',
+        dark: '#6b7480',
+        desc: '停用按鈕的字',
+      },
+      {
+        name: '--input\\/disabled',
+        value: '#f7f7f7',
+        dark: '#232932',
+        desc: '停用的輸入框底',
+      },
+      {
+        name: '--option\\/text-on-selected',
+        value: '#ffffff',
+        dark: '#073045',
+        desc: '選中的選項上的字。深色的選中底是淺藍，所以用深藍字',
+      },
+      {
+        name: '--label\\/grey-16',
+        value: '#e8e8e8',
+        dark: '#2d343e',
+        desc: '淺灰標籤的底（Grey16）',
+      },
+      {
+        name: '--label\\/grey-25',
+        value: '#d9d9d9',
+        dark: '#3a424d',
+        desc: '灰標籤的底（Grey25）',
+      },
+      {
+        name: '--label\\/text',
+        value: '#686868',
+        dark: '#c8ced6',
+        desc: '淺色底標籤的字',
+      },
+      {
+        name: '--status\\/done',
+        value: '#5a8c2c',
+        desc: '狀態點「完成」的圓',
+      },
+      {
+        name: '--status\\/part',
+        value: '#287ea9',
+        dark: '#3a9ccd',
+        desc: '狀態點「部分完成」的半圓',
+      },
+      {
+        name: '--status\\/empty',
+        value: '#686868',
+        dark: '#b3bac5',
+        desc: '狀態點「未完成」的虛線圓',
+      },
+      {
+        name: '--status\\/na',
+        value: '#7d7d7d',
+        dark: '#8b94a1',
+        desc: '狀態點「不適用」',
+      },
+      {
+        name: '--status\\/warn',
+        value: '#92753c',
+        desc: '狀態點「需注意」三角形的外框',
+      },
+      {
+        name: '--status\\/fail',
+        value: '#a53b3b',
+        dark: '#d65c5c',
+        desc: '狀態點「失敗」的圓',
+      },
+    ],
+  },
+  {
     group: '文字顏色',
     desc: 'Text',
     tokens: [
       {
         name: '--text\\/body',
         value: '#686868',
+        dark: '#b3bac5',
         desc: '一般內文',
       },
       {
         name: '--text\\/body-light',
         value: '#939393',
+        dark: '#98a1ad',
         desc: '淺色內文',
       },
       {
@@ -25,21 +196,25 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--text\\/secondary',
         value: '#535353',
+        dark: '#c8ced6',
         desc: '次要文字',
       },
       {
         name: '--text\\/disabled',
         value: '#939393',
+        dark: '#6b7480',
         desc: '停用狀態文字',
       },
       {
         name: '--text\\/title',
         value: '#1c1c2e',
+        dark: '#eef1f5',
         desc: '標題文字',
       },
       {
         name: '--text\\/headings',
         value: '#535353',
+        dark: '#c8ced6',
         desc: '欄位標題',
       },
     ],
@@ -51,16 +226,19 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--border\\/primary',
         value: '#e7e7e7',
+        dark: '#2d343e',
         desc: '主要邊框',
       },
       {
         name: '--border\\/primary-dark',
         value: '#d3d3d3',
+        dark: '#3a424d',
         desc: '深色邊框',
       },
       {
         name: '--border\\/primary-darker',
         value: '#bebebe',
+        dark: '#4b5461',
         desc: '更深邊框',
       },
       {
@@ -76,11 +254,13 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--border\\/white',
         value: '#ffffff',
+        dark: '#323a45',
         desc: '純白邊框（毛玻璃浮層，如 action-menu）',
       },
       {
         name: '--border\\/error',
         value: '#c94848',
+        dark: '#f08080',
         desc: '欄位錯誤態（Color/Red/85）：輸入框、下拉選單的框線，以及框裡的文字和 placeholder，白底上對比 4.66:1',
       },
     ],
@@ -158,21 +338,25 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--button\\/neutral-lighter',
         value: '#bebebe',
+        dark: '#6c7683',
         desc: '中性較淺',
       },
       {
         name: '--button\\/neutral-dark',
         value: '#7d7d7d',
+        dark: '#5f6873',
         desc: '中性深',
       },
       {
         name: '--button\\/neutral-darker-hover',
         value: '#686868',
+        dark: '#6c7683',
         desc: '中性 hover',
       },
       {
         name: '--button\\/neutral-darkest-actived',
         value: '#535353',
+        dark: '#4b5461',
         desc: '中性 active',
       },
       {
@@ -219,36 +403,43 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--label\\/secondary',
         value: '#ffffff',
+        dark: '#1a1f26',
         desc: '白色標籤',
       },
       {
         name: '--label\\/secondary-dark',
         value: '#f2f2f2',
+        dark: '#232932',
         desc: '淺灰標籤',
       },
       {
         name: '--label\\/secondary-darkest',
         value: '#7d7d7d',
+        dark: '#5f6873',
         desc: 'Grey 70',
       },
       {
         name: '--label\\/grey-80',
         value: '#686868',
+        dark: '#5f6873',
         desc: '深灰實心標籤（Color/Grey/80），配白字 5.57:1。比 --label/secondary-darkest（Grey 70）深一階；Grey 70 配白字只有 4.12:1，不到 4.5:1',
       },
       {
         name: '--label\\/primary',
         value: '#4ba5b2',
+        dark: '#2f7f8a',
         desc: 'Soft Blue（主要標籤）',
       },
       {
         name: '--label\\/accent-golden',
         value: '#af8e4d',
+        dark: '#8a6d33',
         desc: 'Golden（金色強調）',
       },
       {
         name: '--label\\/accent-salmon',
         value: '#b36a56',
+        dark: '#9a5544',
         desc: 'Salmon（鮭魚色）',
       },
       {
@@ -259,31 +450,37 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--label\\/accent-green',
         value: '#5da26b',
+        dark: '#3f7d4c',
         desc: 'Sea Green（海綠）',
       },
       {
         name: '--label\\/accent-green-light',
         value: '#8fd053',
+        dark: '#4a8227',
         desc: 'Green 60（亮綠）',
       },
       {
         name: '--label\\/accent-blue',
         value: '#14b6d4',
+        dark: '#0f7f95',
         desc: 'Blue 70（水藍）',
       },
       {
         name: '--label\\/warning',
         value: '#c94848',
+        dark: '#f08080',
         desc: '警告/危險',
       },
       {
         name: '--label\\/accent-purple',
         value: '#8b5c91',
+        dark: '#7b4f81',
         desc: '紫色分類標籤（Color/Purple/70）',
       },
       {
         name: '--label\\/outline-green',
         value: '#5a8c2c',
+        dark: '#8fd053',
         desc: '綠色外框標籤的框與字（Color/Green/80）',
       },
       {
@@ -331,11 +528,13 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--icon\\/body',
         value: '#686868',
+        dark: '#b3bac5',
         desc: '一般 icon 色',
       },
       {
         name: '--icon\\/body-darkest',
         value: '#535353',
+        dark: '#c8ced6',
         desc: '深色 icon',
       },
       {
@@ -346,6 +545,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--icon\\/warning',
         value: '#c94848',
+        dark: '#f08080',
         desc: '警告 icon',
       },
     ],
@@ -357,11 +557,13 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--input\\/background',
         value: '#ffffff',
+        dark: '#14181d',
         desc: '輸入框背景',
       },
       {
         name: '--input\\/prompt',
         value: '#939393',
+        dark: '#8b94a1',
         desc: 'Placeholder 色',
       },
     ],
@@ -373,6 +575,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--bg\\/modal-content',
         value: '#f0f4f8',
+        dark: '#151a20',
         desc: 'Modal 內容區背景',
       },
       {
@@ -383,6 +586,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--tooltip\\/background',
         value: '#ffffff',
+        dark: '#2a313b',
         desc: 'Tooltip 背景',
       },
     ],
@@ -642,6 +846,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--focus-ring-color',
         value: 'var(--button\\/action, #3a9ccd)',
+        dark: '#4fbaef',
         desc: '鍵盤聚焦時的焦點環顏色',
       },
       {
@@ -673,11 +878,13 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--option\\/selected',
         value: 'var(--color\\/calmblue\\/100, #073045)',
+        dark: '#a1e0ff',
         desc: '目前選的值的底色（Calm Blue 100）：#menu-item 設了 selected 的項目、#select 下拉裡目前的值。配白字 13.84:1；跟滑過的中藍 3.06:1，分得出目前的值和滑過',
       },
       {
         name: '--option\\/selected-hover-ring',
         value: 'var(--focus-ring-color, #3a9ccd)',
+        dark: '#1a6489',
         desc: '選中的選項再滑過、按下時，底色不變，改畫一圈 2px 的內框，用的是焦點框的顏色。對選中的深藍 4.49:1、對外側白底 3.08:1',
       },
       {
@@ -776,46 +983,55 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--color-bg',
         value: '#EEF1F5',
+        dark: '#0f1318',
         desc: '頁面背景',
       },
       {
         name: '--color-card-bg',
         value: '#FFFFFF',
+        dark: '#1a1f26',
         desc: '卡片背景',
       },
       {
         name: '--color-sidebar-bg',
         value: '#FFFFFF',
+        dark: '#1a1f26',
         desc: '側欄背景',
       },
       {
         name: '--color-text-primary',
         value: '#1C1C2E',
+        dark: '#eef1f5',
         desc: '主要文字',
       },
       {
         name: '--color-text-secondary',
         value: '#6B7280',
+        dark: '#b3bac5',
         desc: '次要文字',
       },
       {
         name: '--color-text-muted',
         value: '#9CA3AF',
+        dark: '#98a1ad',
         desc: '弱化文字',
       },
       {
         name: '--color-border',
         value: '#E5E7EB',
+        dark: '#2d343e',
         desc: '邊框',
       },
       {
         name: '--color-border-light',
         value: '#F3F4F6',
+        dark: '#232932',
         desc: '淺邊框',
       },
       {
         name: '--color-progress-bg',
         value: '#E5E7EB',
+        dark: '#2d343e',
         desc: '進度條底色',
       },
       {
