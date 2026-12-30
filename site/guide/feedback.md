@@ -42,7 +42,7 @@
 
 <StoryEmbed id="page-skeleton--default" :height="360" title="整頁 skeleton" />
 
-<ComponentLink id="page-skeleton" /> 是整頁載入用的佔位元件，沒有任何屬性。區塊層級的 skeleton 怎麼跟載入狀態同步，看下方規則「API 水合 Skeleton」。重點是 API 失敗時也要收起 skeleton，否則畫面會永遠卡在載入中。
+<ComponentLink id="page-skeleton" /> 是載入時的佔位元件，整頁或頁面裡的一塊都能用。用 `variant` 選跟載入完的畫面同一種版型，用 `rows` 改列數，各版型的預設列數見元件頁。區塊層級的 skeleton 怎麼跟載入狀態同步，看下方規則「API 水合 Skeleton」。重點是 API 失敗時也要收起 skeleton，否則畫面會永遠卡在載入中。
 
 ### 送出中：按鈕 loading
 
