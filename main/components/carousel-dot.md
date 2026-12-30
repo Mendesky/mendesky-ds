@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-carousel-dot`
 
 variant: Dot|Line|Text · [active] text · (dotClick)
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/carousel-dot--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/carousel-dot--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -28,13 +28,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-field`
 
 label hint [required] [emphasis]
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/field--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/field--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -83,13 +83,13 @@ label hint [required] [emphasis]
 
 - app-field 用 <ng-content> 投影欄位：把 app-input、app-textarea、app-autocomplete 等直接寫在 <app-field> 標籤內即可。
 
-### Vue（試做）（v0.3.0）
+### Vue（試做）（v0.4.0）
 
 `<DsField>`
 
 label hint required emphasis
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.3.0/components/?path=/docs/field--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.4.0/components/?path=/docs/field--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

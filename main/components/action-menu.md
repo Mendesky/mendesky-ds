@@ -25,7 +25,7 @@
 ### 可以這樣做
 
 - 篩選面板這類裡面有輸入框、要按「套用」才算數的浮層，把 `autoCloseOnAction` 設成 false。預設點裡面任何地方都會關掉，使用者勾到一半面板就不見了。
-- 把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡：外框寫了寬度時寬度不變；外框跟著內容變寬時，面板比選單寬 14px，裡面原本自己補的內距拿掉就扯平。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=action-menu--panel&viewMode=story)）
+- 把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡：外框寫了寬度時寬度不變；外框跟著內容變寬時，面板比選單寬 14px，裡面原本自己補的內距拿掉就扯平。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=action-menu--panel&viewMode=story)）
 
 ### 不要這樣做
 
@@ -38,13 +38,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-action-menu`
 
 <ng-content> 直接放 app-menu-item 就是選單（要寫在同一個範本；ariaLabel 取名、選單的鍵盤與焦點規則）；選項還在載入時設 loading，載入中外框也是選單；篩選面板放 app-button、app-check-chip，設 variant="panel" 讓外框內距是 12px。點外面會發 (closeMenu)，由父層關閉
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -133,7 +133,7 @@
 - **鍵盤**：沒放 [Menu Item](menu-item.md) 的浮層（篩選面板、選項還是 [Button](button.md) 的選單）：上下方向鍵在可以按的按鈕之間移動，焦點在輸入框、多行輸入框、可編輯區裡時，方向鍵照常移動游標，Enter、空白鍵也照常輸入；焦點在 [Select](select.md)、[Date Picker](date-picker.md) 這類自己處理方向鍵或 Enter 的欄位上時，這些鍵交給欄位（例如打開它的下拉），浮層不動；Enter 或空白鍵觸發目前這一項，按住不放也只觸發一次：用鍵盤快捷鍵打開浮層時按著沒放，連發不會按到浮層裡的第一項，放開之前的連發也不會按到接著拿到焦點的按鈕；Esc 關閉，焦點還給打開前有焦點的元素。按住 Esc 不放也只關這一層：拿它當 [Menu Item](menu-item.md) 旁邊的面板時，連發不會接著關掉選單。在輸入框裡用輸入法選字時按 Esc 是取消選字，浮層不關，這個 Esc 也不會傳到外層（外層的對話框不會跟著關）。Tab 不會關閉浮層，Home、End 也沒有特別的作用。
 - **焦點**：沒放 [Menu Item](menu-item.md) 的浮層，打開時焦點移到第一顆按鈕；裡面沒有按鈕時，移到第一個欄位或連結，包含 [Select](select.md)、[Date Picker](date-picker.md)、[Upload Dropzone](upload-dropzone.md) 這類用 tabindex 做成的欄位。Tab 停不到的元素（例如 [Number Input](number-input.md) 的增減鈕）、原生停用或看不到的元素都不算；[Button](button.md) 的「停用但可點」Tab 停得到，算。內容還在載入、只有骨架時，等內容出來再移，不限時間；在這之前焦點被移到別處（例如使用者回到選單換了一項）就不移。`autoFocusFirst` 設成 false 時不移，由呼叫端自己帶進去，例如錨點是輸入框、打開後還要繼續打字的時候。
 - **焦點**：放了 [Menu Item](menu-item.md) 的選單，打開時焦點停在 `selected` 為 true 的那一項；沒有選中項才停在第一項。`autoFocusFirst` 設成 false 時一樣不移，由呼叫端自己帶進去。
-- **焦點**：選單裡的焦點跟著滑鼠：滑鼠真的移到一個可用的 [Menu Item](menu-item.md)，或直接放在選單外框裡的 ghost [Button](button.md)（藍、紅、灰三款），焦點就移過去，選單裡永遠只有一列有底色。用鍵盤移到時的底色和外圍焦點框，只在最後一次操作是鍵盤時才出現；這時滑鼠底下那一項不算滑過，連按鈕自己的滑過底色也不顯示，滑鼠一動就恢復。停用的項目、包在頁面自己區塊裡的按鈕、其他款式的按鈕（例如面板底部實心的「套用」），焦點不跟過去。焦點在浮層裡的欄位時也不跟過去，包含輸入框、多行輸入框、[Select](select.md)、[Date Picker](date-picker.md)、可編輯區：使用者正在打字或選選項，焦點被搶走，接著按的鍵會落到按鈕上。勾選框和單選鈕不算，照舊跟著滑鼠。細節見 [Menu Item](menu-item.md) 的焦點狀態。
+- **焦點**：選單裡的焦點跟著滑鼠：滑鼠真的移到一個可用的 [Menu Item](menu-item.md)，或直接放在選單外框裡的 ghost [Button](button.md)（藍、紅、灰三款），焦點就移過去，選單裡永遠只有一列有底色。用鍵盤移到時的底色和外圍焦點框，只在最後一次操作是鍵盤時才出現；這時滑鼠底下那一項不算滑過，連按鈕自己的滑過底色也不顯示，滑鼠一動就恢復。停用的項目、包在頁面自己區塊裡的按鈕、其他款式的按鈕（例如面板底部實心的「套用」），焦點不跟過去。焦點在浮層裡的欄位時也不跟過去，包含輸入框、多行輸入框、[Select](select.md)、[Date Picker](date-picker.md)、可編輯區：使用者正在打字或選選項，焦點被搶走，接著按的鍵會落到按鈕上。勾選框、單選鈕和 [Upload Dropzone](upload-dropzone.md) 不算，照舊跟著滑鼠。細節見 [Menu Item](menu-item.md) 的焦點狀態。
 - **焦點**：放了 [Menu Item](menu-item.md) 的選單，選完一項或點外面空白處關掉之後，焦點回到打開選單的按鈕。要是焦點已經被別的東西拿走，例如選的那一項打開了對話框，就不會把焦點搶回來。點外面時按到的是別的按鈕、連結、輸入框這類可以操作的元素，也當成使用者換去操作那個東西，焦點交給瀏覽器處理，不拉回打開選單的按鈕。選單是被這樣一個元素的動作關掉的也一樣，例如同一排工具列裡另一個選單的按鈕，打開它的時候把這個選單關掉；按的是打開這個選單的那顆按鈕本身時，焦點照樣回到它。點到對話框卡片這類外框裡的空白處，就算瀏覽器把焦點給了外框，也當成點空白處，焦點照樣還給打開選單的按鈕。按下去那一刻焦點本來就不在選單裡時也一樣不拉回，例如 `autoFocusFirst` 設成 false、焦點一直留在錨點的輸入框。打開選單的是輸入框時，點外面關掉一律不把焦點還給它：使用者是點走了，游標不該跳回輸入框，一拿到焦點就打開的下拉也不會被重新打開；按 Esc 關掉時照樣還。
 - **焦點**：放了 [Menu Item](menu-item.md) 的選單開著時，項目全被拿掉（例如清單重新載入後變成空的），外框就不再是選單、接不住焦點，焦點還給打開選單的按鈕。`loading` 為 true 時例外：外框還是選單，焦點補回外框，等內容回來再移進去。
 - **焦點**：`loading` 為 true 時打開的選單，焦點先停在外框，報讀軟體念出選單名稱，Esc 照樣關得掉。內容回來後焦點移到 `selected` 為 true 的那一項，沒有就第一項；載入中焦點已經被移到選單外就不搶。按了設 `keepMenuOpen` 的「重試」、選單回到載入中時也一樣。

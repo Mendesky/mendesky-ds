@@ -41,13 +41,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-input`
 
 size: S|M|L · placeholder type inputMode sanitize initialValue errorMessage errorPosition: top|bottom · [disabled] [readonly] · ariaLabel autocomplete name inputId · (valueChange) (blur) (passwordVisibilityChange)
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/input--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/input--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -124,19 +124,19 @@ size: S|M|L · placeholder type inputMode sanitize initialValue errorMessage err
 </app-field>
 ```
 
-### Vue（試做）（v0.3.0）
+### Vue（試做）（v0.4.0）
 
 `<DsInput>`
 
 size: S|M|L · placeholder type inputMode sanitize initialValue errorMessage errorPosition: top|bottom · disabled readonly · ariaLabel autocomplete name inputId · @value-change @blur @password-visibility-change
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.3.0/components/?path=/docs/input--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.4.0/components/?path=/docs/input--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
-| `size` | `InputSize` | `'L'` | 'S' \| 'M' \| 'L' |
+| `size` | `InputSize` | `'M'` | 'S' \| 'M' \| 'L' |
 | `placeholder` | `string` | `'Placeholder'` | 佔位文字 |
 | `type` | `string` | `'text'` | HTML input type（text / date / email / number / password / tel 等）；type='password' 時自動顯示 eye toggle，clear 按鈕隱藏 |
 | `inputMode` | `InputMode` | `'text'` | 透傳至原生 inputmode，影響行動裝置鍵盤型態。'numeric' 跳出數字鍵盤（無符號）；'tel' 跳出電話鍵盤（含 + * #）。電話/手機/純數字欄位搭配 sanitize="digits" 一起用。 |

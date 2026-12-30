@@ -33,13 +33,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-label`
 
 color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purple|GreenOutline|Kanban×5 等（完整值域見 props）· size: XXS|XS|S|M|L · shape: default|round（全圓角） · text · [showLeftIcon] leftIconName（指定左側 app-icon，覆蓋內建打勾）· [wrap] 長文字折行 / [truncate] 單行省略
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -74,13 +74,13 @@ color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purpl
 <app-label color="White" size="XXS" shape="round" text="10000001"></app-label>
 ```
 
-### Vue（試做）（v0.3.0）
+### Vue（試做）（v0.4.0）
 
 `<DsLabel>`
 
 color: White|GreyOutline|Grey70|SoftBlue|Salmon|Golden|SeaGreen|Red|Purple|GreenOutline|Kanban×5 等（完整值域見 props）· size: XXS|XS|S|M|L · text · showLeftIcon leftIconName（指定左側 DsIcon，覆蓋內建打勾）· wrap 長文字折行 / truncate 單行省略
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.3.0/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.4.0/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-checkbox`
 
 [checked] [indeterminate] · size: s|m|l · label · ariaLabel · [disabled] · [tabIndex] · (checkedChange) · CVA（ngModel）
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -46,13 +46,13 @@
 <app-checkbox size="s" [(ngModel)]="selected" ariaLabel="選取這一列"></app-checkbox>
 ```
 
-### Vue（試做）（v0.3.0）
+### Vue（試做）（v0.4.0）
 
 `<DsCheckbox>`
 
 checked indeterminate · size: s|m|l · label · ariaLabel · disabled · @checked-change · v-model
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.3.0/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.4.0/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

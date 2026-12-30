@@ -12,8 +12,8 @@
 
 ### 可以這樣做
 
-- 跨平台的組合鍵寫 Mod。Mac 顯示 ⌘，其他顯示 Ctrl。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=keycap--platforms&viewMode=story)）
-- 鍵帽旁邊寫出按了會怎樣。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=keycap--with-text&viewMode=story)）
+- 跨平台的組合鍵寫 Mod。Mac 顯示 ⌘，其他顯示 Ctrl。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=keycap--platforms&viewMode=story)）
+- 鍵帽旁邊寫出按了會怎樣。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=keycap--with-text&viewMode=story)）
 
 ### 不要這樣做
 
@@ -21,13 +21,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-keycap`
 
 keys（必填）: string | string[] · platform: auto|mac|other
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/keycap--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/keycap--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -38,13 +38,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-select`
 
 options: SelectOption[]（{ value, label, disabled?, status?: { label } }）· placeholder size: S|M|L · [clearable] errorMessage errorPosition: top|bottom · truncate: end|middle · CVA 控制 value/isDisabled
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -56,7 +56,7 @@ options: SelectOption[]（{ value, label, disabled?, status?: { label } }）· p
 | `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `clearable` | `boolean` | `false` | 為 true 時，select 有選中值的情況下右側顯示清除 icon（No-X-Cancel 16px）；點擊清除會將值設為 null |
-| `searchable` | `boolean` | `false` | 觸發區改成可輸入的搜尋框，邊打字邊篩選選項。清單打開時空白鍵是打字；要選定先按 ↓ 移到選項、再按 Enter，沒移到選項就按 Enter 只會關上清單 |
+| `searchable` | `boolean` | `false` | 觸發區改成可輸入的搜尋框，邊打字邊篩選選項。清單打開時空白鍵是打字；要選定先按 ↓ 移到選項、再按 Enter，沒移到選項就按 Enter 只會關上清單。用注音、拼音選字中的按鍵交給輸入法，不會選定或關上清單 |
 | `disabled` | `boolean` | `false` | 停用；停用時不能開啟下拉 |
 | `truncate` | `'end' \| 'middle'` | `'end'` | 長名稱放不下時怎麼裁，選項與選取框都適用。end：裁後面，畫「…」。middle：保留開頭與結尾，中間換成一個「…」，給靠結尾分辨的名稱（同一家的不同分處、檔名的版本與副檔名）。兩種都是被切掉時才在滑過、鍵盤移到時顯示全名；觸控裝置的選項一律換行顯示全名，不裁。可輸入模式（searchable）的選取框是輸入框：不裁中間、不畫「…」、沒有全名提示，清單裡的選項照樣適用（2026-12-22）。停用時選取框照樣裁，但不顯示全名提示（停用原因由外層的提示說明；2026-12-23） |
 
@@ -122,13 +122,13 @@ groupOptions: SelectOption[] = [
 - truncate="middle" 用 canvas 量字寬來裁，只在開了 middle 時量：清單打開、選項換了、選取框寬度變了、選中的值換了、字型載入完都重裁。量到的跟畫面上差一點時（「…」用別的字型補），畫好後會再量一次修正。報讀軟體念的是全名，不是裁過的字。選項 200 個以上時，打開清單會多花幾十毫秒。
 - 開了 truncate="middle" 的下拉，畫好、改值、換選項之後會排一次重裁：下一幀，加一個 100ms 的計時器當備援（Safari 畫面外的框會停掉下一幀）。使用端的元件測試用 fakeAsync 時，結尾要 flush() 或 tick(100)，不然會出現「timer(s) still in the queue」。沒開 middle 的下拉不排（2026-12-23）。
 
-### Vue（試做）（v0.3.0）
+### Vue（試做）（v0.4.0）
 
 `<DsSelect>`
 
 options: SelectOption[] · placeholder size: S|M|L · clearable errorMessage errorPosition: top|bottom · v-model 控制值 · disabled
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.3.0/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.4.0/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -137,11 +137,11 @@ options: SelectOption[] · placeholder size: S|M|L · clearable errorMessage err
 | `v-model` | `unknown` |  | 選中的值（選項的 value；沒選是 null）。Angular 版用 ngModel／表單控制項 |
 | `options` | `SelectOption[]` | `[]` | 選項列表：{ value, label, disabled? } |
 | `placeholder` | `string` | `'請選擇'` | 未選中時的佔位文字 |
-| `size` | `'S' \| 'M' \| 'L'` | `'L'` | L=40px、M=36px、S=32px（觸發框高度） |
+| `size` | `'S' \| 'M' \| 'L'` | `'M'` | L=40px、M=36px、S=32px（觸發框高度） |
 | `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `clearable` | `boolean` | `false` | 為 true 時，select 有選中值的情況下右側顯示清除 icon（No-X-Cancel 16px）；點擊清除會將值設為 null |
-| `searchable` | `boolean` | `false` | 觸發區改成可輸入的搜尋框，邊打字邊篩選選項 |
+| `searchable` | `boolean` | `false` | 觸發區改成可輸入的搜尋框，邊打字邊篩選選項。清單打開時空白鍵是打字；要選定先按 ↓ 移到選項、再按 Enter。用注音、拼音選字中的按鍵交給輸入法 |
 | `disabled` | `boolean` | `false` | 停用；停用時不能開啟下拉 |
 
 #### 程式碼範例
@@ -175,8 +175,8 @@ const departmentOptions: SelectOption[] = [
 ### 網頁和 APP 都要做到
 
 - **鍵盤**：清單關著：↓、Enter、空白鍵打開，移到目前選的項目，沒選就移到第一個；↑ 打開，沒選時移到最後一個。
-- **鍵盤**：清單開著：↑↓ 移動，到頭會繞回另一端，跳過停用的選項；Enter、空白鍵選定移到的選項並關上。可輸入模式只有 Enter 會選定，空白鍵是打字。
-- **鍵盤**：可輸入模式每打一個字，移到的選項就清掉。打字後要先按 ↓ 移到選項再按 Enter；直接按 Enter，什麼都不選、關上清單，打的字也清掉。清單開著時可以打空白，用來搜名稱裡有空白的選項；用空白鍵打開清單、還按著不放時不會打進空白。
+- **鍵盤**：清單開著：↑↓ 移動，到頭會繞回另一端，跳過停用的選項；Enter、空白鍵選定移到的選項並關上。可輸入模式的空白鍵不會選定，是打字。按住 Enter 或空白鍵不放只打開清單，放開再按 Enter 才選定；不是可輸入模式時，放開再按空白鍵也會選定。
+- **鍵盤**：可輸入模式每打一個字，移到的選項就清掉。打字後要先按 ↓ 移到選項再按 Enter；直接按 Enter，什麼都不選、關上清單，打的字也清掉。清單開著時可以打空白，用來搜名稱裡有空白的選項；用空白鍵打開清單、還按著不放時不會打進空白。用注音、拼音選字中的按鍵都交給輸入法，不會選定、移動或關上清單。
 - **鍵盤**：清單開著時按 Tab，會選定目前移到的選項再離開。
 - **鍵盤**：Esc 關上清單，不改選值，焦點也會離開選取框。清單關著、選取框上的完整名稱提示開著時，第一次 Esc 只關提示，焦點留在選取框上，外層的對話框也不會跟著關；再按一次才照上面那樣。
 - **鍵盤**：用方向鍵移到被切掉的選項時，上方顯示完整名稱，移到別的選項就換成那一個的（沒被切掉就不顯示）。

@@ -25,9 +25,9 @@
 
 ### 可以這樣做
 
-- 數字靠右，並且第一次點就從大排到小。（範例代號：default）
-- 欄位很多時用群組表頭分段，並在下方放圖例。（範例代號：bands）
-- 篩選到沒有結果時，直接在空白處放「清除條件」。（範例代號：empty）
+- 數字靠右，並且第一次點就從大排到小。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=data-table--default&viewMode=story)）
+- 欄位很多時用群組表頭分段，並在下方放圖例。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=data-table--bands&viewMode=story)）
+- 篩選到沒有結果時，直接在空白處放「清除條件」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=data-table--empty&viewMode=story)）
 
 ### 不要這樣做
 
@@ -35,6 +35,80 @@
 - 只用紅字表示有問題。旁邊要有文字或狀態點。
 - 格子只放圖示，卻沒有圖例。形狀分得出來，但使用者不知道代表什麼。
 - 用它排版。單筆資料的「標籤：值」不是表格。
+
+## 用法
+
+### Angular（v0.28.1）
+
+`app-data-table`
+
+ariaLabel（必填）· [columns]（必填）· [rows] · [rowKey]（必填）· state: ready|loading|empty|error · density: S|M|L · [sort] · [bands] · loadingRows · emptyMessage · errorTitle errorDescription [retrying] · [legend] · (sortChange) · (retry)
+
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/data-table--%E8%AA%AA%E6%98%8E)
+
+#### 屬性
+
+| 名稱 | 型別 | 預設 | 說明 |
+| --- | --- | --- | --- |
+| `ariaLabel` | `string` |  | 表格的報讀名稱，必填 |
+| `columns` | `readonly DataTableColumn<T>[]` |  | 欄位設定，必填，欄位見下方說明。改內容時給新的陣列 |
+| `rows` | `readonly T[]` | `[]` | 已經排序、篩選好的資料；元件不會自己排 |
+| `rowKey` | `(row: T) => string` |  | 每一列固定的識別碼，必填。不要用順序，資料更新時才認得出同一列 |
+| `state` | `'ready' \| 'loading' \| 'empty' \| 'error'` | `'ready'` | 目前的狀態。ready 但沒有資料時，畫面跟 empty 一樣 |
+| `density` | `'S' \| 'M' \| 'L'` | `'M'` | 列高 36、44、52 px。觸控裝置上 S 也是 44。S 只適合一行：有第二行時會撐高到 43 |
+| `sort` | `SortState \| null` | `null` | 目前的排序，型別跟 app-sort-header 相同 |
+| `bands` | `readonly DataTableBand[]` | `[]` | 群組表頭 { key, label }，欄位用 band 指定屬於哪一組 |
+| `loadingRows` | `number` | `5` | 載入中畫幾列骨架 |
+| `emptyMessage` | `string` | `'目前無資料'` | 沒有資料時的說明 |
+| `errorTitle` | `string` | `'載入失敗'` | 載入失敗的標題 |
+| `errorDescription` | `string` | `''` | 載入失敗的說明，寫下一步怎麼做 |
+| `retrying` | `boolean` | `false` | 按了重試、還在等結果 |
+| `legend` | `readonly DataTableLegendItem[]` | `[]` | 表尾的狀態圖例 { status, label }，只列這張表會出現的狀態 |
+| `(sortChange)` | `EventEmitter<SortState>` |  | 點了可以排序的欄名，送出新的排序。頁面排好再傳回 rows 和 sort |
+| `(retry)` | `EventEmitter<void>` |  | 載入失敗時按了重試。有接這個事件才會出現重試鈕 |
+
+#### 程式碼範例
+
+**基本用法**
+
+```html
+<app-data-table ariaLabel="專案清單" [columns]="columns" [rows]="rows()" [rowKey]="rowKey"
+  [state]="state()" [sort]="sort()" (sortChange)="sort.set($event)" (retry)="load()"></app-data-table>
+
+columns: DataTableColumn<Project>[] = [
+  { key: 'name', label: '名稱', minWidth: 12, sortable: true },
+  { key: 'progress', label: '進度', cell: (p) => ({ status: p.status, text: p.statusText }) },
+  { key: 'amount', label: '數量', align: 'end', sortable: true, defaultSortDir: 'desc' },
+];
+rowKey = (p: Project) => p.id;
+```
+
+**自訂一欄的內容**
+
+```html
+<app-data-table ariaLabel="專案清單" [columns]="columns" [rows]="rows()" [rowKey]="rowKey">
+  <ng-template appDataTableCell="owner" let-row>
+    <app-avatar [text]="row.owner"></app-avatar>
+  </ng-template>
+</app-data-table>
+```
+
+**沒有資料時放按鈕**
+
+```html
+<app-data-table ariaLabel="專案清單" [columns]="columns" [rows]="[]" [rowKey]="rowKey" emptyMessage="找不到符合條件的專案">
+  <app-button tableEmptyActions variant="outlined" size="S" text="清除條件" (btnClick)="clear()"></app-button>
+</app-data-table>
+```
+
+#### Angular 注意事項
+
+- DataTableColumn 的欄位：`key`、`label` 必填；`labelBreaks` 欄名可以換行的地方；`band` 屬於哪個群組；`minWidth`、`maxWidth` 單位 rem；`align`；`sortable`、`defaultSortDir`；`cell` 傳回 `{ text, subText, status, tone, ariaLabel }`，沒給就顯示資料的同名欄位。
+- `rowKey` 和 `cell` 寫成元件的屬性，不要在樣板裡現寫函式。
+- 要讓表格不超出剩下的高度、只捲動表格本身：外層用有固定高度的直向 flex，表格是它的直接子元素。列很少時表格不會撐高；外層很矮時最矮留表頭加一列。
+- 數字、日期不會從中間斷行，欄位放不下時表格橫向捲動。中文可以在任何一個字換行，窄畫面會折成很多行，文字欄要給 `minWidth`。
+- 焦點在「清除條件」或重試鈕上、按了之後那一塊消失時，焦點移到表格外框。頁面自己把焦點移到別的地方時不搶。
+- 匯入時 `DataTableCellDirective` 要一起加進 imports，不然自訂的內容不會出現，也不會報錯。
 
 ## 無障礙
 

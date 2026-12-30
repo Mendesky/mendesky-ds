@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-drawer-shell`
 
 [isOpen] side: left|right|bottom · width · (close) · <ng-content>
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/drawer-shell--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/drawer-shell--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -42,6 +42,7 @@
 #### Angular 注意事項
 
 - 各 Drawer 元件只需在 <app-drawer-shell> 標籤內放自己的內容（ng-content 投影），不需要自己寫 isClosing、setTimeout 或 @HostListener 監聽 ESC——這些 app-drawer-shell 內部已處理。
+- 在抽屜裡用注音、拼音選字時按 Esc 是取消選字，抽屜不會關。選完字再按一次 Esc 才關。
 
 ## 注意事項
 

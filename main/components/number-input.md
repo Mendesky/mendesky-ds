@@ -39,13 +39,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-number-input`
 
 size: S|M|L · placeholder decimalPlaces min max step initialValue suffix errorMessage errorPosition: top|bottom · [disabled] [allowEmpty] · (valueChange: number|null) · (valueCommit: number|null)
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/number-input--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/number-input--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -92,6 +92,10 @@ size: S|M|L · placeholder decimalPlaces min max step initialValue suffix errorM
   (valueChange)="discountValue.set($event)"
 ></app-number-input>
 ```
+
+#### Angular 注意事項
+
+- 用注音、拼音選字中的按鍵交給輸入法：↑↓ 不會增減數字。選字中的 Enter、Esc 不往外傳，外層的表單不會送出、對話框不會跟著關。
 
 ## 無障礙
 

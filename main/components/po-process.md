@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-po-process`
 
 status: Running|Success|Error|Congratulation · message
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/po-process--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/po-process--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

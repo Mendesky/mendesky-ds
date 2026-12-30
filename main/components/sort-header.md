@@ -7,7 +7,7 @@
 ## 部位
 
 1. **前置圖示**：有給 `leftIcon` 才出現。12px，顏色跟欄名一樣。
-2. **欄名**：`label` 的文字。固定一行，放不下時尾端用刪節號。
+2. **欄名**：`label` 的文字。預設固定一行，放不下時尾端用刪節號。設了 `labelBreaks`（把欄名切成幾段，例如「預計」「完成日」）就可以在段和段之間換行；幾段接起來要等於 `label`，不一樣就當作沒設。
 3. **排序圖示**：12px，接在欄名後面。沒在排序時是通用的排序符號，平常看不到；正在排序時是升冪或降冪的方向圖示，一直顯示。
 
 ## 狀態
@@ -24,10 +24,10 @@
 
 ### 可以這樣做
 
-- 數字欄用靠右，並讓下方的數字也靠右，位數才對得齊。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=sort-header--align-end&viewMode=story)）
-- 下方內容置中的欄（例如狀態標籤），表頭也用置中。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=sort-header--align-center&viewMode=story)）
-- 數量、金額、日期這類欄位，第一次點就從「多到少／新到舊」開始，把 nextSort 的預設方向設成降冪。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=sort-header--header-row&viewMode=story)）
-- 列表有表格結構時，把它放在 role="row" 的表頭列裡，報讀軟體才會把它當成欄標頭。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=sort-header--in-table-row&viewMode=story)）
+- 數字欄用靠右，並讓下方的數字也靠右，位數才對得齊。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=sort-header--align-end&viewMode=story)）
+- 下方內容置中的欄（例如狀態標籤），表頭也用置中。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=sort-header--align-center&viewMode=story)）
+- 數量、金額、日期這類欄位，第一次點就從「多到少／新到舊」開始，把 nextSort 的預設方向設成降冪。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=sort-header--header-row&viewMode=story)）
+- 列表有表格結構時，把它放在 role="row" 的表頭列裡，報讀軟體才會把它當成欄標頭。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=sort-header--in-table-row&viewMode=story)）
 
 ### 不要這樣做
 
@@ -37,13 +37,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-sort-header`
 
-label · key · [sort]: SortState | null · align: start|center|end · leftIcon · [tabIndex] · (sortChange)
+label · key · [sort]: SortState | null · align: start|center|end · leftIcon · labelBreaks · [tabIndex] · (sortChange)
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/sort-header--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/sort-header--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -54,6 +54,7 @@ label · key · [sort]: SortState | null · align: start|center|end · leftIcon 
 | `sort` | `SortState \| null` | `null` | 列表目前的排序狀態 { key, dir }；null 表示沒有排序 |
 | `align` | `'start' \| 'center' \| 'end'` | `'start'` | 文字靠左（預設）、置中或靠右（數字欄）。靠左、靠右時按鈕往外拉 6px，跟下方內容的邊緣對齊；置中時欄名固定在這一格的正中間（排序圖示出現在欄名右邊，不會把欄名往左推），按鈕左右各往外凸 16px，欄寬只要放得下欄名加左右各 6px |
 | `leftIcon` | `string` | `''` | 欄名前面的圖示名稱（app-icon 的 name）。12px、跟著文字色、報讀軟體不念。空字串＝不放 |
+| `labelBreaks` | `readonly string[]` | `[]` | 欄名可以換行的地方，例如 ['預計', '完成日']，接起來要等於 label，不一樣就當作沒給。空的＝固定一行 |
 | `tabIndex` | `number \| null` | `null` | 內層按鈕的 tabindex。放進表格或工具列這類「整組只停一次 Tab」的地方時設 -1，由外層管理焦點；null＝不輸出，照一般按鈕停得到。寫 [tabIndex]="-1"，不要寫成小寫的 tabindex（那會落在外層元素上） |
 | `(sortChange)` | `EventEmitter<string>` |  | 點擊時發出 key |
 
@@ -89,6 +90,7 @@ onSort(key: string) { this.sort.set(nextSort(this.sort(), key)); }
 #### Angular 注意事項
 
 - 外層是不是表格列（祖先有 role="row"）只在元件建立時判斷一次。之後才把 role="row" 加上去的話，元件不會跟著變。
+- 放在原生 <th> 裡時，由使用端在 <th> 寫 aria-sort，按鈕名稱就不再念排序方向。這也只在元件建立時判斷一次，所以可以排序的欄要一直寫 aria-sort，沒在排序時寫 none。只在排序中才寫的話，方向會念兩次；寫了又不更新，方向會念不到。
 - 置中的欄（align="center"）按鈕左右各往外凸 16px，靠左、靠右的欄往外凸 6px。表頭那一列離捲動容器的左右邊緣要留至少這麼多的內距（置中 16px）；貼著邊緣又沒有內距時，凸出的部分會撐出橫向捲軸，或被容器裁掉。
 - [sort] 每次改變都要傳新的物件（nextSort 回的就是新物件）。原地改同一個物件的 key 或 dir，元件收不到變更，不會念、也不會清掉上一句。
 - 點了之後要念出「已依〈欄名〉升冪排序」，需要呼叫端在 (sortChange) 之後一秒內把新的 [sort] 傳回來。先打後端再回來的列表也一樣：超過一秒才傳回來就不念。元件用時間比對，不開計時器，在 fakeAsync 的測試裡點表頭不用另外 flush。

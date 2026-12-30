@@ -20,9 +20,9 @@
 
 | 狀態 | 長怎樣、什麼時候出現 |
 | --- | --- |
-| 預設 | 底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。成功按鈕（filled success）是綠底 #538227 配白字，對比 4.58:1。危險按鈕不論 filled 或 ghost，紅底上一律是白字；filled danger 平常的底色是 #c94848，白字對比 4.66:1。ghost danger 平常沒有底色，字是 #c94848，白底上對比 4.66:1。 |
-| 滑過 | filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階：filled success 是 #446b20，白字對比 6.23:1。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變成 #538227。filled danger、ghost danger 滑過都是 #a53b3b 配白字，對比 6.39:1。elevated 則是浮起來，多一層陰影。直接放在 [Action Menu](action-menu.md) 選單外框裡的 ghost 按鈕，滑過、按下的顏色改成跟 [Menu Item](menu-item.md) 一致，範圍見 [Action Menu](action-menu.md) 的說明。 |
-| 按下 | 底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。tonal、outlined、ghost 的 primary，加上 outlined 的 neutral 和 elevated，這五種按下也是 #0f4a67 配白字，elevated 的陰影會消失。filled success 是 #355319，outlined 的 success 也從白底變成同一個實心綠底 #355319，都配白字，對比 8.74:1。filled danger、ghost danger 按下都是 #812e2e 配白字，對比 8.88:1。 |
+| 預設 | 底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。成功按鈕（filled success）是綠底 #538227 配白字，對比 4.58:1。危險按鈕不論哪一種外觀，紅底上一律是白字；filled danger 平常的底色是 #c94848，白字對比 4.66:1。ghost danger 平常沒有底色，字是 #c94848，白底上對比 4.66:1。outlined danger 平常是白底紅字紅框，字和框線都是 #c94848，對比 4.66:1。tonal danger 平常是淺灰底 #f1f3f5 配深紅字 #a53b3b，對比 5.74:1。 |
+| 滑過 | filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階：filled success 是 #446b20，白字對比 6.23:1。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變成 #538227。filled、tonal、outlined、ghost 的 danger 滑過都是 #a53b3b 配白字，對比 6.39:1。elevated 則是浮起來，多一層陰影。直接放在 [Action Menu](action-menu.md) 選單外框裡的 ghost 按鈕，滑過、按下的顏色改成跟 [Menu Item](menu-item.md) 一致，範圍見 [Action Menu](action-menu.md) 的說明。 |
+| 按下 | 底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。tonal、outlined、ghost 的 primary，加上 outlined 的 neutral 和 elevated，這五種按下也是 #0f4a67 配白字，elevated 的陰影會消失。filled success 是 #355319，outlined 的 success 也從白底變成同一個實心綠底 #355319，都配白字，對比 8.74:1。filled、tonal、outlined、ghost 的 danger 按下都是 #812e2e 配白字，對比 8.88:1。 |
 | 焦點 | 用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。 |
 | 停用 | 設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。 |
 | 停用但可點 | `disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。 |
@@ -33,10 +33,10 @@
 
 ### 可以這樣做
 
-- 載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=button--loading-keeps-focus&viewMode=story)）
+- 載入中給 `loadingText`，像「儲存中…」，畫面上才看得出按鈕在忙什麼。要讓用報讀軟體的人也知道，另外設 `loadingLabel`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=button--loading-keeps-focus&viewMode=story)）
 - 按鈕暫時不能用、又想讓使用者知道原因，就打開 `clickableWhenDisabled`，再配一句 `disabledMessage`。按鈕一樣是灰的，但點下去會在上方跳出你寫的原因，總比讓人對著一顆沒反應的按鈕猛點好。
-- 不需要點了才說、滑過就該看到原因時，改用 `disabledReason`。按鈕本身不放說明文字，原因在滑過、用鍵盤移到時出現在上方，觸控裝置點一下出現，報讀軟體也念得到。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=button--disabled-reason&viewMode=story)）
-- 想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=button--full-width&viewMode=story)）
+- 不需要點了才說、滑過就該看到原因時，改用 `disabledReason`。按鈕本身不放說明文字，原因在滑過、用鍵盤移到時出現在上方，觸控裝置點一下出現，報讀軟體也念得到。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=button--disabled-reason&viewMode=story)）
+- 想讓按鈕跟外層一樣寬，加 `fullWidth` 就好。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=button--full-width&viewMode=story)）
 - 做成切換鈕（按一下開、再按一下關）時，用 `ariaPressed` 告訴報讀軟體現在是按下還是沒按下。如果按鈕代表清單裡「目前這一項」，改用 `ariaCurrent`。
 - 按鈕會打開放了 [Menu Item](menu-item.md) 的選單時，`ariaHaspopup` 設成 `menu`，`ariaExpanded` 跟著選單開關設成 true 或 false。這樣報讀軟體才知道按下去會跳出選單；在 Safari 上，選單關掉後也是靠 `ariaHaspopup` 和 `ariaExpanded` 一起認出這顆按鈕、把焦點還給它，少一個就認不出來。
 
@@ -49,13 +49,13 @@
 
 ## 用法
 
-### Angular（v0.27.1）
+### Angular（v0.28.1）
 
 `app-button`
 
 variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|neutral · size: XXS|XS|S|M|L · leftIcon/rightIcon · [disabled] [fullWidth] [loading] loadingText loadingLabel · [clickableWhenDisabled] [disabledMessage] · disabledReason · ariaLabel [ariaPressed] [ariaCurrent] · ariaHaspopup [ariaExpanded] · (btnClick) (disabledClick)
 
-[在範例網站看全部 29 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 29 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -164,13 +164,13 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 - **注意**：ariaLabel 要寫成元件的設定（ariaLabel="…" 或 [ariaLabel]="…"）。直接寫 aria-label 或 [attr.aria-label] 會留在外層 app-button 上，到不了內層 button，報讀軟體讀不到。
 - app-button 用 Angular 預設的樣式封裝（Emulated），內部的 .btn 等 class 帶有元件專屬的屬性選擇器；使用端要覆寫按鈕內部樣式，寫在使用端元件自己的樣式裡碰不到這些 class；要寫在全域樣式表並讓權重高於元件內的規則，或在元件樣式裡用 ::ng-deep。
 
-### Vue（試做）（v0.3.0）
+### Vue（試做）（v0.4.0）
 
 `<DsButton>`
 
 variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|neutral · size: XXS|XS|S|M|L · leftIcon/rightIcon · disabled fullWidth loading · clickableWhenDisabled disabledMessage · ariaLabel ariaPressed ariaCurrent · @btn-click @disabled-click
 
-[在範例網站看全部 19 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.3.0/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 19 個範例](https://mendesky.github.io/mendesky-ds-vue/v0.4.0/components/?path=/docs/button--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -189,7 +189,7 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 | `description` | `string` | `''` | 雙行模式：名稱下方的說明文字。有值時 height:auto、文字靠左，適合 action-menu 列表項目 |
 | `shortcut` | `string` | `''` | 鍵盤快速鍵提示（e.g. "⌘N"），顯示在按鈕右側。主要用於 action-menu 選項，參考 Fluent UI secondaryContent 模式。只顯示提示，不綁定快速鍵行為。 |
 | `clickableWhenDisabled` | `boolean` | `false` | true 時改用 aria-disabled 取代原生 disabled，讓點擊事件仍可穿透。適用於「需顯示 disabled 原因」的主動作按鈕。 |
-| `disabledMessage` | `string \| string[]` | `[]` | clickableWhenDisabled=true 且 disabled=true 時，點擊按鈕上方顯示的 tooltip 訊息。單條傳 string，多條傳 string[]（以 bullet list 呈現）。 |
+| `disabledMessage` | `string \| string[]` | `[]` | clickableWhenDisabled=true 且 disabled=true 時，點擊按鈕上方顯示的 tooltip 訊息。單條傳 string，多條傳 string[]（以 bullet list 呈現）。報讀軟體不用點，移到按鈕就念出來（aria-describedby）。 |
 | `ariaLabel` | `string` | `''` | 報讀軟體念的名稱，套在內層 button 的 aria-label。只有圖示、沒有文字時必填；沒填時開發模式會在 console 警告。寫成 aria-label 屬性也會被當成這個 prop，落在內層 button。 |
 | `ariaPressed` | `boolean \| null` | `null` | 切換鈕的按下／未按下狀態，套在內層 button 的 aria-pressed。null 表示不是切換鈕，不輸出。 |
 | `ariaCurrent` | `ButtonAriaCurrent \| null` | `null` | 清單或導覽中的「目前這一項」，套在內層 button 的 aria-current。值為 'page' \| 'step' \| 'location' \| 'date' \| 'time' \| 'true' \| 'false'；null 不輸出。 |
@@ -246,7 +246,7 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 - **報讀軟體**：設了 `ariaHaspopup`，報讀軟體會念出按下這顆按鈕會打開選單；`ariaExpanded` 則念出選單現在是開著還是關著。
 - **報讀軟體**：載入中沒給 `loadingText` 時，按鈕名稱跟載入前一樣：按鈕裡的字看不見，報讀軟體照念。給了 `loadingText`，名稱就換成它。
 - **報讀軟體**：名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled`、沒設 `disabledReason` 時不填字。
-- **報讀軟體**：停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，報讀軟體不會念。
+- **報讀軟體**：停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，Angular 版不會念；Vue 試做版 v0.4.0 移到按鈕上就會念出原因，不用先按。
 - **報讀軟體**：停用並說明原因的按鈕，報讀軟體念完名稱與「停用」，接著念出原因。
 - **動態**：載入轉圈跟 [Spinner](spinner.md) 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。
 - **觸控**：每個尺寸都比手機建議的觸控範圍小。iOS 建議 44 點、Android 建議 48 dp，按鈕最高的 L 也只有 40 px。
@@ -260,6 +260,7 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 
 ## 注意事項
 
+- Vue 試做版 v0.4.0 跟這份規格不同的地方：outlined、tonal 還沒有危險色，配 `color="danger"` 時沒有底色、框線和文字色；filled、ghost 的危險色還是舊的淺紅（filled 平常是 #ff7373）。沒有 `disabledReason`、`loadingLabel`。載入中是原生停用，焦點會掉到頁面，沒給 `loadingText` 時也沒有名稱。
 - 自己在按鈕裡放圖示時，顏色寫 `color: currentColor`，別寫死，這樣圖示才會跟著按鈕的文字變色。尺寸照按鈕大小挑：XXS、XS、S 用 `size="12"`，M 用 `size="16"`，L 用 `size="24"`，跟按鈕內建的左右圖示一樣。
 - **注意**：改完記得把滑鼠移上去看一眼，圖示應該跟文字一起變色，不能停在原本的灰色。如果圖示上寫死了 `style="color:#686868"`，滑過就不會變，改成 `color: currentColor` 或 `color: inherit` 就好。
 
