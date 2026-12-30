@@ -924,12 +924,14 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--option\\/danger-hover',
         value: 'var(--color\\/red\\/90, #a53b3b)',
-        desc: '危險選項（刪除、封存這類）滑過、用鍵盤移到時的底色（Red 90）。配白字 6.39:1',
+        dark: '#c94848',
+        desc: '危險選項（刪除、封存這類）滑過、用鍵盤移到時的底色（Red 90）。配白字 6.39:1。深色亮一階，對選單面板 3.14:1，看得出移到哪一列；配白字 4.66:1',
       },
       {
         name: '--option\\/danger-pressed',
         value: 'var(--color\\/red\\/100, #812e2e)',
-        desc: '危險選項按下時的底色（Red 100）。配白字 8.88:1',
+        dark: '#a53b3b',
+        desc: '危險選項按下時的底色（Red 100）。配白字 8.88:1。深色配白字 6.39:1',
       },
       {
         name: '--option\\/text-on-fill',
