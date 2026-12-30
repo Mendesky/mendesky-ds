@@ -23,7 +23,7 @@ export const statusDotSpec = {
         },
     ],
     anatomy: [
-        { name: '點', description: '寬高 10、12 或 16 px，用 `size` 設定。' },
+        { name: '點', description: '用 `size` 設定寬高，選項跟 #icon 一樣：12、16、24、32、36、48 px。預設 12 px，適合放在表格和內文旁邊。跟圖示並排時，兩個用同一個 `size`。' },
         { name: '文字', description: '`label` 的內容。設了 `showLabel` 才顯示在點的右邊，字級和顏色跟著周圍的文字。' },
     ],
     a11y: {
