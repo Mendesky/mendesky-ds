@@ -57,7 +57,9 @@ const PAIRS = [
   ['label/warning', 'label/secondary', 4.5], ['label/outline-green', 'label/secondary', 4.5],
   ['option/text-on-selected', 'option/selected', 4.5], ['option/selected', 'surface/panel', 3], ['option/selected', 'option/hover', 3],
   ['option/hover', 'surface/panel', 3], ['option/selected-hover-ring', 'option/selected', 3],
-  ...['surface/page', 'surface/card', 'surface/panel', 'input/background'].flatMap((s) => [['border/control', s, 3], ['focus-ring-color', s, 3]]),
+  ...['surface/page', 'surface/card', 'surface/panel', 'input/background'].flatMap((s) => [['border/control', s, 3], ['border/control-strong', s, 3], ['focus-ring-color', s, 3]]),
+  ...['surface/page', 'surface/card', 'surface/panel', 'surface/subtle', 'surface/strong'].map((s) => ['button/text', s, 4.5]),
+  ['button/text-danger', 'surface/subtle', 4.5],
   ...['icon/body', 'icon/body-darkest', 'icon/warning'].map((i) => [i, 'surface/card', 3]),
   ...STATUS.flatMap((k) => ['surface/page', 'surface/card', 'surface/selected'].map((s) => [`status/${k}`, s, 3])),
   ['text/on-fill', 'status/done', 3], ['text/on-fill', 'status/fail', 3],
@@ -76,7 +78,6 @@ const KNOWN_FAILS = [
   ['option/danger-hover', 'surface/panel', 3, '選單那一批：危險選項滑過的紅底，在深色選單上看不清楚移到哪一列'],
   ['option/danger-pressed', 'surface/panel', 3, '選單那一批：危險選項按下的底'],
   ['option/pressed', 'surface/panel', 3, '選單那一批：選項按下的底'],
-  ['label/secondary', 'badge/unread', 4.5, '徽章那一批：未讀數字拿 --label/secondary 當白字，要改用 --text/on-fill'],
 ];
 /** 不要求對比的 token，附理由 */
 const EXEMPT = {
