@@ -7,6 +7,7 @@ import { buttonSpec } from './button.js';
 import { buttonGroupSpec } from './button-group.js';
 import { carouselDotSpec } from './carousel-dot.js';
 import { cellBtnSpec } from './cell-btn.js';
+import { channelIconSpec } from './channel-icon.js';
 import { checkChipSpec } from './check-chip.js';
 import { checkChipGroupSpec } from './check-chip-group.js';
 import { checkboxSpec } from './checkbox.js';
@@ -79,6 +80,7 @@ export const COMPONENT_SPECS = [
     buttonGroupSpec,
     carouselDotSpec,
     cellBtnSpec,
+    channelIconSpec,
     checkChipSpec,
     checkChipGroupSpec,
     checkboxSpec,

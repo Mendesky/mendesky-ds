@@ -149,7 +149,7 @@ describe('ICON_REGISTRY — 2px 線條', () => {
 describe('ICON_REGISTRY — 大小、置中、線寬', () => {
   // 完全不檢查：品牌色 logo、元件專用（核取方塊、單選）、刻意不置中（排序箭頭、紅點鈴鐺）、刻意加粗（粗體符號）
   const EXEMPT = new Set([
-    'M365Color', 'M365', 'Line',
+    'M365Color', 'M365',
     'CheckBox', 'CheckedBox', 'CheckBoxOn', 'CheckBoxMixed', 'Round-Circle', 'Round-Circle-Selected',
     'Sort-Asc', 'Sort-Desc', 'Alerts', 'Bold',
   ]);
@@ -159,8 +159,8 @@ describe('ICON_REGISTRY — 大小、置中、線寬', () => {
     'Plus', 'Minus', 'Cross', 'No-X-Cancel', 'More', 'DragDrop', 'Sort', 'Done-OK',
     'Italic', 'Underline', 'Strikethrough', 'Heading', 'TextColor', 'BulletList', 'OrderedList', 'TableCells',
   ]);
-  // 本來就是實心點或實心三角形的符號，不檢查線寬
-  const SOLID = new Set(['Sort', 'More']);
+  // 本來就是實心的圖形，不檢查線寬
+  const SOLID = new Set(['Sort', 'More', 'Line']);
 
   const S = 480; // 畫成 20 倍（倍數小，線寬會估得偏高）
   const K = S / 24;
