@@ -12,12 +12,57 @@
 
 ### 可以這樣做
 
-- 跨平台的組合鍵寫 Mod。Mac 顯示 ⌘，其他顯示 Ctrl。（範例代號：platforms）
-- 鍵帽旁邊寫出按了會怎樣。（範例代號：with-text）
+- 跨平台的組合鍵寫 Mod。Mac 顯示 ⌘，其他顯示 Ctrl。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=keycap--platforms&viewMode=story)）
+- 鍵帽旁邊寫出按了會怎樣。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=keycap--with-text&viewMode=story)）
 
 ### 不要這樣做
 
 - 在觸控裝置上顯示按鍵提示。手機和平板多半沒有鍵盤，外層要把整段提示藏起來。
+
+## 用法
+
+### Angular（v0.27.0）
+
+`app-keycap`
+
+keys（必填）: string | string[] · platform: auto|mac|other
+
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/keycap--%E8%AA%AA%E6%98%8E)
+
+#### 屬性
+
+| 名稱 | 型別 | 預設 | 說明 |
+| --- | --- | --- | --- |
+| `keys` | `string \| readonly string[]` |  | 一個鍵或一組要一起按的鍵，必填。字串用「+」分開（Mod+K），也看得懂 ⌘⇧P；結尾的「+」是「+」鍵（Mod++） |
+| `platform` | `'auto' \| 'mac' \| 'other'` | `'auto'` | 照哪一種鍵盤顯示。auto 看使用者的作業系統；mac、other 給範例和說明文件固定用 |
+
+#### 程式碼範例
+
+**依作業系統換鍵名：Mac 是 ⌘ K，其他是 Ctrl K**
+
+```html
+<app-keycap keys="Mod+K"></app-keycap>
+```
+
+**按鍵加說明**
+
+```html
+<span class="hint"><app-keycap keys="Enter"></app-keycap> 開啟</span>
+```
+
+**用陣列**
+
+```html
+<app-keycap [keys]="['Shift', '?']"></app-keycap>
+```
+
+#### Angular 注意事項
+
+- 只要換鍵名、不要框時，用 `keyFace(key)` 取畫面上的字、`keyName(key)` 取報讀的名稱，兩個都從 @mendesky/ds-angular 匯出。
+- 元件只顯示按鍵，不綁快速鍵。
+- Enter 畫成 ↵，其他鍵的對照見規格。沒列在對照表裡的鍵照原樣顯示和念，所以不要自己放沒列到的符號。
+- **注意**：觸控裝置上元件照樣會顯示。外層要把整段提示一起藏起來：`@media (hover: none) and (pointer: coarse) { .hint { display: none; } }`。
+- app-button 的 `shortcut` 和快速鍵說明視窗不會換鍵名，寫 Mod 會直接顯示「Mod」。要換的話先用 `keyFace` 換好再傳進去。
 
 ## 無障礙
 

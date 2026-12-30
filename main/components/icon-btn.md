@@ -32,13 +32,13 @@
 
 ## 用法
 
-### Angular（v0.26.5）
+### Angular（v0.27.0）
 
 `app-icon-btn`
 
-size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|Modal|SectionBtn|Drag|Block|Block-Transparent|PrimaryFilled · [active] [toggle] [disabled] [loading] loadingSize loadingLabel tooltip tooltipPos · ariaLabel · ariaHaspopup [ariaExpanded] · (btnClick)
+size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|Modal|SectionBtn|Drag|Block|Block-Transparent|PrimaryFilled · [active] [toggle] [disabled] [loading] loadingSize loadingLabel tooltip tooltipPos · ariaLabel · ariaHaspopup [ariaExpanded] · [tabIndex] · (btnClick)
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/icon-btn--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -58,6 +58,7 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 | `tooltip` | `string` | `''` | tooltip 文字。這個或 shortcutHint 有值才顯示（只設 shortcutHint 時只顯示它）。滑鼠停在按鈕上 0.3 秒後出現；停用時滑過也會出現。用鍵盤（Tab）移到按鈕上也會出現，焦點離開才收起，滑鼠經過再移開不收（2026-12-28 起）。按下按鈕（點擊、Enter、空白鍵）就收起，焦點留著，要移開再回來才會再出現：打開的浮層沒把焦點搬進去時，提示才不會浮在上面、吃掉關浮層的 Esc。按下後焦點還在、字又變了（換成「產生 PDF 中…」「已複製」），照焦點顯示新的字。切到別的視窗再切回來，切走前看得到才再出現。用滑鼠點了按鈕、或焦點被程式移過來（例如選單用滑鼠點選項關掉後）不會因為焦點出現；用 Esc、Enter 關掉選單、焦點回到按鈕時會出現。用鍵盤叫出的提示看得到時，按 Esc 只收起提示，焦點留在按鈕上，外層的對話框不跟著關，再按一次才往外傳；滑過出現的不攔，Esc 收起提示、同時傳給外層（用滑鼠點開浮層後焦點留在按鈕上，第一次 Esc 照常關浮層）；寫在 app-action-menu 的內容裡（同一個範本裡，包在 div、@for 裡也算；例如色票）時例外，Esc 照選單直接關。同時只有一個提示：鍵盤叫出的開著時滑過別顆，前一個收起。停用的按鈕 Tab 停不到；載入中的停得到，也會出現。觸控裝置（手機、平板；平板接了鍵盤、觸控板也算）不顯示提示 |
 | `tooltipPos` | `'Down' \| 'Top' \| 'Left' \| 'Right'` | `'Down'` | tooltip 箭頭方向（Down = tooltip 在上方，Top = 在下方） |
 | `shortcutHint` | `string` | `''` | 鍵盤快速鍵提示（e.g. "⌘N"），有值時自動 append 到 tooltip，顯示為「tooltip（shortcutHint）」。 |
+| `tabIndex` | `number \| null` | `null` | 內層按鈕的 tabindex。放進表格或工具列這類「整組只停一次 Tab」的地方時設 -1，由外層管理焦點；null＝不輸出，照一般按鈕停得到。寫 [tabIndex]="-1"，不要寫成小寫的 tabindex（那會落在外層元素上） |
 | `(btnClick)` | `EventEmitter<void>` |  | 點擊事件（disabled 或 loading 時不觸發） |
 
 #### 程式碼範例
@@ -125,3 +126,4 @@ size: 12|16-|16|24|32|36|48 · propClass: Normal|Warning|CardBtn|CardBtnPdSmall|
 - 拿來打開選單時（例如 More），跟 [Button](button.md) 一樣設 `ariaHaspopup` 和 `ariaExpanded`，報讀軟體才知道它會打開選單、選單現在開著沒有。這兩個屬性落在裡面那顆按鈕上，Safari 關閉選單後也是靠這兩個屬性一起認出觸發鈕，少一個就認不出來。細節見 [Action Menu](action-menu.md) 的無障礙說明。
 - 按下去要等結果時（例如等後端產生 PDF），打開 `loading`，不要自己把轉圈放進按鈕。載入中時 [Spinner](spinner.md) 取代圖示，大小跟著 `size`：12 用 12 px；16- 與 16 用 16 px；24 與 32 用 24 px；36 與 48 用 36 px。放進按鈕的圖示比這個小時，用 `loadingSize` 指定轉圈大小，轉圈才不會比原本的圖示大。
 - 頁面上主要的新增入口（例如頁首的新增鈕）用實心主色：propClass 設為 PrimaryFilled，深藍底配白色圖示、圓角方形，size 搭配 12（圖示 12 px，按鈕 24×24）。顏色跟 [Button](button.md) 的主要按鈕（filled primary）一樣：平常 #1a6489（6.51:1），滑過變淺成 #287ea9（4.52:1），按下變深成 #0f4a67（9.56:1）。沒有元件可用的地方（例如空狀態裡的 [+]）用全域 class `.app-action-cta-btn`，外觀相同。它只有圖示，一律要設 `ariaLabel`，用滑過時提示的同一句話，報讀軟體才念得出這顆按鈕要做什麼。
+- 放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。

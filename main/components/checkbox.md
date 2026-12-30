@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.26.5）
+### Angular（v0.27.0）
 
 `app-checkbox`
 
-[checked] [indeterminate] · size: s|m|l · label · ariaLabel · [disabled] · (checkedChange) · CVA（ngModel）
+[checked] [indeterminate] · size: s|m|l · label · ariaLabel · [disabled] · [tabIndex] · (checkedChange) · CVA（ngModel）
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/checkbox--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -24,6 +24,7 @@
 | `label` | `string` | `''` | 框右邊的文字；點文字也算點勾選框。可省略 |
 | `ariaLabel` | `string` | `''` | 沒有 label 時一定要給，讀螢幕軟體才唸得出這是什麼（例：「使用者管理 整組檢視」） |
 | `disabled` | `boolean` | `false` | 停用。與 ngModel 一起用時也能直接從 template 停用 |
+| `tabIndex` | `number \| null` | `null` | 內層按鈕的 tabindex。放進表格或工具列這類「整組只停一次 Tab」的地方時設 -1，由外層管理焦點；null＝不輸出，照一般按鈕停得到。寫 [tabIndex]="-1"，不要寫成小寫的 tabindex（那會落在外層元素上） |
 | `(checkedChange)` | `EventEmitter<boolean>` |  | 使用者點擊後的新值。沒有 → true、全有 → false、部分 → true |
 
 #### 程式碼範例
@@ -90,3 +91,4 @@ checked indeterminate · size: s|m|l · label · ariaLabel · disabled · @check
 - 點擊後元件會先自己清掉 indeterminate，之後以呼叫端傳入的值為準。
 - 顏色：沒有＝text/body；全有、部分＝Color/Green/80。不用 Color/Green/70（#74ae3e），因為白色勾放在上面只有 2.67:1，達不到 WCAG 1.4.11 的 3:1。
 - 圖示與 [Check Chip](check-chip.md) 共用同一組 registry：CheckBox／CheckBoxOn／CheckBoxMixed。
+- 放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。

@@ -24,10 +24,10 @@
 
 ### 可以這樣做
 
-- 數字欄用靠右，並讓下方的數字也靠右，位數才對得齊。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/iframe.html?id=sort-header--align-end&viewMode=story)）
-- 下方內容置中的欄（例如狀態標籤），表頭也用置中。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/iframe.html?id=sort-header--align-center&viewMode=story)）
-- 數量、金額、日期這類欄位，第一次點就從「多到少／新到舊」開始，把 nextSort 的預設方向設成降冪。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/iframe.html?id=sort-header--header-row&viewMode=story)）
-- 列表有表格結構時，把它放在 role="row" 的表頭列裡，報讀軟體才會把它當成欄標頭。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/iframe.html?id=sort-header--in-table-row&viewMode=story)）
+- 數字欄用靠右，並讓下方的數字也靠右，位數才對得齊。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=sort-header--align-end&viewMode=story)）
+- 下方內容置中的欄（例如狀態標籤），表頭也用置中。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=sort-header--align-center&viewMode=story)）
+- 數量、金額、日期這類欄位，第一次點就從「多到少／新到舊」開始，把 nextSort 的預設方向設成降冪。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=sort-header--header-row&viewMode=story)）
+- 列表有表格結構時，把它放在 role="row" 的表頭列裡，報讀軟體才會把它當成欄標頭。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=sort-header--in-table-row&viewMode=story)）
 
 ### 不要這樣做
 
@@ -37,13 +37,13 @@
 
 ## 用法
 
-### Angular（v0.26.5）
+### Angular（v0.27.0）
 
 `app-sort-header`
 
-label · key · [sort]: SortState | null · align: start|center|end · leftIcon · (sortChange)
+label · key · [sort]: SortState | null · align: start|center|end · leftIcon · [tabIndex] · (sortChange)
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/sort-header--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/sort-header--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -54,6 +54,7 @@ label · key · [sort]: SortState | null · align: start|center|end · leftIcon 
 | `sort` | `SortState \| null` | `null` | 列表目前的排序狀態 { key, dir }；null 表示沒有排序 |
 | `align` | `'start' \| 'center' \| 'end'` | `'start'` | 文字靠左（預設）、置中或靠右（數字欄）。靠左、靠右時按鈕往外拉 6px，跟下方內容的邊緣對齊；置中時欄名固定在這一格的正中間（排序圖示出現在欄名右邊，不會把欄名往左推），按鈕左右各往外凸 16px，欄寬只要放得下欄名加左右各 6px |
 | `leftIcon` | `string` | `''` | 欄名前面的圖示名稱（app-icon 的 name）。12px、跟著文字色、報讀軟體不念。空字串＝不放 |
+| `tabIndex` | `number \| null` | `null` | 內層按鈕的 tabindex。放進表格或工具列這類「整組只停一次 Tab」的地方時設 -1，由外層管理焦點；null＝不輸出，照一般按鈕停得到。寫 [tabIndex]="-1"，不要寫成小寫的 tabindex（那會落在外層元素上） |
 | `(sortChange)` | `EventEmitter<string>` |  | 點擊時發出 key |
 
 #### 程式碼範例
@@ -128,3 +129,4 @@ onSort(key: string) { this.sort.set(nextSort(this.sort(), key)); }
 - 靠左時按鈕往左多出 6px，欄名的左緣跟下方內容切齊；靠右時往右多出 6px，排序圖示的右緣跟下方內容切齊。滑過時的底色因此會比內容的邊緣多出 6px。置中時不往外多出。欄名很長、放不下時，按鈕最多比這一格寬 6px（就是往外多出的那一側），另一側切齊這一格，再長就用刪節號。
 - `leftIcon` 在欄名前面放一個圖示，用來標示這一欄的類別。它一直顯示，不代表排序方向。
 - 列表有沒有表格結構，報讀的做法不同，見無障礙。元件只在出現的那一刻看外層有沒有標成表格列（任何一層外層元素帶 role="row"），之後不會再判斷。原生的 `<tr>` 不算。
+- 放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。

@@ -31,13 +31,13 @@
 
 ## 用法
 
-### Angular（v0.26.5）
+### Angular（v0.27.0）
 
 `app-spinner`
 
 size: 12|16|24|36 · label · [decorative]
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.26.5/components/?path=/docs/spinner--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/spinner--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

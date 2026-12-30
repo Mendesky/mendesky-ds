@@ -13,12 +13,49 @@
 
 ### 可以這樣做
 
-- 在表格附近放一份圖例，讓使用者對得到每種形狀的意思。（範例代號：legend）
+- 在表格附近放一份圖例，讓使用者對得到每種形狀的意思。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=status-dot--legend&viewMode=story)）
 
 ### 不要這樣做
 
 - 用它表示分頁或選單裡的未讀。未讀用 [Badge](badge.md)。
 - 旁邊另外寫一段跟 `label` 一樣的文字。報讀軟體會念兩次，改成打開 `showLabel`。
+
+## 用法
+
+### Angular（v0.27.0）
+
+`app-status-dot`
+
+status: done|part|empty|warn|fail|na · label（必填）· size: 12|16|24|32|36|48 · [showLabel]
+
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/status-dot--%E8%AA%AA%E6%98%8E)
+
+#### 屬性
+
+| 名稱 | 型別 | 預設 | 說明 |
+| --- | --- | --- | --- |
+| `status` | `'done' \| 'part' \| 'empty' \| 'warn' \| 'fail' \| 'na'` | `'empty'` | 狀態，決定形狀和顏色：完成、部分完成、未完成、需注意、失敗、不適用 |
+| `label` | `string` |  | 狀態的文字，必填。沒顯示在畫面上時報讀軟體照念 |
+| `size` | `'12' \| '16' \| '24' \| '32' \| '36' \| '48'` | `'12'` | 寬高（px），選項跟 app-icon 一樣，但預設是 12，不是 24 |
+| `showLabel` | `boolean` | `false` | 在點的右邊顯示 label。文字的字級和顏色跟著外層 |
+
+#### 程式碼範例
+
+**表格格子裡只放點（報讀軟體念 label）**
+
+```html
+<app-status-dot status="done" label="已完成"></app-status-dot>
+```
+
+**圖例：點加文字**
+
+```html
+<app-status-dot status="part" label="部分完成" [showLabel]="true"></app-status-dot>
+```
+
+#### Angular 注意事項
+
+- 旁邊已經有同樣的文字時，把那段文字交給 label 並設 [showLabel]="true"，不要兩邊各寫一次，報讀軟體會念兩遍。
 
 ## 無障礙
 
