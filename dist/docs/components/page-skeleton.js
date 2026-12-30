@@ -2,7 +2,7 @@ export const pageSkeletonSpec = {
     id: 'page-skeleton',
     name: 'Page Skeleton',
     group: '展示元件',
-    when: '頁面或頁面裡的一大塊還在載入時的佔位符。用 `variant` 選跟載入完的畫面同一種版型。表格用 #data-table 時不用另外放，把它的 `state` 設成 loading 就會留著表頭、內容換成骨架。只有一小塊在等、或使用者按了按鈕在等結果時，用 #spinner。',
+    when: '頁面或頁面裡的一大塊還在載入時的佔位符。用 `variant` 選跟載入完的畫面同一種版型。表格用 #data-table 時不用另外放，把它的 `state` 設成 loading 就會留著表頭、內容換成骨架。不管整頁還是一小段說明，已經知道版面長什麼樣就用骨架。使用者按了按鈕在等結果、又不知道要等多久時，用 #spinner。',
     notes: [
         {
             type: 'info',
