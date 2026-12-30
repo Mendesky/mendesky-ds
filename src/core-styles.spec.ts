@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
+/// <reference types="@vitest/browser/providers/playwright" />
 // 全域樣式 styles/core.scss 的「減少動態」規則。
 // 用 Vite 實際編譯 core.scss，再交給瀏覽器解析，斷言的是瀏覽器讀到的規則，不是原始碼字串。
+import { cdp } from '@vitest/browser/context';
 import coreCss from '../styles/core.scss?inline';
 
 function parseCore(): CSSStyleSheet {
@@ -88,9 +90,18 @@ describe('core.scss：深色模式的開關', () => {
     expect(getComputedStyle(document.body).backgroundColor).toBe('rgb(238, 241, 245)');
   });
 
-  it('auto 跟著電腦設定', () => {
-    root.dataset['theme'] = 'auto';
-    const osDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    expect(read('--text/body')).toBe(osDark ? '#b3bac5' : '#686868');
+  it('auto 跟著電腦設定；不寫 data-theme 時，電腦是深色也維持淺色', async () => {
+    const os = (value: string) => cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] });
+    try {
+      root.dataset['theme'] = 'auto';
+      await os('light');
+      expect(read('--text/body')).toBe('#686868');
+      await os('dark');
+      expect(read('--text/body')).toBe('#b3bac5');
+      root.removeAttribute('data-theme');
+      expect(read('--text/body')).toBe('#686868');
+    } finally {
+      await os('');
+    }
   });
 });

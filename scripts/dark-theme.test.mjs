@@ -33,7 +33,7 @@ const contrast = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-const SURFACES = ['surface/page', 'surface/card', 'surface/panel', 'surface/subtle'];
+const SURFACES = ['surface/page', 'surface/card', 'surface/panel', 'surface/subtle', 'surface/strong'];
 const TEXTS = ['text/title', 'text/secondary', 'text/headings', 'text/body', 'text/body-light', 'text/link', 'text/error', 'text/success', 'text/warning'];
 const WHITE_TEXT_FILLS = [
   'button/primary', 'button/action-hover', 'button/primary-pressed', 'button/action-fill', 'button/success', 'button/success-dark-hover', 'button/success-darker-actived',
@@ -50,6 +50,9 @@ const PAIRS = [
   ['text/body', 'input/background', 4.5], ['input/prompt', 'input/background', 4.5], ['border/error', 'input/background', 4.5],
   ['text/body', 'tooltip/background', 4.5],
   ...WHITE_TEXT_FILLS.map((f) => ['text/on-fill', f, 4.5]),
+  ...['option/hover', 'option/pressed', 'option/danger-hover', 'option/danger-pressed'].map((o) => ['option/text-on-fill', o, 4.5]),
+  ['text/body-lightest', 'button/primary', 4.5], ['icon/white', 'button/primary', 3],
+  ...['button/action', 'button/action-light', 'button/success-light', 'border/secondary'].flatMap((f) => ['surface/page', 'surface/card'].map((s) => [f, s, 3])),
   ...['label/secondary', 'label/secondary-dark', 'label/grey-16', 'label/grey-25'].map((l) => ['label/text', l, 4.5]),
   ['label/warning', 'label/secondary', 4.5], ['label/outline-green', 'label/secondary', 4.5],
   ['option/text-on-selected', 'option/selected', 4.5], ['option/selected', 'surface/panel', 3], ['option/selected', 'option/hover', 3],
@@ -59,7 +62,8 @@ const PAIRS = [
   ...STATUS.flatMap((k) => ['surface/page', 'surface/card', 'surface/selected'].map((s) => [`status/${k}`, s, 3])),
   ['text/on-fill', 'status/done', 3], ['text/on-fill', 'status/fail', 3],
   ['button/neutral-lighter', 'surface/card', 3], ['text/on-fill', 'button/neutral-lighter', 3], ['button/success', 'surface/card', 3],
-  ['color-text-primary', 'color-bg', 4.5], ['color-text-primary', 'color-card-bg', 4.5], ['color-text-secondary', 'color-card-bg', 4.5], ['color-text-muted', 'color-card-bg', 4.5],
+  ...['primary', 'secondary', 'muted'].flatMap((t) => ['color-bg', 'color-sidebar-bg'].map((s) => [`color-text-${t}`, s, 4.5])),
+  ['color-text-primary', 'color-card-bg', 4.5], ['color-text-secondary', 'color-card-bg', 4.5], ['color-text-muted', 'color-card-bg', 4.5],
 ];
 
 test('深色值的每一組前景與底都過門檻（文字 4.5、圖形與框線 3）', () => {
@@ -67,7 +71,25 @@ test('深色值的每一組前景與底都過門檻（文字 4.5、圖形與框�
   assert.deepEqual(bad.map((x) => `${x.f} 配 ${x.b}：${x.r.toFixed(2)}，要 ${x.min}`), []);
 });
 
-/** 深淺同值：實心底配白字、主色藍，在深底上照樣過門檻 */
+/** 已知還沒過的組合：[前景, 底, 門檻, 什麼時候處理]。過了就要從這裡拿掉，移到 PAIRS */
+const KNOWN_FAILS = [
+  ['option/danger-hover', 'surface/panel', 3, '選單那一批：危險選項滑過的紅底，在深色選單上看不清楚移到哪一列'],
+  ['option/danger-pressed', 'surface/panel', 3, '選單那一批：危險選項按下的底'],
+  ['option/pressed', 'surface/panel', 3, '選單那一批：選項按下的底'],
+  ['label/secondary', 'badge/unread', 4.5, '徽章那一批：未讀數字拿 --label/secondary 當白字，要改用 --text/on-fill'],
+];
+/** 不要求對比的 token，附理由 */
+const EXEMPT = {
+  停用狀態: ['text/disabled', 'button/disabled-bg', 'button/disabled-text', 'input/disabled'],
+  '裝飾的線與底，不靠它辨識': ['border/primary', 'border/primary-dark', 'border/primary-darker', 'border/white', 'color-border', 'color-border-light', 'color-progress-bg'],
+};
+
+test('已知還沒過的組合真的還沒過；過了就移到 PAIRS', () => {
+  const passed = KNOWN_FAILS.filter(([f, b, min]) => contrast(color(`--${f}`, 'dark'), color(`--${b}`, 'dark')) >= min);
+  assert.deepEqual(passed.map(([f, b]) => `${f} 配 ${b}`), []);
+});
+
+/** 深淺同值：實心底配白字、主色藍 */
 const SAME = [
   'text/body-lightest', 'text/on-fill', 'border/secondary', 'button/action', 'button/action-hover', 'button/action-light', 'button/primary', 'button/primary-pressed',
   'button/success', 'button/success-light', 'button/success-dark-hover', 'button/success-darker-actived', 'button/warning', 'button/error',
@@ -87,6 +109,20 @@ test('每個用途色都交代了深色：有深色值、深淺同值、或列�
   const purpose = [...light].filter(isPurpose).map(([n]) => n);
   assert.deepEqual(purpose.filter((n) => !dark.has(n) && !known.has(n)), [], '新的用途色要加深色值，或列進 SAME／PENDING');
   assert.deepEqual([...known].filter((n) => dark.has(n) || !light.has(n)), [], '已經有深色值或已刪除的，要從 SAME／PENDING 拿掉');
+});
+
+test('每個深色值與深淺同值的 token 都有算對比，或列為例外', () => {
+  const paired = new Set([...PAIRS, ...KNOWN_FAILS].flatMap(([f, b]) => [f, b]));
+  const exempt = Object.values(EXEMPT).flat();
+  const names = [...[...dark.keys()].map((n) => n.slice(2)), ...SAME];
+  assert.deepEqual(names.filter((n) => !paired.has(n) && !exempt.includes(n)), [], '加進 PAIRS，或列進 EXEMPT 並寫理由');
+  assert.deepEqual(exempt.filter((n) => paired.has(n) || !names.includes(n)), [], 'EXEMPT 有多的');
+});
+
+test('說明的 darkPending 跟 PENDING 相同', () => {
+  const src = readFileSync(path.join(root, 'src/docs/foundations/tokens.ts'), 'utf8');
+  const marked = [...src.matchAll(/name: '--([^']+)',(?:(?!name:)[\s\S])*?darkPending: true/g)].map((m) => m[1].replaceAll('\\', ''));
+  assert.deepEqual(marked.sort(), [...PENDING].sort());
 });
 
 test('深色只改用途色，不改色票；每個深色值在淺色都有同名的 token，而且值不同', () => {

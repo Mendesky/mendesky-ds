@@ -384,7 +384,9 @@
   --option\/text-on-fill: var(--text\/body-lightest, #ffffff);
 
   /* ── 用途色（2026-12-30 為深色模式加的） ──
-     元件寫死的顏色、直接用色票的地方，之後分批改用這些名字。淺色值就是元件現在的顏色，所以加上它們畫面不變。 */
+     元件寫死的顏色、直接用色票的地方，之後分批改用這些名字。淺色值取自元件現在的顏色，加上它們畫面不變。
+     例外：--text/warning 目前沒有元件在用（取 Gold 90），改用前先對過元件原本的提醒字顏色。
+     --input/disabled 這個名字元件早就在引用，所以改它的值，停用的輸入框會馬上跟著變。 */
   --surface\/page: #eef1f5;
   --surface\/card: #ffffff;
   --surface\/panel: #f1f3f5;

@@ -249,13 +249,14 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--border\\/teal',
         value: '#098da7',
+        darkPending: true,
         desc: '藍綠邊框',
       },
       {
         name: '--border\\/white',
         value: '#ffffff',
         dark: '#323a45',
-        desc: '純白邊框（毛玻璃浮層，如 action-menu）',
+        desc: '純白邊框（毛玻璃浮層，如 action-menu）。深色時會變深，實心色底上的白框用 --text/on-fill',
       },
       {
         name: '--border\\/error',
@@ -303,11 +304,13 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--button\\/normal',
         value: '#f1f3f5',
+        darkPending: true,
         desc: '一般按鈕',
       },
       {
         name: '--button\\/white',
         value: '#ffffff',
+        darkPending: true,
         desc: '白色按鈕',
       },
       {
@@ -328,11 +331,13 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--button\\/neutral',
         value: '#939393',
+        darkPending: true,
         desc: '中性色',
       },
       {
         name: '--button\\/neutral-lightest',
         value: '#e7e7e7',
+        darkPending: true,
         desc: '中性最淺',
       },
       {
@@ -362,6 +367,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--button\\/black',
         value: '#333333',
+        darkPending: true,
         desc: '黑色按鈕',
       },
       {
@@ -404,7 +410,7 @@ export const DS_TOKENS: TokenGroup[] = [
         name: '--label\\/secondary',
         value: '#ffffff',
         dark: '#1a1f26',
-        desc: '白色標籤',
+        desc: '白色標籤的底。深色時會變深，不要當白字用；實心色底上的白字用 --text/on-fill',
       },
       {
         name: '--label\\/secondary-dark',
@@ -486,26 +492,31 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--label\\/kanban-draft',
         value: '#d3d3d3',
+        darkPending: true,
         desc: '看板 draft 欄的圓點色（Color/Grey/30）',
       },
       {
         name: '--label\\/kanban-opened',
         value: '#bac6fd',
+        darkPending: true,
         desc: '看板 opened 欄的圓點色（CornflowerBlue/30）',
       },
       {
         name: '--label\\/kanban-dealclosed',
         value: '#8293da',
+        darkPending: true,
         desc: '看板 dealclosed 欄的圓點色（CornflowerBlue/50）',
       },
       {
         name: '--label\\/kanban-archiving',
         value: '#5866a0',
+        darkPending: true,
         desc: '看板 archiving 欄的圓點色（CornflowerBlue/70）',
       },
       {
         name: '--label\\/kanban-archived',
         value: '#333d66',
+        darkPending: true,
         desc: '看板 archived 欄的圓點色（CornflowerBlue/90）',
       },
     ],
@@ -581,6 +592,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--bg\\/white',
         value: '#ffffff',
+        darkPending: true,
         desc: '白色背景',
       },
       {
@@ -598,21 +610,25 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--glow\\/sidebar-primary',
         value: 'rgba(199, 236, 255, 0.5)',
+        darkPending: true,
         desc: 'Sidebar 主光暈',
       },
       {
         name: '--glow\\/sidebar-secondary',
         value: 'rgba(199, 236, 255, 0.35)',
+        darkPending: true,
         desc: 'Sidebar 副光暈',
       },
       {
         name: '--glow\\/content-primary',
         value: 'rgba(199, 236, 255, 0.4)',
+        darkPending: true,
         desc: '內容區主光暈',
       },
       {
         name: '--glow\\/content-secondary',
         value: 'rgba(178, 225, 255, 0.3)',
+        darkPending: true,
         desc: '內容區副光暈',
       },
     ],
@@ -900,7 +916,7 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--option\\/text-on-fill',
         value: 'var(--text\\/body-lightest, #ffffff)',
-        desc: '上面幾種實心底上的文字、說明字和圖示，一律白色。淺灰 #f1f3f5 在滑過的中藍上只有 4.06:1，不到 4.5:1',
+        desc: '滑過、按下、危險選項的底上的文字、說明字和圖示，深淺都是白色。選中的底不要用，改用 --option/text-on-selected。淺灰 #f1f3f5 在滑過的中藍上只有 4.06:1，不到 4.5:1',
       },
     ],
   },
