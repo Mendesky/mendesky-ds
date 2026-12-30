@@ -2,7 +2,7 @@ export const docPreviewSpec = {
     id: 'doc-preview',
     name: 'Doc Preview 文件預覽',
     group: '浮層元件',
-    when: '預覽已上傳的附件（表單檔案、掃描文件）。可傳多份，元件自帶前後切換。PDF 與圖片可混在同一份清單，元件依 mimeType 或副檔名自行分派渲染方式。不負責下載或刪除，那些由呼叫端的清單元件處理。',
+    when: '預覽已上傳的附件（表單檔案、掃描文件）。可傳多份，元件自帶前後切換。PDF 與圖片可混在同一份清單，元件依 mimeType 或副檔名自行分派渲染方式。右下角有下載按鈕。不負責刪除，那由呼叫端的清單元件處理。',
     notes: [
         {
             type: 'info',
@@ -18,7 +18,11 @@ export const docPreviewSpec = {
         },
         {
             type: 'info',
-            content: '使用 modal 堆疊服務登記自己，所以它算在 modal 堆疊裡：ESC 只關最上層、開啟時外層 modal 不會同時被關。',
+            content: '使用 modal 堆疊服務登記自己，所以它算在 modal 堆疊裡：ESC 只關最上層、開啟時外層 modal 不會同時被關。關閉的那一下 ESC、按住不放、淡出途中再按，都不會關到底下的視窗。',
+        },
+        {
+            type: 'info',
+            content: '打開時淡入 0.45 秒，關閉時淡出 0.3 秒；淡出途中可以馬上打開另一份。系統開了「減少動態」時直接開、直接關。Angular 版的淡出要另外設定，做法見元件的用法說明。',
         },
     ],
 };
