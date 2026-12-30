@@ -14,12 +14,51 @@
 
 ### 可以這樣做
 
-- 同一個位置固定放同樣的管道、同樣的順序，沒有的也畫出來。使用者掃過一整欄時，才看得出誰缺了哪一個。（範例代號：list）
+- 同一個位置固定放同樣的管道、同樣的順序，沒有的也畫出來。使用者掃過一整欄時，才看得出誰缺了哪一個。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=channel-icon--list&viewMode=story)）
 
 ### 不要這樣做
 
 - 旁邊另外寫一段跟 `label` 一樣的文字。報讀軟體會念兩次，改成打開 `showLabel`。
 - 用灰色表示傳送失敗或正在傳送。那是作業的狀態，用 [Status Dot 狀態點](status-dot.md)。
+
+## 用法
+
+### Angular（v0.31.0）
+
+`app-channel-icon`
+
+channel: line|email（必填）· state: on|off|unset · label（必填）· size: 16|20|24|32|36|48 · [showLabel]
+
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/channel-icon--%E8%AA%AA%E6%98%8E)
+
+#### 屬性
+
+| 名稱 | 型別 | 預設 | 說明 |
+| --- | --- | --- | --- |
+| `channel` | `'line' \| 'email'` |  | 管道，必填，決定圖形 |
+| `state` | `'on' \| 'off' \| 'unset'` | `'unset'` | 有、沒有、未設定。後兩種長得一樣，靠 label 分辨 |
+| `label` | `string` |  | 管道加狀態的文字，必填，例如「LINE：有」。沒顯示在畫面上時報讀軟體照念 |
+| `size` | `'16' \| '20' \| '24' \| '32' \| '36' \| '48'` | `'20'` | 色塊的寬高（px） |
+| `showLabel` | `boolean` | `false` | 在色塊右邊顯示 label。文字的字級和顏色跟著外層 |
+
+#### 程式碼範例
+
+**表格格子裡只放色塊（報讀軟體念 label）**
+
+```html
+<app-channel-icon channel="line" state="on" label="LINE：有"></app-channel-icon>
+<app-channel-icon channel="email" state="off" label="Email：沒有"></app-channel-icon>
+```
+
+**色塊加文字**
+
+```html
+<app-channel-icon channel="email" state="unset" label="Email：未設定" [showLabel]="true"></app-channel-icon>
+```
+
+#### Angular 注意事項
+
+- 旁邊已經有同樣的文字時，把那段文字交給 label 並設 [showLabel]="true"，不要兩邊各寫一次，報讀軟體會念兩遍。
 
 ## 無障礙
 

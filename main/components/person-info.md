@@ -23,12 +23,51 @@
 
 ### 可以這樣做
 
-- 同一個清單裡，每個人都用一樣的單位層級和順序，使用者才能上下比較。（範例代號：list）
+- 同一個清單裡，每個人都用一樣的單位層級和順序，使用者才能上下比較。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=person-info--list&viewMode=story)）
 
 ### 不要這樣做
 
 - 把姓名以外的資料塞進姓名，例如「陳小明（組長）」。職稱有自己的位置，塞進姓名會跟著變粗。
 - 用單位標籤表示狀態，例如「請假中」。標籤是單位，臨時的狀況寫在備註。
+
+## 用法
+
+### Angular（v0.31.0）
+
+`app-person-info`
+
+name（必填）· photo · departments: string[] · jobTitle · extension · note
+
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/person-info--%E8%AA%AA%E6%98%8E)
+
+#### 屬性
+
+| 名稱 | 型別 | 預設 | 說明 |
+| --- | --- | --- | --- |
+| `name` | `string` |  | 姓名，必填。沒有照片時，頭像用它取字 |
+| `photo` | `string` | `''` | 照片網址。沒有、還在載入或載入失敗時，頭像顯示姓名取的字 |
+| `departments` | `readonly string[] \| null \| undefined` | `[]` | 單位，從大到小，一個一枚標籤。空字串略過；傳 null 等於沒有 |
+| `jobTitle` | `string` | `''` | 職稱。不叫 title，因為瀏覽器會把 title 當成提示框 |
+| `extension` | `string` | `''` | 分機號碼。只傳號碼，「分機」由元件加上 |
+| `note` | `string` | `''` | 最下面一行的補充說明 |
+
+#### 程式碼範例
+
+**資料齊全**
+
+```html
+<app-person-info name="陳安安" [departments]="['台北', '一組']" jobTitle="組長" extension="123"></app-person-info>
+```
+
+**好幾個人時用清單**
+
+```html
+<ul role="list">
+  @for (p of people; track p.id) {
+    <li><app-person-info [name]="p.name" [departments]="p.departments" [jobTitle]="p.jobTitle"></app-person-info></li>
+  }
+</ul>
+```
 
 ## 無障礙
 
@@ -48,7 +87,7 @@
 - 只有姓名是必填。沒有的資料不要傳，那一段會直接省略，不留空位，也不要自己填「無」或「-」。
 - 分機只傳號碼，「分機」兩個字由元件加上，例如傳「123」會顯示「分機 123」。
 - 單位標籤照傳進來的順序排，從大到小放，例如先放分公司、再放組別。要顯示簡稱還是全名，由使用端決定。
-- 行高和字重沒有對應的 token，直接寫數值：行高 1.35，姓名的字重是 500，其他是 400。
+- 行高和字重沒有對應的 token，直接寫數值：文字的行高 1.35，頭像裡的字行高 1；姓名的字重是 500，其他是 400。
 - **注意**：只放在頁面底、卡片底這類淺色底上（深色模式是對應的深底），也就是 `--surface/page`、`--surface/card`、`--surface/panel`、`--surface/subtle`、`--surface/strong`、`--surface/selected`。字的顏色是固定的，不跟著外層變。放進按鈕，滑過變成深色底時會看不清楚。
 
 ## 對照表

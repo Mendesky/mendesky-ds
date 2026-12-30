@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.28.1）
+### Angular（v0.31.0）
 
 `app-page-skeleton`
 
 variant: board|table|list|cards|text · rows
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/page-skeleton--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/page-skeleton--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -6,13 +6,13 @@ horizontal：多步驟 Wizard 進度指示。nav：Modal 左側多層導覽面�
 
 ## 用法
 
-### Angular（v0.28.1）
+### Angular（v0.31.0）
 
 `app-stepper`
 
 variant: 'horizontal'|'nav' · horizontal: steps: string[] currentStep: number (stepClick) · nav: navSections activePage expandedPageIds lockedPageIds sectionStatuses (navPageClick) (navSubItemClick)
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/stepper--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/stepper--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -26,8 +26,8 @@ variant: 'horizontal'|'nav' · horizontal: steps: string[] currentStep: number (
 | `activePage` | `string` | `''` | 目前 active 的 page id 或 sub-item id |
 | `expandedPageIds` | `string[]` | `[]` | 已展開顯示子項目的頂層 page ids |
 | `lockedPageIds` | `string[]` | `[]` | 尚未解鎖（不可點擊）的頂層 page ids |
-| `sectionStatuses` | `Record<string, string>` | `{}` | 子項目狀態 map（key = subItemId，值 = 'empty' \| 'in-progress' \| 'complete'） |
-| `validationTriggeredIds` | `string[]` | `[]` | 已觸發驗證的 section / page ids；列在此的項目顯示紅色警告狀態。搭配 modal.nonlinear-completion pattern 使用 |
+| `sectionStatuses` | `Record<string, string>` | `{}` | 頁和子項目的狀態 map（key = page id 或 subItemId，值 = 'empty' \| 'in-progress' \| 'complete'）。有小節的頁也要傳整頁的狀態：complete 時頁碼顯示綠勾；沒傳的話，小節都完成但整頁還沒完成時，頁碼不會變紅 |
+| `validationTriggeredIds` | `string[]` | `[]` | 已觸發驗證的 section / page ids；列在此而且未完成的項目顯示紅色警告狀態，目前所在的項目除外。有小節的頁：任一小節有警告，或 page id 在此、sectionStatuses 傳了這一頁的狀態而且不是 complete（小節都完成但整頁還沒完成），頁碼就變紅。搭配 modal.nonlinear-completion pattern 使用 |
 | `hideNum` | `boolean` | `false` | 隱藏 nav pill 內的數字文字（完成態的綠勾仍保留） |
 | `(navPageClick)` | `EventEmitter<NavPage>` |  | 點擊頂層 pill 時 emit（已排除 locked 頁面） |
 | `(navSubItemClick)` | `EventEmitter<{subId, parentId}>` |  | 點擊子項目時 emit |
@@ -65,7 +65,7 @@ navSections = computed((): NavSection[] => [
 ]);
 expandedPageIdsArray = computed(() => Array.from(expandedPages()));
 lockedPageIdsArray   = computed(() => PAGE_ORDER.filter(id => isPageLocked(id)));
-navSectionStatuses   = computed(() => formState.sectionStatuses());
+navSectionStatuses   = computed(() => ({ ...formState.sectionStatuses(), ...formState.pageStatuses() })); // 小節＋整頁
 ```
 
 **介面定義**

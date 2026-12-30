@@ -25,7 +25,7 @@
 ### 可以這樣做
 
 - 篩選面板這類裡面有輸入框、要按「套用」才算數的浮層，把 `autoCloseOnAction` 設成 false。預設點裡面任何地方都會關掉，使用者勾到一半面板就不見了。
-- 把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡：外框寫了寬度時寬度不變；外框跟著內容變寬時，面板比選單寬 14px，裡面原本自己補的內距拿掉就扯平。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=action-menu--panel&viewMode=story)）
+- 把選單當面板外框、裡面自己排版時，把 `variant` 設成 panel。外框內距是 --spacing/sm（12px），第一塊是標題還是一排按鈕，離外框都一樣遠。內距算在寬度裡：外框寫了寬度時寬度不變；外框跟著內容變寬時，面板比選單寬 14px，裡面原本自己補的內距拿掉就扯平。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=action-menu--panel&viewMode=story)）
 
 ### 不要這樣做
 
@@ -38,13 +38,13 @@
 
 ## 用法
 
-### Angular（v0.28.1）
+### Angular（v0.31.0）
 
 `app-action-menu`
 
 <ng-content> 直接放 app-menu-item 就是選單（要寫在同一個範本；ariaLabel 取名、選單的鍵盤與焦點規則）；選項還在載入時設 loading，載入中外框也是選單；篩選面板放 app-button、app-check-chip，設 variant="panel" 讓外框內距是 12px。點外面會發 (closeMenu)，由父層關閉
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/action-menu--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -31,14 +31,14 @@
 
 ### 可以這樣做
 
-- 狀態標記的 `label` 寫成看得懂的短句，例如「需處理」「資料不完整」。滑過圖示時顯示它，報讀軟體也念它；只放顏色，用報讀軟體或分不清紅綠的人會不知道有標記。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=tabs--with-status&viewMode=story)）
+- 狀態標記的 `label` 寫成看得懂的短句，例如「需處理」「資料不完整」。滑過圖示時顯示它，報讀軟體也念它；只放顏色，用報讀軟體或分不清紅綠的人會不知道有標記。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=tabs--with-status&viewMode=story)）
 - 用了狀態標記，下方內容區一定要寫出原因。標記的文字只有滑鼠滑過圖示才看得到；用鍵盤或手機的人選到這個頁籤後，要能在內容裡看到為什麼有標記。
-- 「新增一組」這類跟頁籤有關、但本身不是頁籤的按鈕，放進尾端自訂內容。它不會被當成頁籤念，方向鍵也不會停在它上面。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=tabs--with-trailing&viewMode=story)）
+- 「新增一組」這類跟頁籤有關、但本身不是頁籤的按鈕，放進尾端自訂內容。它不會被當成頁籤念，方向鍵也不會停在它上面。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=tabs--with-trailing&viewMode=story)）
 - 頁籤的文字盡量短，一兩個詞就好。內容的完整標題寫在下方內容區裡。
-- 小標籤只放一兩個、每個兩三個字。它會讓頁籤變寬，頁籤列更容易放不下。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=tabs--pill-with-tags&viewMode=story)）
-- 名稱前面要放編號這類短文字時，用前置小標籤，White 加全圓角。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=tabs--pill-with-prefix&viewMode=story)）
+- 小標籤只放一兩個、每個兩三個字。它會讓頁籤變寬，頁籤列更容易放不下。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=tabs--pill-with-tags&viewMode=story)）
+- 名稱前面要放編號這類短文字時，用前置小標籤，White 加全圓角。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=tabs--pill-with-prefix&viewMode=story)）
 - 頁籤平分寬度時，代表全部的那一顆設 `contentWidth` 和 `dividerAfter`：它照內容寬，後面畫一條線跟一顆顆的項目分開。
-- 膠囊外觀的尾端動作用 32px 圓形圖示按鈕，一律設 `ariaLabel` 和 `tooltip`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/iframe.html?id=tabs--pill-overflow&viewMode=story)）
+- 膠囊外觀的尾端動作用 32px 圓形圖示按鈕，一律設 `ariaLabel` 和 `tooltip`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=tabs--pill-overflow&viewMode=story)）
 
 ### 不要這樣做
 
@@ -51,13 +51,13 @@
 
 ## 用法
 
-### Angular（v0.28.1）
+### Angular（v0.31.0）
 
 `app-tabs`
 
 items: TabItem[]（必填；{ value, label, disabled?, status?: { label }, tags?: TabTag[], prefixTags?: TabTag[], contentWidth?, dividerAfter? }，TabTag＝{ text, color, shape? }）· [value] · ariaLabel（必填）· panelId · appearance（underline／pill）· layout（content／equal）· (valueChange) · 最後一個頁籤右邊可投影按鈕
 
-[在範例網站看全部 11 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.28.1/components/?path=/docs/tabs--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 11 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/tabs--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
