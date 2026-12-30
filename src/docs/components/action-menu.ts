@@ -6,15 +6,15 @@ export const actionMenuSpec: ComponentSpec = {
   group: '展示元件',
   when: '右鍵或 More 按鈕展開的浮層，有兩種用法。當選單用時，每一項都放 #menu-item。放了 #menu-item 才是選單：報讀軟體會念出「選單」和 `ariaLabel` 設的名稱，鍵盤與焦點也改照選單的規則走，規則寫在下面的無障礙說明。當篩選面板這類一般浮層用時，裡面放 #button、#check-chip、輸入框，鍵盤與焦點照一般浮層的規則走（見下方無障礙說明），不會被念成選單；把 `variant` 設成 panel，外框內距從 5px 換成 12px，裡面的標題、按鈕組、輸入框不用再自己補內距。兩種都不要自己手刻 `<button>`、`<div>` 當選項。選項要等資料回來才知道有哪些時（例如要先查使用者的權限），設 `loading`：選單先打開、顯示骨架列，內容回來再換上 #menu-item；載入中的外框也算選單。',
   notes: [
-    '（2026-08-13 使用者拍板）卡片底色與邊框以實作為準：底色 rgba(255,255,255,0.45)（不是 0.72）、邊框用 --border/white 純白（不是 0.85 半透明）。已寫進上方視覺規格表，勿再視為漂移回報。',
+    '（2026-08-13 使用者拍板）卡片底色與邊框以實作為準：底色 rgba(255,255,255,0.45)（不是 0.72）、邊框用 --border/white 純白（不是 0.85 半透明）。這是淺色模式的值，深色模式見視覺規格表。已寫進上方視覺規格表，勿再視為漂移回報。',
     '（2026-04 更新，2026-12 修訂）元件自動 portal 到 document.body，父層不再需要 position:relative。使用 position:fixed 定位，解決 transform/overflow:hidden 容器裁切問題。anchor 追蹤由浮層定位服務以事件驅動完成（document capture-phase scroll、window resize、trigger 和面板自己的 ResizeObserver、visualViewport 變化），非 rAF 輪詢；rAF 用於 attach 後的初始定位與同幀節流，載入完成的高度補間（0.3 秒）期間也每一幀重算一次。面板自己變了大小、觸發鈕沒動時（內容晚到、篩選後變矮），留在現在開的那一側，這一側放不下、另一側放得下才換到另一側，不會在觸發鈕上下來回跳；上下兩側都放不下時留在這一側、夾在視窗內，這時會蓋住觸發鈕。右邊界用扣掉捲軸的視窗寬度夾，頁面有佔寬度的捲軸時，沒固定寬度的面板不會被擠窄。context-menu 模式（attachAtPoint）不追蹤捲動。',
     'autoCloseOnAction=true（預設）：適合點選即執行的 More 操作選單，點任何選項後自動關閉。放了 #menu-item 的選單只有點到可以用的選項才關，點到分隔線、空白處或停用的選項都不會關。設了 `opensPanel` 的 #menu-item 點了也不會關，選單留著，旁邊打開面板。設了 `keepMenuOpen` 的 #menu-item（載入失敗的「重試」）點了也不會關。面板用另一個 #action-menu、以 `fixedMode` 的固定座標打開時，把打開它的那一項傳給面板的 `ancestorAnchorEl`：點面板裡面不會關掉這個選單，再按一次那一項時，面板也不會先被當成點外面關掉。要再按一次就關掉，那一項的點擊要切換面板開關（開著就關），不能每次都只打開：只打開的話，再按一次面板不會關，還會重新打開一次。',
-    '直接放在選單外框裡、`variant` 是 ghost 的 #button，滑過、用鍵盤移到、按下的顏色會換成跟 #menu-item 一致，頁面不用另外寫樣式。「直接放」指按鈕是選單外框的直接子元素，中間只隔著條件或迴圈這類不產生元素的寫法也算。按鈕包在頁面自己的區塊裡（例如把 #action-menu 當外框、裡面自己排版的通知面板），算面板內容，顏色跟選單外的按鈕一樣；要讓一排選項照選單的顏色，就不要再包一層。`color` 是 primary 的，滑過、用鍵盤移到是中藍底（`--option/hover`）配白字，按下深一階（`--option/pressed`）。danger 的滑過、用鍵盤移到是紅底（`--option/danger-hover`）配白字，按下深一階（`--option/danger-pressed`）。neutral 是不往前推進的中性動作，維持灰色：滑過、用鍵盤移到是深灰底 #686868（`--button/neutral-darker-hover`）配白字，對比 5.57:1；按下是更深的 #535353（`--button/neutral-darkest-actived`），對比 7.69:1。有說明的按鈕，說明字平常是 `--text/body`（#686868），有底色時跟標題一起變白。有底色時按鈕也把 `--text/body`、`--text/title`、`--text/body-light` 三個變數換成白色，按鈕裡透明底的 #label 跟著變白，有自己底色的 #label 維持原本的字色。停用的按鈕不變，外圍的鍵盤焦點框照舊。在 Windows 高對比這類強制色彩模式下，三種都改在裡面畫一圈 2 px 的系統醒目色框。',
+    '直接放在選單外框裡、`variant` 是 ghost 的 #button，滑過、用鍵盤移到、按下的顏色會換成跟 #menu-item 一致，頁面不用另外寫樣式。「直接放」指按鈕是選單外框的直接子元素，中間只隔著條件或迴圈這類不產生元素的寫法也算。按鈕包在頁面自己的區塊裡（例如把 #action-menu 當外框、裡面自己排版的通知面板），算面板內容，顏色跟選單外的按鈕一樣；要讓一排選項照選單的顏色，就不要再包一層。`color` 是 primary 的，滑過、用鍵盤移到是中藍底（`--option/hover`）配白字，按下深一階（`--option/pressed`）。danger 的滑過、用鍵盤移到是紅底（`--option/danger-hover`）配白字，按下深一階（`--option/danger-pressed`）。neutral 是不往前推進的中性動作，維持灰色：滑過、用鍵盤移到是深灰底 #686868（`--button/neutral-darker-hover`）配白字，對比 5.57:1；按下是更深的 #535353（`--button/neutral-darkest-actived`），對比 7.69:1。深色模式這兩個是 #6c7683（4.61:1）和 #4b5461（7.66:1）。有說明的按鈕，說明字平常是 `--text/body`（#686868，深色模式是 #b3bac5），有底色時跟標題一起變白。有底色時按鈕也把 `--text/body`、`--text/title`、`--text/body-light` 三個變數換成白色，按鈕裡透明底的 #label 跟著變白，有自己底色的 #label 維持原本的字色。停用的按鈕不變，外圍的鍵盤焦點框照舊。在 Windows 高對比這類強制色彩模式下，三種都改在裡面畫一圈 2 px 的系統醒目色框。',
     'autoCloseOnAction=false：適合含輸入欄、多選 chip、套用按鈕的複雜篩選面板，讓使用者操作完再手動關閉',
     '不需要在父層自己偵測外部點擊：浮層定位服務以 capture-phase pointerdown 偵測，點到外部時元件送出 closeMenu 事件，父層接這個事件關閉選單',
   ],
   anatomy: [
-    { name: '外框', description: '半透明的白底加模糊、白色細框、圓角與陰影，數值見下面的視覺規格表；最窄 200 px。打開時搬到頁面最外層，貼在錨點下方 6 px。錨點是包著它的那一層元素，設了 `anchorEl` 就改貼它。`align` 決定跟錨點左緣對齊（預設）、右緣對齊或置中。' },
+    { name: '外框', description: '半透明的白底加模糊、白色細框、圓角與陰影；深色模式是不透明的深底配深灰細框。數值見下面的視覺規格表；最窄 200 px。打開時搬到頁面最外層，貼在錨點下方 6 px。錨點是包著它的那一層元素，設了 `anchorEl` 就改貼它。`align` 決定跟錨點左緣對齊（預設）、右緣對齊或置中。' },
     { name: '內容', description: '放進來的 #menu-item，或 #button、#check-chip 這類一般元件。#button 和 #check-chip 在裡面一律撐滿外框的寬，文字靠左。' },
     { name: '補充說明面板', description: '#menu-item 設了 `details` 才有，畫在選單旁邊，規則見 #menu-item。' },
   ],
@@ -76,7 +76,7 @@ export const actionMenuSpec: ComponentSpec = {
       rows: [
         [
           'background',
-          'rgba(255,255,255,0.45) + backdrop-filter: blur(15px)。深色模式是不透明的 --surface/panel（#232932）：半透明的底，後面是淺色時字會看不清楚',
+          'rgba(255,255,255,0.45) + backdrop-filter: blur(15px)。深色模式是不透明的 --surface/panel（#232932）：半透明的底，後面是淺色時字會看不清楚。Angular v0.31.1（含）以前的版本還沒有這個深色樣式',
         ],
         [
           'border',

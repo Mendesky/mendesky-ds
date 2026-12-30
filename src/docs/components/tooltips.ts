@@ -32,7 +32,7 @@ export const tooltipsSpec: ComponentSpec = {
         [
           'Grey',
           '#939393（--button/neutral），深色 #5f6873（--button/neutral-dark）',
-          '#ffffff，深色也是。深色的灰底要換深一階，白字才有 5.65:1',
+          '#ffffff，深色也是。深色的灰底要換深一階，白字才有 5.65:1；Angular v0.31.1（含）以前的版本還沒有這個深色樣式',
         ],
         [
           'Warning',

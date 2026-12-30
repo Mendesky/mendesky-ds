@@ -8,7 +8,7 @@ export const modalShellSpec: ComponentSpec = {
   notes: [
     {
       type: 'info',
-      content: '（2026-08-13 使用者拍板）毛玻璃卡片底色以實作為準＝rgba(255,255,255,0.8)（不是 0.85）。此值只在 frostedGlass=true 時生效；預設卡片是不透明 #ffffff。',
+      content: '（2026-08-13 使用者拍板）毛玻璃卡片底色以實作為準＝rgba(255,255,255,0.8)（不是 0.85）。此值只在 frostedGlass=true 時生效；預設卡片是不透明的 --surface/card（#ffffff）。深色模式兩種都不透明，見下方視覺規格。',
     },
     {
       type: 'info',
@@ -61,11 +61,11 @@ export const modalShellSpec: ComponentSpec = {
       rows: [
         [
           '卡片背景',
-          'rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明的 --surface/card，#ffffff）。深色模式兩種都是不透明的 --surface/card（#1a1f26）',
+          'rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明的 --surface/card，#ffffff）。深色模式兩種都是不透明的 --surface/card（#1a1f26），Angular v0.31.1（含）以前的版本毛玻璃卡片還沒有這個深色樣式',
         ],
         [
-          '遮罩（深色模式）',
-          '一般是 rgba(0,0,0,0.5)，加深的（darkBackdrop）是 rgba(0,0,0,0.7)。淺色用的灰藍放在深色頁面上會比頁面還亮',
+          '遮罩',
+          '一般是 rgba(100,116,139,0.25)，深色模式是 rgba(0,0,0,0.5)。加深的（darkBackdrop）是 rgba(15,23,42,0.5)，深色模式是 rgba(0,0,0,0.7)。深色模式不沿用淺色的灰藍：放在深色頁面上會比頁面還亮。Angular v0.31.1（含）以前的版本還沒有這個深色樣式',
         ],
         [
           '邊框 / 圓角',
