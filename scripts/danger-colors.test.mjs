@@ -56,6 +56,37 @@ test('無框危險按鈕：平常透明底配 Red 85 字；滑過、按下跟實
   }
 });
 
+test('外框危險按鈕：平常白底配 Red 85 的字和框線；滑過、按下跟實心危險同底，白字、不畫框線', () => {
+  const normal = decl('.ds-button .btn--outlined-danger');
+  // 平常用用途色，深色模式會跟著換；括號裡是沒載入 token 時的備用值，要跟 token 同值
+  const want = { background: ['surface/card', '#ffffff'], color: ['text/error', '#c94848'], border: ['border/error', '#c94848'] };
+  for (const [prop, [name, hex]] of Object.entries(want)) {
+    const m = normal[prop].match(/var\(--([^,]+),\s*(#[0-9a-f]+)\)$/i);
+    assert.ok(m, `outlined danger ${prop} 沒有用用途色：${normal[prop]}`);
+    assert.equal(m[1].replaceAll('\\', ''), name, `outlined danger ${prop} 的 token`);
+    assert.equal(full(m[2]), hex, `outlined danger ${prop} 的備用值`);
+    assert.equal(token(name), hex, `--${name} 的淺色值`);
+  }
+  assert.match(normal.border, /^1px solid /);
+  assert.ok(contrast('#c94848', '#ffffff') >= 4.5);
+  for (const [state, bg] of Object.entries({ ':hover': '#a53b3b', ':active': '#812e2e' })) {
+    const d = decl(`.ds-button .btn--outlined-danger${state}`);
+    assert.equal(full(d.background), bg, `outlined danger${state} 底色`);
+    assert.equal(full(d.color), '#ffffff', `outlined danger${state} 字色`);
+    assert.match(d['border-color'], /^(transparent|rgba\(0,0,0,0\))$/, `outlined danger${state} 框線`);
+  }
+});
+
+test('淺底危險按鈕：平常淺灰底配 Red 90 字；滑過、按下跟實心危險同底，白字', () => {
+  const want = { '': ['#f1f3f5', '#a53b3b'], ':hover': ['#a53b3b', '#ffffff'], ':active': ['#812e2e', '#ffffff'] };
+  for (const [state, [bg, fg]] of Object.entries(want)) {
+    const d = decl(`.ds-button .btn--tonal-danger${state}`);
+    assert.equal(full(d.background), bg, `tonal danger${state} 底色`);
+    assert.equal(full(d.color), fg, `tonal danger${state} 字色`);
+    assert.ok(contrast(fg, bg) >= 4.5, `tonal danger${state} 對比 ${contrast(fg, bg).toFixed(2)}`);
+  }
+});
+
 test('雙行模式：實心危險跟主要、成功按鈕一樣，標題和說明用按鈕的白字（深色標題在深紅底上只有 3.59:1）', () => {
   const m = css.match(/([^{}]*\.btn--filled-danger\.btn--has-desc[^{}]*)\{color:inherit\}/);
   assert.ok(m, '找不到實心危險雙行模式的白字規則');

@@ -6,6 +6,10 @@ export const buttonSpec = {
     notes: [
         {
             type: 'info',
+            content: 'Vue 試做版 v0.4.0 跟這份規格不同的地方：outlined、tonal 還沒有危險色，配 `color="danger"` 時沒有底色、框線和文字色；filled、ghost 的危險色還是舊的淺紅（filled 平常是 #ff7373）。沒有 `disabledReason`、`loadingLabel`。載入中是原生停用，焦點會掉到頁面，沒給 `loadingText` 時也沒有名稱。',
+        },
+        {
+            type: 'info',
             content: '自己在按鈕裡放圖示時，顏色寫 `color: currentColor`，別寫死，這樣圖示才會跟著按鈕的文字變色。尺寸照按鈕大小挑：XXS、XS、S 用 `size="12"`，M 用 `size="16"`，L 用 `size="24"`，跟按鈕內建的左右圖示一樣。',
         },
         {
@@ -25,9 +29,9 @@ export const buttonSpec = {
         { name: '載入轉圈', description: '只在 `loading` 時出現，畫出來的是 #spinner，大小跟按鈕內建的圖示一樣：XXS、XS、S 是 12，M 是 16，L 是 24。這時畫面上只剩轉圈和 `loadingText`。沒給 `loadingText` 時，文字、標籤、說明、快速鍵提示、自己放的內容都還在按鈕裡，只是看不見，名稱跟載入前一樣；左右圖示則拿掉。' },
     ],
     states: [
-        { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。成功按鈕（filled success）是綠底 #538227 配白字，對比 4.58:1。危險按鈕不論 filled 或 ghost，紅底上一律是白字；filled danger 平常的底色是 #c94848，白字對比 4.66:1。ghost danger 平常沒有底色，字是 #c94848，白底上對比 4.66:1。' },
-        { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階：filled success 是 #446b20，白字對比 6.23:1。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變成 #538227。filled danger、ghost danger 滑過都是 #a53b3b 配白字，對比 6.39:1。elevated 則是浮起來，多一層陰影。直接放在 #action-menu 選單外框裡的 ghost 按鈕，滑過、按下的顏色改成跟 #menu-item 一致，範圍見 #action-menu 的說明。' },
-        { name: '按下', description: '底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。tonal、outlined、ghost 的 primary，加上 outlined 的 neutral 和 elevated，這五種按下也是 #0f4a67 配白字，elevated 的陰影會消失。filled success 是 #355319，outlined 的 success 也從白底變成同一個實心綠底 #355319，都配白字，對比 8.74:1。filled danger、ghost danger 按下都是 #812e2e 配白字，對比 8.88:1。' },
+        { name: '預設', description: '底色和文字色由 `variant` 和 `color` 決定。主要按鈕（filled primary）是深藍底 #1a6489 配白字，對比 6.51:1。成功按鈕（filled success）是綠底 #538227 配白字，對比 4.58:1。危險按鈕不論哪一種外觀，紅底上一律是白字；filled danger 平常的底色是 #c94848，白字對比 4.66:1。ghost danger 平常沒有底色，字是 #c94848，白底上對比 4.66:1。outlined danger 平常是白底紅字紅框，字和框線都是 #c94848，對比 4.66:1。tonal danger 平常是淺灰底 #f1f3f5 配深紅字 #a53b3b，對比 5.74:1。' },
+        { name: '滑過', description: 'filled primary 的底色變淺一階，成為 #287ea9，白字對比 4.52:1。其他 filled 的底色深一階：filled success 是 #446b20，白字對比 6.23:1。tonal、outlined、ghost 的 primary 也變成 #287ea9 配白字，對比 4.52:1。tonal、outlined、ghost 的其他顏色會變成實心底配淺色字，只有 outlined 的 success 不一樣，它維持白底、框線變成 #538227。filled、tonal、outlined、ghost 的 danger 滑過都是 #a53b3b 配白字，對比 6.39:1。elevated 則是浮起來，多一層陰影。直接放在 #action-menu 選單外框裡的 ghost 按鈕，滑過、按下的顏色改成跟 #menu-item 一致，範圍見 #action-menu 的說明。' },
+        { name: '按下', description: '底色深一階，filled primary 是 #0f4a67，白字對比 9.56:1。tonal、outlined、ghost 的 primary，加上 outlined 的 neutral 和 elevated，這五種按下也是 #0f4a67 配白字，elevated 的陰影會消失。filled success 是 #355319，outlined 的 success 也從白底變成同一個實心綠底 #355319，都配白字，對比 8.74:1。filled、tonal、outlined、ghost 的 danger 按下都是 #812e2e 配白字，對比 8.88:1。' },
         { name: '焦點', description: '用鍵盤移過來時，按鈕外圍會出現焦點框。用滑鼠點的話不會有。' },
         { name: '停用', description: '設了 `disabled` 就是灰底灰字，點了沒反應，鍵盤也移不過來。' },
         { name: '停用但可點', description: '`disabled` 再加上 `clickableWhenDisabled`。看起來跟停用一樣，但還是點得到、鍵盤也移得過來。點下去不會執行操作，而是在按鈕上方顯示 `disabledMessage`，告訴使用者為什麼不能按；這段說明會一直留著，直到按鈕恢復可用。' },
@@ -49,7 +53,7 @@ export const buttonSpec = {
             '設了 `ariaHaspopup`，報讀軟體會念出按下這顆按鈕會打開選單；`ariaExpanded` 則念出選單現在是開著還是關著。',
             '載入中沒給 `loadingText` 時，按鈕名稱跟載入前一樣：按鈕裡的字看不見，報讀軟體照念。給了 `loadingText`，名稱就換成它。',
             '名稱換成 `loadingText` 不會被主動念出來。要讓報讀軟體念出在等什麼，設 `loadingLabel`：設了才在按鈕外面放一段看不見的狀態文字，放了就一直留著，載入中填入、結束清空，報讀軟體會念出新出現的字。`loadingLabel` 一開始就設好，不要跟著 `loading` 一起切換，不然第一次常常不會念。同時設了 `disabled`、沒設 `disabledReason` 時不填字。',
-            '停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，報讀軟體不會念。',
+            '停用但可點的按鈕，報讀軟體會念出它是停用的，但使用者還是按得下去。按了之後跳出來的原因說明，Angular 版不會念；Vue 試做版 v0.4.0 移到按鈕上就會念出原因，不用先按。',
             '停用並說明原因的按鈕，報讀軟體念完名稱與「停用」，接著念出原因。',
         ],
         motion: ['載入轉圈跟 #spinner 一樣：0.8 秒轉一圈；使用者在系統裡開了「減少動態」，改成 2.4 秒轉一圈。'],
