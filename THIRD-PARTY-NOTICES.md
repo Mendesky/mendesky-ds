@@ -13,7 +13,7 @@
 | `FolderArchive`（folder-archive） | Lucide | ISC |
 | `Megaphone`（megaphone）、`Shield`（shield-check）、`Account`（user-cog）、`Role`（square-user）、`Key`（key-round）、`BellRing`（bell-ring）、`IdCard`（id-card）、`FileKey`（file-key）、`Mails`（mails）、`MessageText`（message-square-text）、`AppWindow`（app-window）、`Stamp`（stamp）、`DoubleCheck`（check-check）、`Crown`（crown）、`CustomerDevelopment`（headset）、`AddressBook`（book-user）、`Maximize`（maximize-2） | Lucide 1.80.0 | ISC |
 | `Link`（link）、`Refresh`（refresh-ccw）、`Person`（user）、`SignIn`（log-in）、`Pulse`（activity）、`VersionTag`（tag）、`Menu`（menu）、`RestoreSize`（minimize-2） | Lucide，這幾個圖示衍生自 Feather | MIT（Feather） |
-| `Line`（line） | Simple Icons 16.42.0 | CC0-1.0（圖形的商標屬於 LINE） |
+| `Line`（line） | Simple Icons 16.42.0 | Simple Icons 以 CC0-1.0 釋出；標誌的權利屬於 LINE |
 
 ---
 
@@ -99,5 +99,5 @@ SOFTWARE.
 
 https://github.com/simple-icons/simple-icons
 
-圖形以 CC0 1.0 Universal 釋出，不要求標示來源，這裡列出來方便追查。
-CC0 不包含商標：標誌的使用仍要遵守品牌自己的規範。
+Simple Icons 以 CC0 1.0 Universal 釋出，不要求標示來源，這裡列出來方便追查。
+它說明個別標誌不一定適用 CC0，LINE 這一筆也沒有另外列授權。標誌的權利屬於品牌，使用時要遵守品牌自己的規範：https://line.me/en/logo

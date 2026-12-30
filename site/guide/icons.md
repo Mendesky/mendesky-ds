@@ -171,7 +171,7 @@ DS 的圖示是線條畫法：在 24×24 格線上線寬 2px，端點和轉角�
   - 其中 `More`（三個實心圓點）與 `Sort`（兩個實心三角形）本來就是實心，只要置中，不看線寬。
 - 編輯器工具列的文字符號：`Italic`、`Underline`、`Strikethrough`、`Heading`、`TextColor`、`BulletList`、`OrderedList`、`TableCells`。
 
-`Line` 是 LINE 的對話框標誌，本來就是實心，要符合大小和置中，不看線寬。改色不符合 LINE 的品牌規範，只用在內部系統。
+`Line` 是 LINE 的對話框標誌，本來就是實心，要符合大小和置中，不看線寬。改色不符合 [LINE 的標誌規範](https://line.me/en/logo)，只用在內部系統。
 
 這幾個不套用規則：
 

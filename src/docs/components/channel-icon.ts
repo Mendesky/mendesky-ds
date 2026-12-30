@@ -6,8 +6,8 @@ export const channelIconSpec: ComponentSpec = {
   group: '展示元件',
   when: '在表格和清單裡，用一個小色塊表示某個聯絡管道（LINE、Email）能不能用。只要圖形、不分有沒有時，用 #icon；要能點時，把它放進按鈕，或改用 #icon-btn。',
   notes: [
-    { type: 'warn', content: '「沒有」和「未設定」長得一樣，只有 `label` 的文字不同。使用者需要分辨這兩種時，打開 `showLabel`，或在旁邊用文字寫清楚。' },
-    { type: 'warn', content: 'LINE 的標誌改了顏色，不符合 LINE 的品牌規範，只用在內部系統。對外的頁面用 LINE 官方提供的標誌。' },
+    { type: 'warn', content: '「沒有」和「未設定」長得一樣，只有 `label` 的文字不同。使用者需要分辨這兩種時，打開 `showLabel`。' },
+    { type: 'warn', content: 'LINE 的標誌改了顏色，也放在色塊上，不符合 LINE 的標誌規範（https://line.me/en/logo）。規範要求原樣使用，電腦上至少 20 px、手機上至少 40 px，沒有寫內部系統可以例外。所以只用在內部系統，對外的頁面用 LINE 官方提供的標誌檔。' },
     { type: 'info', content: '`label` 一定要給，把管道和狀態都寫進去，例如「LINE：未設定」。沒有顯示在畫面上時，報讀軟體照樣會念。' },
     { type: 'info', content: '灰色不是停用。它在說「這個管道沒有」，是要讓人看懂的資訊，所以圖形對底色要有 3:1（WCAG 1.4.11），不要改成更淺的灰。' },
   ],
@@ -40,7 +40,7 @@ export const channelIconSpec: ComponentSpec = {
     screenReader: ['念出 `label`，不念圖形和顏色。', '`label` 顯示在畫面上時也只念一次。'],
     aria: [
       '色塊是 `aria-hidden="true"`，`label` 是一段普通文字，沒顯示時用視覺隱藏的方式留著。',
-      '強制色彩模式下，「有」是系統文字色的實心色塊，「沒有」和「未設定」只剩外框，仍然分得出來。',
+      '強制色彩模式下，「有」是系統文字色的實心色塊，圖形用底色；「沒有」和「未設定」是只有外框的色塊，圖形照樣畫出來，用系統文字色。有沒有、哪一個管道都分得出來。',
     ],
   },
   dos: [
