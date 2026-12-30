@@ -78,7 +78,8 @@
 - [List](components/list.md): 階層式資料展示。
 - [List Tag](components/list-tag.md): 清單項目附帶徽章標記。
 - [Number List](components/number-list.md): 報表數字展示列、檔案列（含檢視／下載／編輯／刪除）。
-- [Page Skeleton](components/page-skeleton.md): 頁面 loading 時的佔位符。
+- [Page Skeleton](components/page-skeleton.md): 頁面或頁面裡的一大塊還在載入時的佔位符。
+- [Person Info 人員資訊](components/person-info.md): 介紹一位同事是誰、在哪個單位、怎麼聯絡：頭像、單位標籤、姓名、職稱和分機。
 - [Po Process](components/po-process.md): 採購/流程節點狀態顯示。
 - [Progress Bar](components/progress-bar.md): 顯示一件分批進行的工作做到哪裡（例：批次授權「處理中 12 / 40」）。
 - [Result List](components/result-list.md): 使用者在輸入框打字，下面列出結果，用上下鍵選一列、按 Enter 開啟：搜尋結果、最近開啟、建議清單都是這種。
