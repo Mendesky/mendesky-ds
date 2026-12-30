@@ -21,7 +21,7 @@
 | 預設 | 灰字，沒有底色。 |
 | 滑過 | 變成中藍實心底（`--option/hover`）配白字。[Select](select.md)、[Autocomplete](autocomplete.md) 的下拉選項和 [Result List](result-list.md) 的列，滑過也是這個顏色。在 Windows 高對比這類強制色彩模式下，瀏覽器會換掉自訂的底色，這時改在裡面畫一圈 2 px 的系統醒目色框，不塗滿：系統只有一種選取色，滑過也塗滿就跟選中分不出來。 |
 | 按下 | 藍底再深一階（`--option/pressed`），字一樣是白色。強制色彩模式下跟滑過一樣是一圈內框。 |
-| 焦點 | 用鍵盤移到這一項時，跟滑過一樣是中藍底配白字，外圍另外有一圈焦點框。選中的項目不一樣，見下方的選中狀態。放在 [Action Menu](action-menu.md) 裡時，焦點跟著滑鼠：滑鼠真的移到一個可用的項目，焦點就移過去，選單裡永遠只有一列有底色，按 Enter 執行的就是看得到的那一項，跟 Windows、Mac 內建的選單一樣。捲動時滑鼠停著不動，不算移到。停用的項目不會把焦點搶過去；滑鼠移出選單時，焦點留在原來那一項；焦點不在選單裡時（例如 [Action Menu](action-menu.md) 的 `autoFocusFirst` 設成 false、焦點留在錨點的輸入框），也不會被搶進來。中藍底和外圍的焦點框，只在最後一次操作是鍵盤時才出現：用滑鼠點開選單時，第一項雖然有焦點，但不塗色、不畫框。滑鼠停在一項上、改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠底下那一項不算滑過，滑鼠一動就恢復。放在 [Action Menu](action-menu.md) 外面的 [Menu Item](menu-item.md) 照舊：用鍵盤移到時才是這個樣子，焦點不跟著滑鼠。強制色彩模式下跟滑過一樣是一圈內框，外圍不另外畫焦點框。 |
+| 焦點 | 用鍵盤移到這一項時，跟滑過一樣是中藍底配白字，外圍另外有一圈焦點框。選中的項目不一樣，見下方的選中狀態。放在 [Action Menu](action-menu.md) 裡時，焦點跟著滑鼠：滑鼠真的移到一個可用的項目，焦點就移過去，選單裡永遠只有一列有底色，按 Enter 執行的就是看得到的那一項，跟 Windows、Mac 內建的選單一樣。捲動時滑鼠停著不動，不算移到。停用的項目不會把焦點搶過去；滑鼠移出選單時，焦點留在原來那一項；焦點不在選單裡時（例如 [Action Menu](action-menu.md) 的 `autoFocusFirst` 設成 false、焦點留在錨點的輸入框），也不會被搶進來。焦點在選單裡的欄位時也不會被搶走，細節見 [Action Menu](action-menu.md)。中藍底和外圍的焦點框，只在最後一次操作是鍵盤時才出現：用滑鼠點開選單時，第一項雖然有焦點，但不塗色、不畫框。滑鼠停在一項上、改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠底下那一項不算滑過，滑鼠一動就恢復。放在 [Action Menu](action-menu.md) 外面的 [Menu Item](menu-item.md) 照舊：用鍵盤移到時才是這個樣子，焦點不跟著滑鼠。強制色彩模式下跟滑過一樣是一圈內框，外圍不另外畫焦點框。 |
 | 選中 | `selected` 設成 true 時是最深的藍實心底（`--option/selected`）配白字。這一項再被滑過、用鍵盤移到或按下時，底色不變，裡面多一圈 2 px 的藍框（`--option/selected-hover-ring`，跟焦點框同色）；用鍵盤移到時，外圍不再畫焦點框，由這圈內框代替。選中的藍已經是色票裡最深的一階，再換底色就沒有更深的可以用，所以改畫框。選中只靠底色表示，不加打勾或其他符號。`tone` 設成 `danger` 的項目選中時，一樣是選中的樣子。在強制色彩模式下，改用系統的選取色當底色，一樣是實心底，字和那三個變數都換成系統的選取字色（`HighlightText`）；再滑過、移到或按下時，內框改用系統選取色配的字色（`HighlightText`），跟選取底配成一對；用系統的文字色的話，有些對比主題在選取底上只有約 1.4～1.9:1。 |
 | 危險 | `tone` 設成 `danger` 時是紅字（#c94848），圖示也是紅色；加了 `description` 也一樣，只有下面那行說明維持灰色。滑過、用鍵盤移到時是紅色實心底（`--option/danger-hover`）配白字，按下換成深一階的紅底（`--option/danger-pressed`）。強制色彩模式下跟一般項目一樣，滑過、移到、按下都是一圈內框。 |
 | 面板開著 | 設了 `opensPanel` 的選項，`panelOpen` 設成 true 時跟滑過一樣，是中藍實心底配白字；危險項目是滑過時的紅底；設了 `selected` 為 true 的項目維持選中的最深藍底。滑鼠移進旁邊的面板以後，這一項還是亮著，看得出面板是哪一項打開的。停用的選項不會變成這樣。在強制色彩模式下，藍底會被瀏覽器換掉，這時改用系統的選取色當底色，跟選中一樣，危險項目、滑過、按下時也是；Windows 原生選單打開子選單時，那一項也是這樣。 |
@@ -35,11 +35,11 @@
 - 跟這組單選不同類的動作，例如排序選單裡的「還原預設」，放在最後一列，上面用一條分隔線隔開，分隔線標成 role="separator"。
 - 刪除、封存這類危險動作，`tone` 設成 `danger`，文字也要寫清楚會做什麼，不要只靠紅色讓人看出危險。
 - 選項暫時不能用時設 `disabled`。停用的選項在選單裡鍵盤還停得到，用報讀軟體的人也聽得到有這一項。
-- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=menu-item--disabled&viewMode=story)）
-- 選項下方不想放字時，把原因寫在 `disabledReason`：滑過或用方向鍵移到才出現在右側。滑鼠、鍵盤、觸控、報讀軟體都拿得到原因。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=menu-item--disabled-reason&viewMode=story)）
-- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
+- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=menu-item--disabled&viewMode=story)）
+- 選項下方不想放字時，把原因寫在 `disabledReason`：滑過或用方向鍵移到才出現在右側。滑鼠、鍵盤、觸控、報讀軟體都拿得到原因。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=menu-item--disabled-reason&viewMode=story)）
+- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
 - 按了以後選單內容會換掉、要留在選單裡的選項，設 `keepMenuOpen`，例如 [Action Menu](action-menu.md) 載入失敗時的「重試」：按了選單不關，回到載入中的骨架。一般動作不要設，執行完就該關選單。
-- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/iframe.html?id=menu-item--details&viewMode=story)）
+- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/iframe.html?id=menu-item--details&viewMode=story)）
 - 要在文字後面標出類型或狀態，就把 [Label](label.md) 放進自訂內容。顏色設成 LightWhite 的標籤，底色變深時會自動變成白字，不用自己寫滑過、選中的樣式；GreyOutline、Transparent 這類灰字標籤不會跟著變，疊在深色底上會看不清楚。
 
 ### 不要這樣做
@@ -56,13 +56,13 @@
 
 ## 用法
 
-### Angular（v0.27.0）
+### Angular（v0.27.1）
 
 `app-menu-item`
 
 label（必填）· description · icon · tone: neutral|danger · [disabled] · disabledReason · [selected]: boolean|null（null＝一般動作）· opensPanel: 'dialog'|null · [panelOpen] · [keepMenuOpen]（點了不關選單） · [details]: string[]（補充說明面板） · (itemClick) · 文字後面可投影 app-label
 
-[在範例網站看全部 15 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.0/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 15 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.27.1/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -184,7 +184,7 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 - app-menu-item 透過注入（MENU_CONTEXT）找外層的 app-action-menu 登記：直接寫在 app-action-menu 的內容裡（包在 @if、@for、*ngFor 裡也可以），那個動作選單就變成選單模式；寫在 app-action-menu 外面就是選單外的單選按鈕。只找同一個範本：寫在你自己元件範本裡的 app-menu-item，就算那個元件被放進 app-action-menu，也一樣是選單外的按鈕，不會把外面的浮層變成選單；用 ViewContainerRef.createComponent 或 NgComponentOutlet 動態建立的也一樣。
 - **注意**：要聽 (itemClick)，不要在 app-menu-item 上聽 (click)。停用的項目沒有用原生 disabled，裡面按鈕的 click 事件照樣會冒到外框，(click) 在停用時也會觸發。
 - 狀態顏色跟 app-select 的下拉選項、app-autocomplete 的選項、app-result-list 的列共用同一組 --option/* token（2026-12-14 提案 C）：滑過、鍵盤移到是中藍底白字（--option/hover），按下深一階（--option/pressed），選中是最深藍底白字（--option/selected）。鍵盤移到時除了中藍底，外側的焦點框照舊畫；選中的項目再滑過、鍵盤移到、按下時，底色不變，改畫 2px 內框（--option/selected-hover-ring）。強制色彩模式（Windows 高對比）下滑過、鍵盤移到、按下改畫系統醒目色內框，選中用系統選取色實心底，兩者分得出來。
-- 在 app-action-menu 裡，焦點跟著滑鼠，選單裡永遠只有一列有底色（2026-12-14 選定，跟 Windows、Mac 內建選單一樣）。滑鼠移到可用的項目，焦點就移過去，按 Enter 執行的就是看到的那一項；停用的項目不搶焦點，滑鼠移出選單焦點留在原處；焦點不在選單裡時（例如 autoFocusFirst 設 false、焦點留在錨點輸入框）不搶。捲動時滑鼠停著不動不算移動。「鍵盤移到」的底色和外側焦點框只在最後一次操作是鍵盤時才有：用滑鼠點開選單時第一項有焦點但不塗色，Safari 也一樣。滑鼠停在一項上改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠下那一項不算滑過，滑鼠一動就恢復。報讀軟體會念出滑鼠移到的那一項。選單外的 app-menu-item 照舊：鍵盤焦點的底色看瀏覽器的鍵盤焦點（:focus-visible），焦點不跟著滑鼠。
+- 在 app-action-menu 裡，焦點跟著滑鼠，選單裡永遠只有一列有底色（2026-12-14 選定，跟 Windows、Mac 內建選單一樣）。滑鼠移到可用的項目，焦點就移過去，按 Enter 執行的就是看到的那一項；停用的項目不搶焦點，滑鼠移出選單焦點留在原處；焦點不在選單裡時（例如 autoFocusFirst 設 false、焦點留在錨點輸入框）不搶；焦點在選單裡的欄位時也不搶（輸入框、多行輸入框、下拉、日期欄位、可編輯區；勾選框和單選鈕不算）。捲動時滑鼠停著不動不算移動。「鍵盤移到」的底色和外側焦點框只在最後一次操作是鍵盤時才有：用滑鼠點開選單時第一項有焦點但不塗色，Safari 也一樣。滑鼠停在一項上改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠下那一項不算滑過，滑鼠一動就恢復。報讀軟體會念出滑鼠移到的那一項。選單外的 app-menu-item 照舊：鍵盤焦點的底色看瀏覽器的鍵盤焦點（:focus-visible），焦點不跟著滑鼠。
 - 投影進來的 app-label：透明底的（LightWhite、Transparent、GreyOutline）字直接畫在項目的底色上，字色來自 CSS 變數 --text/body、--text/title、--text/body-light。滑過、鍵盤移到、按下、選中、面板開著時元件把這三個變數改成白色，標籤字跟著變白；停用時改成灰 50，跟標題一樣。有自己底色的標籤（White、Grey16、Grey25、Green 這類）字色跟自己的底配，不會變白。自訂內容用這三個變數的字也一樣會變；寫死顏色的不會變。
 - ancestorAnchorEl 要的是元素，不是元件。用 viewChild('exportItem', { read: ElementRef }) 取到 ElementRef，傳它的 nativeElement（app-menu-item 的元素）；不傳的話，點面板裡面會把外面的選單當成點外面關掉，再按一次「匯出」也會先關掉面板、放開時又打開。
 - 補充說明面板由外層的 app-action-menu 畫，搬到 body 底下，所以一個選單同時只有一塊。面板寬 320px，放在選單右邊隔 8px、頂端對齊那一列；右邊放不下改放左邊，下面放不下往上移。左右都放不下 320px 時放在空間大的那邊、縮窄到放得下，不到 200px 就不顯示；面板不蓋住選單，疊放層級跟選單一樣。頁面捲動、選單移動或視窗大小改變時跟著重新對齊。點面板算點在選單裡：選單不關，底下的東西也不會被點到，焦點留在選單的那一項。觸控裝置上不顯示（條件是 (hover: none) and (pointer: coarse)），所以一定要知道的事不要只寫在 details。
@@ -201,7 +201,7 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 - **鍵盤**：放在選單外面時，它就是一般的按鈕：Tab 移過來，按 Enter 或空白鍵觸發。
 - **鍵盤**：設了 `details` 的選項，用方向鍵移過來時，選單旁邊會出現它的補充說明面板，移到下一項就換成下一項的。用鍵盤打開選單時，焦點停在第一項，面板也立刻出現。用滑鼠點開時，焦點一樣停在第一項，但面板不出現，要滑過選項或按方向鍵才出現；元件記得最後一次是按鍵盤還是按滑鼠，靠這個分辨。
 - **焦點**：用鍵盤移到這一項時，底色跟滑過一樣變成中藍，外圍另外有一圈焦點框。選中的項目改成裡面一圈 2 px 的藍框，外圍不畫焦點框。
-- **焦點**：放在 [Action Menu](action-menu.md) 裡時，焦點跟著滑鼠：滑鼠真的移到一個可用的項目，焦點就移過去，選單裡永遠只有一列有底色，按 Enter 執行的就是看得到的那一項，跟 Windows、Mac 內建的選單一樣。捲動時滑鼠停著不動，不算移到。停用的項目不會把焦點搶過去；滑鼠移出選單時，焦點留在原來那一項；焦點不在選單裡時（例如 [Action Menu](action-menu.md) 的 `autoFocusFirst` 設成 false、焦點留在錨點的輸入框），也不會被搶進來。中藍底和外圍的焦點框，只在最後一次操作是鍵盤時才出現：用滑鼠點開選單時，第一項雖然有焦點，但不塗色、不畫框。滑鼠停在一項上、改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠底下那一項不算滑過，滑鼠一動就恢復。報讀軟體會念出滑鼠移到的那一項，原生選單也是這樣。Esc、Tab 關掉選單後，焦點照樣回到打開選單的按鈕。
+- **焦點**：放在 [Action Menu](action-menu.md) 裡時，焦點跟著滑鼠：滑鼠真的移到一個可用的項目，焦點就移過去，選單裡永遠只有一列有底色，按 Enter 執行的就是看得到的那一項，跟 Windows、Mac 內建的選單一樣。捲動時滑鼠停著不動，不算移到。停用的項目不會把焦點搶過去；滑鼠移出選單時，焦點留在原來那一項；焦點不在選單裡時（例如 [Action Menu](action-menu.md) 的 `autoFocusFirst` 設成 false、焦點留在錨點的輸入框），也不會被搶進來。焦點在選單裡的欄位時也不會被搶走，細節見 [Action Menu](action-menu.md)。中藍底和外圍的焦點框，只在最後一次操作是鍵盤時才出現：用滑鼠點開選單時，第一項雖然有焦點，但不塗色、不畫框。滑鼠停在一項上、改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠底下那一項不算滑過，滑鼠一動就恢復。報讀軟體會念出滑鼠移到的那一項，原生選單也是這樣。Esc、Tab 關掉選單後，焦點照樣回到打開選單的按鈕。
 - **焦點**：放在 [Action Menu](action-menu.md) 裡時，選單一打開，焦點就停在 `selected` 為 true 的那一項；沒有選中項才停在第一項。[Action Menu](action-menu.md) 的 `autoFocusFirst` 設成 false 時，焦點不會移進選單，由呼叫端自己帶進去。關掉之後焦點回到哪裡，看 [Action Menu](action-menu.md) 的無障礙說明。
 - **報讀軟體**：放在 [Action Menu](action-menu.md) 裡時，念出 `label` 和「選單項目」。設了 `selected` 的單選項，另外念出已選取或未選取。
 - **報讀軟體**：接在文字後面的自訂內容也算進名稱，報讀軟體會接在 `label` 後面一起念，例如「項目 C 已封存」。
