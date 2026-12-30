@@ -6,7 +6,7 @@ export const statusDotSpec: ComponentSpec = {
   group: '展示元件',
   when: '在表格、清單和圖例裡，表示一筆作業走到哪一步。形狀和顏色一起變。要用有底色的膠囊標示分類或狀態時，用 #label；標示未讀時，用 #badge。',
   notes: [
-    { type: 'warn', content: '「需注意」和「失敗」形狀相同，只有顏色不同。旁邊要有文字，或在說明裡寫出原因。' },
+    { type: 'warn', content: '「需注意」和「失敗」形狀相同，只有顏色不同。旁邊要有看得到的文字。只寫在滑過才出現的提示框裡不算：觸控裝置上看不到。' },
     { type: 'info', content: '`label` 一定要給。沒有顯示在畫面上時，報讀軟體照樣會念。' },
     { type: 'info', content: '顏色對白底、對選取列的淡藍底 #eef9ff 都至少 3:1（WCAG 1.4.11）。不要改用更淺的灰或藍。' },
   ],
