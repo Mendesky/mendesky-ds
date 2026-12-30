@@ -33,13 +33,13 @@
 
 ## 用法
 
-### Angular（v0.31.0）
+### Angular（v0.31.1）
 
 `app-label`
 
 color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purple|GreenOutline|Kanban×5 等（完整值域見 props）· size: XXS|XS|S|M|L · shape: default|round（全圓角） · text · [showLeftIcon] leftIconName（指定左側 app-icon，覆蓋內建打勾）· [wrap] 長文字折行 / [truncate] 單行省略
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/label--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -52,7 +52,7 @@ color: White|GreyOutline|Grey70|Grey80|SoftBlue|Salmon|Golden|SeaGreen|Red|Purpl
 | `showLeftIcon` | `boolean` | `false` | 顯示內建左側打勾 icon（Done-OK 樣式） |
 | `leftIconName` | `string` | `''` | 指定左側 icon（icon.registry key，如 Alert-Info）；設定時以 app-icon 渲染、覆蓋內建打勾 |
 | `showRightIcon` | `boolean` | `false` | 顯示右側 More（三點）icon |
-| `showNumberedList` | `boolean` | `false` | 顯示左側編號圓形 badge（01） |
+| `showNumberedList` | `boolean` | `false` | 顯示左側編號圓形 badge（01）。一般是深灰圓白字；Salmon90、Grey80、Error、Purple、KanbanArchiving、KanbanArchived 反白，圓形用標籤的字色、數字用標籤的底色。透明底的標籤（LightWhite、Transparent、GreyOutline）放在有底色的列上時，外層用 CSS 變數 --label-dot-bg（圓形）、--label-dot-text（數字）換色，app-menu-item、app-result-list、app-action-menu 已經設好；自己做有底色的列時要一起設。SoftBlue、Blue、SeaGreen、GreenAll、Golden、Salmon、Grey70、KanbanDealClosed 維持深灰圓白字，數字清楚，但圓形跟底色對比多半不到 3:1，不明顯 |
 | `wrap` | `boolean` | `false` | 長文字折行（white-space: normal + max-width: 100% + word-break: break-word），取代預設 nowrap。**text 來自使用者自由輸入時必須開啟**（或改用 truncate） |
 | `truncate` | `boolean` | `false` | 單行截斷（max-width: 100% + overflow hidden + ellipsis）。在無 flex-wrap 的 flex row 內需另給 chip min-width: 0 才生效；建議搭配 appTooltip 讓使用者看得到全文 |
 

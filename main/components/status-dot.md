@@ -13,7 +13,7 @@
 
 ### 可以這樣做
 
-- 在表格附近放一份圖例，讓使用者對得到每種形狀的意思。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=status-dot--legend&viewMode=story)）
+- 在表格附近放一份圖例，讓使用者對得到每種形狀的意思。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=status-dot--legend&viewMode=story)）
 
 ### 不要這樣做
 
@@ -22,13 +22,13 @@
 
 ## 用法
 
-### Angular（v0.31.0）
+### Angular（v0.31.1）
 
 `app-status-dot`
 
 status: done|part|empty|warn|fail|na · label（必填）· size: 12|16|24|32|36|48 · [showLabel]
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/status-dot--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/status-dot--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

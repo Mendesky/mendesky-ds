@@ -23,7 +23,7 @@
 
 ### 可以這樣做
 
-- 同一個清單裡，每個人都用一樣的單位層級和順序，使用者才能上下比較。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/iframe.html?id=person-info--list&viewMode=story)）
+- 同一個清單裡，每個人都用一樣的單位層級和順序，使用者才能上下比較。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=person-info--list&viewMode=story)）
 
 ### 不要這樣做
 
@@ -32,13 +32,13 @@
 
 ## 用法
 
-### Angular（v0.31.0）
+### Angular（v0.31.1）
 
 `app-person-info`
 
 name（必填）· photo · departments: string[] · jobTitle · extension · note
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/person-info--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/person-info--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.0）
+### Angular（v0.31.1）
 
 `app-radio-chip`
 
 text size: s|m · [showRadio] [showCancel] · (cancelClick) · CVA 控制 selected/isDisabled
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.0/components/?path=/docs/radio-chip--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/radio-chip--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -21,7 +21,7 @@ text size: s|m · [showRadio] [showCancel] · (cancelClick) · CVA 控制 select
 | `text` | `string` | `''` | 顯示文字 |
 | `size` | `RadioChipSize` | `'s'` | 'm' \| 's' \| 'xs' |
 | `showRadio` | `boolean` | `true` | 是否顯示左側 Radio 圓圈圖示 |
-| `showCancel` | `boolean` | `false` | 選中後右側顯示 × 取消按鈕 |
+| `showCancel` | `boolean` | `false` | 選中後右側顯示 × 取消按鈕，報讀名稱是「取消選取」加上 text。用鍵盤取消後，焦點回到標籤本身 |
 | `(cancelClick)` | `EventEmitter<void>` |  | 點擊 × 按鈕時觸發，由父層清空選中值 |
 
 #### 程式碼範例
