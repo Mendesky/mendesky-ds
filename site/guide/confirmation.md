@@ -99,10 +99,13 @@ this.toast.show({
 | --- | --- | --- |
 | 確認視窗裡，按下去就執行 | 實心紅，`variant="filled"` | 「封存此項目」 |
 | 直接放在頁面上，按下去先跳確認視窗 | 外框紅，`variant="outlined"` | 提示列上的「撤回申請」 |
+| 直接放在頁面上，按下去就執行，再給「復原」 | 外框紅，`variant="outlined"` | 工具列上的「移除項目」 |
 | 選單裡的選項 | 紅字，用 <ComponentLink id="menu-item" />，`tone="danger"` | 「刪除此項目」 |
 
 - 用 <ComponentLink id="dialog" /> 時，`propClass="Warning"` 的確認按鈕就是實心紅，不用自己放。
 - 淺底的危險按鈕（`variant="tonal"`）先不用。它平常是淺灰底，容易看成一般按鈕；頁面上的危險操作一律用外框紅，使用者只要認一種樣子。
+- 沒有框的紅字按鈕（`variant="ghost"`）不要放在頁面上。紅字只用在選單裡的選項。
+- Vue 試做版 v0.4.0 還沒有外框紅：`variant="outlined"` 配 `color="danger"` 時，紅字和紅框都不會出現。要等 Vue 版換到新的本體才能照這張表做。
 
 ### 前提聲明：勾選後才能繼續
 

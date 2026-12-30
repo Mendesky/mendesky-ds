@@ -110,7 +110,7 @@ export const DS_TOKENS: TokenGroup[] = [
         name: '--button\\/text-danger',
         value: '#a53b3b',
         dark: '#f08080',
-        desc: '淺灰底的危險按鈕上的紅字',
+        desc: '只給淺灰底的危險按鈕（tonal）用的紅字，這種外觀目前先不用。外框、無框的危險按鈕用 --text/error',
       },
       {
         name: '--button\\/disabled-bg',
