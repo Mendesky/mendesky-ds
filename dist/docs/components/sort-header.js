@@ -14,6 +14,7 @@ export const sortHeaderSpec = {
         { type: 'info', content: '`leftIcon` 在欄名前面放一個圖示，用來標示這一欄的類別。它一直顯示，不代表排序方向。' },
         { type: 'info', content: '列表有沒有表格結構，報讀的做法不同，見無障礙。元件只在出現的那一刻看外層有沒有標成表格列（任何一層外層元素帶 role="row"），之後不會再判斷。原生的 `<tr>` 不算。' },
         { type: 'info', content: '放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。' },
+        { type: 'info', content: '這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。' },
     ],
     anatomy: [
         { name: '前置圖示', description: '有給 `leftIcon` 才出現。12px，顏色跟欄名一樣。' },
@@ -22,7 +23,7 @@ export const sortHeaderSpec = {
     ],
     states: [
         { name: '沒在排序', description: '跟一般表頭一樣是淺灰字，看不到排序圖示。' },
-        { name: '滑過', description: '底色 `--surface/subtle`、字更明顯（淺色模式變深，深色模式變亮；Angular v0.31.1（含）以前的版本還沒有這個深色樣式），出現排序圖示，看得出這一欄可以點。' },
+        { name: '滑過', description: '底色 `--surface/subtle`、字更明顯（淺色模式變深，深色模式變亮），出現排序圖示，看得出這一欄可以點。' },
         { name: '焦點', description: '用鍵盤停到按鈕上時出現 2px `--button/action` 外框（離按鈕 1px），也出現排序圖示。' },
         { name: '升冪', description: '`sort` 的 key 等於這一欄、方向是升冪：動作色、半粗，顯示升冪圖示。滑過時仍是動作色。' },
         { name: '降冪', description: '同上，顯示降冪圖示。' },

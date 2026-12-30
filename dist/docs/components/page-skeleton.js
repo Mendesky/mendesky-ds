@@ -14,7 +14,7 @@ export const pageSkeletonSpec = {
         },
         {
             type: 'info',
-            content: '閃光條的顏色是 `--skeleton/base` 和 `--skeleton/shine`，深淺各有一組值，只要用 `.sk-shimmer` 就會跟著換。它是裝飾，不受 3:1 限制；深色時只比底亮一點，不會變成一大片亮塊。Angular v0.31.1（含）以前的版本，深色時閃光條還是淺色的。',
+            content: '閃光條的顏色是 `--skeleton/base` 和 `--skeleton/shine`，深淺各有一組值，`.sk-shimmer` 會跟著 `data-theme` 換；本體 v0.23.3（含）以前的版本寫死淺灰，深色時不會換。它是裝飾，不受 3:1 限制。深色的值是配深色的頁面、卡片、面板挑的，只比底亮一點；放在還沒有深色樣式的白底元件裡（例如 #data-table），會變成白底上的深色條。',
         },
     ],
     customTables: [

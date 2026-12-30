@@ -20,7 +20,7 @@ export const inlineConfirmSpec: ComponentSpec = {
     },
     {
       type: 'info',
-      content: '深色模式：勾選後是 `--button/action-fill`（#287ea9）底白字，滑過加一圈 1px 白線；淺色模式是整體壓暗 8%。「（選填）」用 `--text/body-light`，勾選後是全白，不變淡。Angular v0.31.1（含）以前的版本還沒有這個深色樣式。',
+      content: '深色模式：勾選後是 `--button/action-fill`（#287ea9）底白字，滑過加一圈 1px 白線；淺色模式是整體壓暗 8%。「（選填）」用 `--text/body-light`，勾選後是全白，不變淡。這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。',
     },
   ],
   customTables: [
