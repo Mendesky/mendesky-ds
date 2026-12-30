@@ -1205,6 +1205,18 @@ export const DS_TOKENS: TokenGroup[] = [
     ],
   },
   {
+    group: '色票 — Yellow',
+    desc: 'Palette: Yellow',
+    palette: true,
+    tokens: [
+      {
+        name: '--color\\/yellow\\/50',
+        value: '#ffc21a',
+        desc: '狀態點「需注意」三角形的底色。對白底只有 1.62:1，一定要加深色外框，不能單獨用來畫圖形或文字',
+      },
+    ],
+  },
+  {
     group: '色票 — Gold',
     desc: 'Palette: Gold',
     palette: true,
