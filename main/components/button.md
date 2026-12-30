@@ -43,6 +43,7 @@
 ### 不要這樣做
 
 - 用淺底的危險按鈕（`variant="tonal"` 配 `color="danger"`）。它平常是淺灰底，容易看成一般按鈕。頁面上的危險操作用 `outlined`，確認視窗裡最後一步用 `filled`，選單裡用 [Menu Item](menu-item.md)。
+- 在頁面上用沒有框的紅字按鈕（`variant="ghost"` 配 `color="danger"`）放危險操作。頁面上一律用 `outlined`，紅字只留給選單裡的選項，那裡用 [Menu Item](menu-item.md)。
 - 只放圖示，卻沒給 `ariaLabel`。報讀軟體會念不出這顆按鈕叫什麼，開發模式下 console 也會警告你。這種按鈕通常直接用 [Icon Button](icon-btn.md) 就好；真的要用按鈕的外觀，`ariaLabel` 一定要補上。
 - 在按鈕裡面再塞連結、按鈕或勾選框。用鍵盤或報讀軟體的人，沒辦法單獨操作裡面那一個。
 - 以為設了 `shortcut`，按快速鍵就會觸發。它只會在按鈕上顯示一段提示文字，真正的快速鍵要自己另外綁。
@@ -282,8 +283,9 @@ variant: filled|tonal|outlined|ghost|elevated · color: primary|success|danger|n
 | 操作語意 | variant / color | 視覺特徵 | 實際範例 |
 | --- | --- | --- | --- |
 | 取消 / 關閉 / 還原 / 清除 | elevated | 白底毛玻璃，低視覺重量，暗示「可退出」 | 取消、清除篩選、重設、上一步 |
-| 逆流程 / 危險操作（表單確認按鈕） | filled / danger | 紅底實心，高警示感 | 刪除確認、封存確認（Dialog 內） |
-| 逆流程 / 危險操作（選單列表項目） | 不用按鈕，改用 [Menu Item](menu-item.md)，tone 設 danger | 紅色文字，無背景，適合選單密集排列 | [Action Menu](action-menu.md) 裡的刪除、封存 |
+| 逆流程 / 危險操作（確認視窗裡的最後一步） | filled / danger | 紅底實心，高警示感 | 刪除確認、封存確認（Dialog 內） |
+| 逆流程 / 危險操作（直接放在頁面上） | outlined / danger | 白底紅字紅框，看得出危險，重量低於確認視窗裡的實心紅 | 撤回申請、移除項目 |
+| 逆流程 / 危險操作（選單列表項目） | 不用按鈕，改用 [Menu Item](menu-item.md)，tone 設 danger | 紅色文字，無背景，適合選單密集排列；頁面上不用這種 | [Action Menu](action-menu.md) 裡的刪除、封存 |
 | 完成階段任務（里程碑） | filled / success | 綠底實心，傳達「達成」與「正向推進」 | 送出申請、發布、完成並開始填寫 |
 | 一般往下推進 / 搜尋 / 主要動作 | filled / primary | 深藍底實心配白字，主要動作視覺重量最高 | 下一步、套用、登入、查詢 |
 | 情境捷徑（卡片內輔助操作） | tonal / neutral | 灰底軟質感，hover 變灰實心，低調工具感，不與 CTA 競爭 | 同上方地址、從範本匯入、套用預設值 |
