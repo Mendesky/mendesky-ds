@@ -71,6 +71,7 @@
 - [Footer](components/footer.md): 登入頁與 Shell 共用頁尾。
 - [Icon](components/icon.md): 所有圖示顯示。
 - [Kanban Minimap](components/kanban-minimap.md): Kanban 欄位縮略導覽。
+- [Keycap 按鍵標示](components/keycap.md): 在說明文字或操作提示裡標出要按哪個鍵。
 - [Label](components/label.md): 狀態、分類標籤。
 - [List](components/list.md): 階層式資料展示。
 - [List Tag](components/list-tag.md): 清單項目附帶徽章標記。
@@ -81,6 +82,7 @@
 - [Result List](components/result-list.md): 使用者在輸入框打字，下面列出結果，用上下鍵選一列、按 Enter 開啟：搜尋結果、最近開啟、建議清單都是這種。
 - [Sort Header](components/sort-header.md): 列表表頭裡可點擊排序的一格。
 - [Spinner](components/spinner.md): 一個動作已經送出、正在等結果，又不知道要等多久時用，例如等後端存檔、等檔案產生。
+- [Status Dot 狀態點](components/status-dot.md): 在表格、清單和圖例裡，表示一筆作業走到哪一步。
 
 ## 工具
 
