@@ -91,4 +91,4 @@ checked indeterminate · size: s|m|l · label · ariaLabel · disabled · @check
 - 點擊後元件會先自己清掉 indeterminate，之後以呼叫端傳入的值為準。
 - 顏色：沒有＝text/body；全有、部分＝Color/Green/80。不用 Color/Green/70（#74ae3e），因為白色勾放在上面只有 2.67:1，達不到 WCAG 1.4.11 的 3:1。
 - 圖示與 [Check Chip](check-chip.md) 共用同一組 registry：CheckBox／CheckBoxOn／CheckBoxMixed。
-- 放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。
+- 放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。Vue 版還沒有這個屬性。

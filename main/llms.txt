@@ -64,6 +64,7 @@
 - [Action Menu](components/action-menu.md): 右鍵或 More 按鈕展開的浮層，有兩種用法。
 - [Avatar](components/avatar.md): 用戶頭像、個人資料。
 - [Badge](components/badge.md): 未讀徽章：疊在按鈕或項目的右上角，表示「有未讀」或「未讀幾則」。
+- [Channel Icon 通路圖示](components/channel-icon.md): 在表格和清單裡，用一個小色塊表示某個聯絡管道（LINE、Email）能不能用。
 - [Ctrl Bar](components/ctrl-bar.md): 頁面或區塊頂部的操作列，左側放篩選/toggle，右側放搜尋/切換。
 - [Data Table 資料表格](components/data-table.md): 要一列一列比較好幾個欄位，或要照某一欄排序時用。
 - [Divider](components/divider.md): 區塊分隔。
