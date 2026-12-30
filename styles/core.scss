@@ -469,6 +469,9 @@
   --option\/selected: #a1e0ff;
   --option\/text-on-selected: #073045;
   --option\/selected-hover-ring: #1a6489;
+  /* 危險項在深色面板上亮一階（Red 85、Red 90）：滑過的底對面板 3.14:1，看得出移到哪一列；白字 4.66:1、6.39:1 */
+  --option\/danger-hover: #c94848;
+  --option\/danger-pressed: #a53b3b;
   --label\/primary: #2f7f8a;
   --label\/accent-golden: #8a6d33;
   --label\/accent-salmon: #9a5544;

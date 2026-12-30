@@ -56,7 +56,7 @@ const PAIRS = [
   ...['label/secondary', 'label/secondary-dark', 'label/grey-16', 'label/grey-25'].map((l) => ['label/text', l, 4.5]),
   ['label/warning', 'label/secondary', 4.5], ['label/outline-green', 'label/secondary', 4.5],
   ['option/text-on-selected', 'option/selected', 4.5], ['option/selected', 'surface/panel', 3], ['option/selected', 'option/hover', 3],
-  ['option/hover', 'surface/panel', 3], ['option/selected-hover-ring', 'option/selected', 3],
+  ['option/hover', 'surface/panel', 3], ['option/danger-hover', 'surface/panel', 3], ['option/selected-hover-ring', 'option/selected', 3],
   ...['surface/page', 'surface/card', 'surface/panel', 'input/background'].flatMap((s) => [['border/control', s, 3], ['border/control-strong', s, 3], ['focus-ring-color', s, 3]]),
   ...['surface/page', 'surface/card', 'surface/panel', 'surface/subtle', 'surface/strong'].map((s) => ['button/text', s, 4.5]),
   ['button/text-danger', 'surface/subtle', 4.5],
@@ -73,12 +73,17 @@ test('深色值的每一組前景與底都過門檻（文字 4.5、圖形與框�
   assert.deepEqual(bad.map((x) => `${x.f} 配 ${x.b}：${x.r.toFixed(2)}，要 ${x.min}`), []);
 });
 
-/** 已知還沒過的組合：[前景, 底, 門檻, 什麼時候處理]。過了就要從這裡拿掉，移到 PAIRS */
+/** 已知還沒過的組合：[前景, 底, 門檻, 理由或什麼時候處理]。過了就要從這裡拿掉，移到 PAIRS */
 const KNOWN_FAILS = [
-  ['option/danger-hover', 'surface/panel', 3, '選單那一批：危險選項滑過的紅底，在深色選單上看不清楚移到哪一列'],
-  ['option/danger-pressed', 'surface/panel', 3, '選單那一批：危險選項按下的底'],
-  ['option/pressed', 'surface/panel', 3, '選單那一批：選項按下的底'],
+  ['option/danger-pressed', 'surface/panel', 3, '按住當下才有的底，放開就回到滑過的底；再亮就跟滑過分不出來'],
+  ['option/pressed', 'surface/panel', 3, '同上'],
 ];
+test('深色時，選項按下的底跟滑過的底至少差 1.3 倍，按下去看得出變化', () => {
+  for (const [hover, pressed] of [['option/hover', 'option/pressed'], ['option/danger-hover', 'option/danger-pressed']]) {
+    const r = contrast(color(`--${hover}`, 'dark'), color(`--${pressed}`, 'dark'));
+    assert.ok(r >= 1.3, `${pressed} 跟 ${hover} 只差 ${r.toFixed(2)}`);
+  }
+});
 /** 不要求對比的 token，附理由 */
 const EXEMPT = {
   停用狀態: ['text/disabled', 'button/disabled-bg', 'button/disabled-text', 'input/disabled'],
@@ -94,7 +99,7 @@ test('已知還沒過的組合真的還沒過；過了就移到 PAIRS', () => {
 const SAME = [
   'text/body-lightest', 'text/on-fill', 'border/secondary', 'button/action', 'button/action-hover', 'button/action-light', 'button/primary', 'button/primary-pressed',
   'button/success', 'button/success-light', 'button/success-dark-hover', 'button/success-darker-actived', 'button/warning', 'button/error',
-  'label/accent-salmon-dark', 'badge/unread', 'icon/white', 'option/hover', 'option/pressed', 'option/danger-hover', 'option/danger-pressed', 'option/text-on-fill',
+  'label/accent-salmon-dark', 'badge/unread', 'icon/white', 'option/hover', 'option/pressed', 'option/text-on-fill',
   'status/done', 'status/warn',
 ];
 /** 還沒有深色值。名字帶「白」的同時被當底色和字用，不能直接翻成深色：元件改用 --surface/*、--text/on-fill 後就不再用到 */
