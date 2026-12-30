@@ -19,7 +19,7 @@ export const breadcrumbSpec = {
             rows: [
                 ['前面的節', '名稱和圖示 `--text/body`', '名稱和圖示換 `--text/secondary`，名稱加底線', '2px 藍框'],
                 ['最後一節', '名稱和圖示 `--text/headings`，名稱中等粗', '—', '—'],
-                ['切換鈕', '同最後一節，右邊向下箭頭 `--icon/body`', '疊一層 5% 的深色', '2px 藍框'],
+                ['切換鈕', '同最後一節，右邊向下箭頭 `--icon/body`', '疊一層 5% 的深色（深色模式是 `--surface/subtle`）', '2px 藍框'],
                 ['分隔箭頭', '`--border/primary-darker`', '—', '—'],
                 ['切換選單的頁面', '同 #side-nav 子選單的子頁面', '同 #side-nav 子選單的子頁面', '2px 藍框'],
             ],
@@ -43,7 +43,7 @@ export const breadcrumbSpec = {
     ],
     states: [
         { name: '平常', description: '見「顏色」表。' },
-        { name: '滑過', description: '前面的節名稱加深並加底線；切換鈕疊一層 5% 的深色。最後一節沒有切換選單時不能點，滑過不變。' },
+        { name: '滑過', description: '前面的節名稱更明顯並加底線（淺色模式變深，深色模式變亮）；切換鈕疊一層 5% 的深色（深色模式是 `--surface/subtle`，#262d37；Angular v0.31.1（含）以前的版本還沒有這個深色樣式）。最後一節沒有切換選單時不能點，滑過不變。' },
         { name: '焦點', description: '用鍵盤停到前面的節、切換鈕、切換選單的頁面時出現 2px 藍框。' },
         { name: '切換選單打開', description: '切換鈕的向下箭頭不變，選單出現在切換鈕下方。點選單外面、按 Esc、選了一頁，選單收起。' },
         { name: '縮短', description: '整列放不下時，前面的節先縮短成刪節號，目前頁面最後才縮。' },

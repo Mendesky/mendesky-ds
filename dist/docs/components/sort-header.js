@@ -22,7 +22,7 @@ export const sortHeaderSpec = {
     ],
     states: [
         { name: '沒在排序', description: '跟一般表頭一樣是淺灰字，看不到排序圖示。' },
-        { name: '滑過', description: '淺灰底、字變深，出現排序圖示，看得出這一欄可以點。' },
+        { name: '滑過', description: '底色 `--surface/subtle`、字更明顯（淺色模式變深，深色模式變亮；Angular v0.31.1（含）以前的版本還沒有這個深色樣式），出現排序圖示，看得出這一欄可以點。' },
         { name: '焦點', description: '用鍵盤停到按鈕上時出現 2px `--button/action` 外框（離按鈕 1px），也出現排序圖示。' },
         { name: '升冪', description: '`sort` 的 key 等於這一欄、方向是升冪：動作色、半粗，顯示升冪圖示。滑過時仍是動作色。' },
         { name: '降冪', description: '同上，顯示降冪圖示。' },

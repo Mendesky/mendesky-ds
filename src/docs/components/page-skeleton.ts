@@ -14,6 +14,10 @@ export const pageSkeletonSpec: ComponentSpec = {
       type: 'info',
       content: '報讀軟體不念骨架裡的方塊。元件外層自動帶 `aria-busy="true"`，不用自己加；它不會念出「載入中」，要念的話由頁面自己放一段狀態文字。',
     },
+    {
+      type: 'info',
+      content: '閃光條的顏色是 `--skeleton/base` 和 `--skeleton/shine`，深淺各有一組值，只要用 `.sk-shimmer` 就會跟著換。它是裝飾，不受 3:1 限制；深色時只比底亮一點，不會變成一大片亮塊。Angular v0.31.1（含）以前的版本，深色時閃光條還是淺色的。',
+    },
   ],
   customTables: [
     {

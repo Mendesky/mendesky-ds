@@ -137,6 +137,18 @@ export const DS_TOKENS: TokenGroup[] = [
         desc: '選中的選項上的字。深色的選中底是淺藍，所以用深藍字',
       },
       {
+        name: '--skeleton\\/base',
+        value: '#f0f0f0',
+        dark: '#2d343e',
+        desc: '載入骨架閃光條的底色。裝飾，不當文字或框線用',
+      },
+      {
+        name: '--skeleton\\/shine',
+        value: '#e8e8e8',
+        dark: '#3a424d',
+        desc: '載入骨架閃光條掃過的那一段',
+      },
+      {
         name: '--label\\/grey-16',
         value: '#e8e8e8',
         dark: '#2d343e',
