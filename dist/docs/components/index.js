@@ -15,6 +15,7 @@ import { commandPaletteSpec } from './command-palette.js';
 import { collapsibleSpec } from './collapsible.js';
 import { collapsibleGroupSpec } from './collapsible-group.js';
 import { ctrlBarSpec } from './ctrl-bar.js';
+import { dataTableSpec } from './data-table.js';
 import { datePickerSpec } from './date-picker.js';
 import { dialogSpec } from './dialog.js';
 import { dividerSpec } from './divider.js';
@@ -88,6 +89,7 @@ export const COMPONENT_SPECS = [
     collapsibleSpec,
     collapsibleGroupSpec,
     ctrlBarSpec,
+    dataTableSpec,
     datePickerSpec,
     dialogSpec,
     dividerSpec,
