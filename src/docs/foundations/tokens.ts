@@ -1205,6 +1205,18 @@ export const DS_TOKENS: TokenGroup[] = [
     ],
   },
   {
+    group: '色票 — Orange',
+    desc: 'Palette: Orange',
+    palette: true,
+    tokens: [
+      {
+        name: '--color\\/orange\\/80',
+        value: '#c2650a',
+        desc: '狀態點「需注意」的三角形，對白底 4.07:1。只給圖形用，當文字不夠 4.5:1',
+      },
+    ],
+  },
+  {
     group: '色票 — Gold',
     desc: 'Palette: Gold',
     palette: true,
