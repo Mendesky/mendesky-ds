@@ -19,7 +19,7 @@ export const drawerShellSpec = {
             rows: [
                 [
                     '面板背景',
-                    'rgba(255,255,255,0.3) / backdrop-filter: blur(20px)',
+                    'rgba(255,255,255,0.3) / backdrop-filter: blur(20px)。深色模式是不透明的 --surface/card（#1a1f26）',
                 ],
                 [
                     '邊框 (right)',

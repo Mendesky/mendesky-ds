@@ -76,11 +76,11 @@ export const actionMenuSpec: ComponentSpec = {
       rows: [
         [
           'background',
-          'rgba(255,255,255,0.45) + backdrop-filter: blur(15px)',
+          'rgba(255,255,255,0.45) + backdrop-filter: blur(15px)。深色模式是不透明的 --surface/panel（#232932）：半透明的底，後面是淺色時字會看不清楚',
         ],
         [
           'border',
-          '1px solid var(--border/white)（＝#ffffff 純白，非半透明）',
+          '1px solid var(--border/white)（＝#ffffff 純白，非半透明；深色模式是 #323a45）',
         ],
         [
           'box-shadow',

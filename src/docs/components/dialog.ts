@@ -73,7 +73,7 @@ export const dialogSpec: ComponentSpec = {
         [
           '.dialog-card',
           'background',
-          'rgba(255, 255, 255, 0.8)',
+          'rgba(255, 255, 255, 0.8)；深色模式是不透明的 --surface/card（#1a1f26）',
         ],
         [
           '.dialog-card',

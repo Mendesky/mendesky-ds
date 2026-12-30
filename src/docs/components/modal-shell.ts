@@ -61,11 +61,15 @@ export const modalShellSpec: ComponentSpec = {
       rows: [
         [
           '卡片背景',
-          'rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明 #ffffff）',
+          'rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明的 --surface/card，#ffffff）。深色模式兩種都是不透明的 --surface/card（#1a1f26）',
+        ],
+        [
+          '遮罩（深色模式）',
+          '一般是 rgba(0,0,0,0.5)，加深的（darkBackdrop）是 rgba(0,0,0,0.7)。淺色用的灰藍放在深色頁面上會比頁面還亮',
         ],
         [
           '邊框 / 圓角',
-          'border: 1px solid #fff / border-radius: 16px',
+          'border: 1px solid var(--border/white)（#ffffff，深色模式是 #323a45）/ border-radius: 16px',
         ],
         [
           '陰影',
