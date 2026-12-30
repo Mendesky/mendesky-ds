@@ -87,8 +87,15 @@ test('深色時，選項按下的底跟滑過的底至少差 1.3 倍，按下去
 /** 不要求對比的 token，附理由 */
 const EXEMPT = {
   停用狀態: ['text/disabled', 'button/disabled-bg', 'button/disabled-text', 'input/disabled'],
-  '裝飾的線與底，不靠它辨識': ['border/primary', 'border/primary-dark', 'border/primary-darker', 'border/white', 'color-border', 'color-border-light', 'color-progress-bg'],
+  '裝飾的線與底，不靠它辨識': ['border/primary', 'border/primary-dark', 'border/primary-darker', 'border/white', 'color-border', 'color-border-light', 'color-progress-bg', 'skeleton/base', 'skeleton/shine'],
 };
+
+test('載入骨架的閃光條：比底亮一點，看得出形狀，但不會亮成一片（1.1 到 2.5）', () => {
+  for (const bar of ['skeleton/base', 'skeleton/shine']) for (const s of ['surface/page', 'surface/card', 'surface/panel']) {
+    const r = contrast(color(`--${bar}`, 'dark'), color(`--${s}`, 'dark'));
+    assert.ok(r >= 1.1 && r <= 2.5, `${bar} 配 ${s} 是 ${r.toFixed(2)}`);
+  }
+});
 
 test('已知還沒過的組合真的還沒過；過了就移到 PAIRS', () => {
   const passed = KNOWN_FAILS.filter(([f, b, min]) => contrast(color(`--${f}`, 'dark'), color(`--${b}`, 'dark')) >= min);

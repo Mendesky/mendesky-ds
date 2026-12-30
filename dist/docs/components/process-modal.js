@@ -12,6 +12,10 @@ export const processModalSpec = {
             type: 'info',
             content: 'running 的訊息放在 `role="status"` 的區域裡，報讀軟體會念出訊息（預設「執行中請稍候」）。這個區域一直存在，視窗打開時才填入訊息：區域跟視窗一起出現的話，有些報讀軟體不會念。左側的 #spinner 是裝飾用，不另外念。',
         },
+        {
+            type: 'info',
+            content: '深色模式的遮罩是黑色 50%，比頁面暗；淺色用的灰藍在深色頁面上會比頁面亮。這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。',
+        },
     ],
     a11y: {
         motion: [
@@ -36,8 +40,8 @@ export const processModalSpec = {
                 ],
                 [
                     '背景',
-                    '#ffffff',
-                    '--button/success #538227',
+                    '--surface/card（#ffffff，深色模式是 #1a1f26）',
+                    '--button/success #538227，深淺同色',
                 ],
                 [
                     '圓角',
@@ -56,7 +60,7 @@ export const processModalSpec = {
                 ],
                 [
                     '文字色',
-                    '--text/body #686868',
+                    '--text/body（#686868，深色模式是 #b3bac5）',
                     '#ffffff',
                 ],
             ],

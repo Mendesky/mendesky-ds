@@ -49,6 +49,38 @@ describe('core.scss：骨架屏閃光', () => {
   });
 });
 
+describe('core.scss：骨架屏閃光條的顏色', () => {
+  const root = document.documentElement;
+  let style: HTMLStyleElement;
+  let bar: HTMLElement;
+
+  beforeEach(() => {
+    style = document.createElement('style');
+    style.textContent = coreCss;
+    document.head.append(style);
+    bar = document.createElement('div');
+    bar.className = 'sk-shimmer';
+    document.body.append(bar);
+  });
+  afterEach(() => {
+    root.removeAttribute('data-theme');
+    style.remove();
+    bar.remove();
+  });
+
+  /** 瀏覽器實際算出來的漸層顏色，照順序 */
+  const colors = () => getComputedStyle(bar).backgroundImage.match(/rgba?\([^)]*\)/g);
+
+  it('淺色是原本的兩種灰', () => {
+    expect(colors()).toEqual(['rgb(240, 240, 240)', 'rgb(232, 232, 232)', 'rgb(240, 240, 240)']);
+  });
+
+  it('深色跟著 data-theme 換', () => {
+    root.setAttribute('data-theme', 'dark');
+    expect(colors()).toEqual(['rgb(45, 52, 62)', 'rgb(58, 66, 77)', 'rgb(45, 52, 62)']);
+  });
+});
+
 describe('core.scss：收合動畫 .ds-collapse', () => {
   it('平常用 300ms 轉場開合', () => {
     // 簡寫裡有 var(--ease-enter)，瀏覽器不拆出子屬性的值，所以直接看簡寫

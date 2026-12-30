@@ -59,7 +59,7 @@ export const modalShellSpec = {
             rows: [
                 [
                     '卡片背景',
-                    'rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明的 --surface/card，#ffffff）。深色模式兩種都是不透明的 --surface/card（#1a1f26），Angular v0.31.1（含）以前的版本毛玻璃卡片還沒有這個深色樣式',
+                    'rgba(255,255,255,0.8) / backdrop-filter: blur(7.5px)（僅 frostedGlass=true 時；預設卡片為不透明的 --surface/card，#ffffff）。深色模式兩種都是不透明的 --surface/card（#1a1f26），Angular v0.31.1（含）以前的版本兩種卡片都還是白的',
                 ],
                 [
                     '遮罩',
