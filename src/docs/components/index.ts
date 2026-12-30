@@ -48,6 +48,7 @@ import { numberListSpec } from './number-list.js';
 import { optionCardSpec } from './option-card.js';
 import { optionCardGroupSpec } from './option-card-group.js';
 import { pageSkeletonSpec } from './page-skeleton.js';
+import { personInfoSpec } from './person-info.js';
 import { poProcessSpec } from './po-process.js';
 import { portalTeleportSpec } from './portal-teleport.js';
 import { processModalSpec } from './process-modal.js';
@@ -123,6 +124,7 @@ export const COMPONENT_SPECS: readonly ComponentSpec[] = [
   optionCardSpec,
   optionCardGroupSpec,
   pageSkeletonSpec,
+  personInfoSpec,
   poProcessSpec,
   portalTeleportSpec,
   processModalSpec,
