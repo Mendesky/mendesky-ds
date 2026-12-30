@@ -74,6 +74,7 @@ export const buttonSpec = {
         { text: '按鈕會打開放了 #menu-item 的選單時，`ariaHaspopup` 設成 `menu`，`ariaExpanded` 跟著選單開關設成 true 或 false。這樣報讀軟體才知道按下去會跳出選單；在 Safari 上，選單關掉後也是靠 `ariaHaspopup` 和 `ariaExpanded` 一起認出這顆按鈕、把焦點還給它，少一個就認不出來。' },
     ],
     donts: [
+        { text: '用淺底的危險按鈕（`variant="tonal"` 配 `color="danger"`）。它平常是淺灰底，容易看成一般按鈕。頁面上的危險操作用 `outlined`，確認視窗裡最後一步用 `filled`，選單裡用 #menu-item。' },
         { text: '只放圖示，卻沒給 `ariaLabel`。報讀軟體會念不出這顆按鈕叫什麼，開發模式下 console 也會警告你。這種按鈕通常直接用 #icon-btn 就好；真的要用按鈕的外觀，`ariaLabel` 一定要補上。' },
         { text: '在按鈕裡面再塞連結、按鈕或勾選框。用鍵盤或報讀軟體的人，沒辦法單獨操作裡面那一個。' },
         { text: '以為設了 `shortcut`，按快速鍵就會觸發。它只會在按鈕上顯示一段提示文字，真正的快速鍵要自己另外綁。' },

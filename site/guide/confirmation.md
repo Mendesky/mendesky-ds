@@ -91,6 +91,19 @@ this.toast.show({
 
 觸發確認的那一項放在選單裡時，用 <ComponentLink id="menu-item" /> 做選項，危險項目把 `tone` 設成 `danger`，見 <ComponentLink id="action-menu" /> 說明的「內容元件規範」。
 
+### 危險按鈕用哪種外觀
+
+危險按鈕用 <ComponentLink id="button" />，`color` 設成 `danger`。外觀看它放在哪裡：
+
+| 放在哪裡 | 外觀 | 例子 |
+| --- | --- | --- |
+| 確認視窗裡，按下去就執行 | 實心紅，`variant="filled"` | 「封存此項目」 |
+| 直接放在頁面上，按下去先跳確認視窗 | 外框紅，`variant="outlined"` | 提示列上的「撤回申請」 |
+| 選單裡的選項 | 紅字，用 <ComponentLink id="menu-item" />，`tone="danger"` | 「刪除此項目」 |
+
+- 用 <ComponentLink id="dialog" /> 時，`propClass="Warning"` 的確認按鈕就是實心紅，不用自己放。
+- 淺底的危險按鈕（`variant="tonal"`）先不用。它平常是淺灰底，容易看成一般按鈕；頁面上的危險操作一律用外框紅，使用者只要認一種樣子。
+
 ### 前提聲明：勾選後才能繼續
 
 下面的範例要先勾選，「下一步」才能按。
