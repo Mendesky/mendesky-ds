@@ -78,3 +78,7 @@ interface NavSubItem { id: string; label: string; }
 interface NavPage    { id: string; num: string; label: string; subItems?: NavSubItem[]; }
 interface NavSection { label?: string; pages: NavPage[]; }
 ```
+
+## 注意事項
+
+- 深色模式：橫向的完成是亮綠字（`--text/success`）、目前是藍底深字、還沒做是 `--text/body-light`。左側導覽目前那一項是 `--button/neutral-darker-hover`（#6c7683）底白字，滑過、按下底色不變，裡面加白線（1px、2px）：再深一階會跟頁面黏在一起。這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。
