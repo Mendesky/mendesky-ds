@@ -22,8 +22,12 @@ const NAMES = ['1', '2', '3', '4', '5', '6', '7', '8', 'fallback', 'text-default
 export function readScssTokens(text) {
   const out = {};
   for (const n of NAMES) {
-    const m = text.match(new RegExp(`--color-avatar-${n}:\\s*(#[0-9A-Fa-f]{6});\\s*/\\*\\s*白字\\s*([\\d.]+):1\\s*\\*/`));
-    if (m) out[n] = { hex: m[1].toUpperCase(), ratio: m[2] };
+    // 值是色碼，或指到色階的 var(--color\/色\/階, #後備值)。指到色階時用色階的值算，後備值另外核對
+    const m = text.match(new RegExp(`--color-avatar-${n}:\\s*(?:var\\((--color[^,]+),\\s*)?(#[0-9A-Fa-f]{6})\\)?;\\s*/\\*\\s*白字\\s*([\\d.]+):1\\s*\\*/`));
+    if (!m) continue;
+    const ref = m[1] && text.split('\n').find((l) => l.trim().startsWith(`${m[1]}:`))?.match(/#[0-9A-Fa-f]{6}/)?.[0];
+    if (m[1] && !ref) continue;
+    out[n] = { hex: (ref ?? m[2]).toUpperCase(), fallback: m[2].toUpperCase(), ref: m[1], ratio: m[3] };
   }
   return out;
 }
@@ -95,6 +99,11 @@ test('10 個頭像 token 都在 core.scss，而且行尾註解寫了白字對比
   assert.deepEqual(Object.keys(tokens).sort(), [...NAMES].sort(), '少了 token，或行尾沒有「/* 白字 X:1 */」');
 });
 
+test('文字頭像的預設底色指到 softblue 85，後備值跟色階一樣', () => {
+  assert.equal(tokens['text-default'].ref, '--color\\/softblue\\/85');
+  assert.equal(tokens['text-default'].fallback, tokens['text-default'].hex);
+});
+
 test('白字對比都 ≥ 4.5，而且 core.scss 註解的數字等於算出來的', () => {
   for (const n of NAMES) {
     const cr = whiteContrast(tokens[n].hex);
@@ -105,7 +114,7 @@ test('白字對比都 ≥ 4.5，而且 core.scss 註解的數字等於算出來�
 
 test('tokens.ts 的色值和白字對比跟 core.scss 一樣', () => {
   for (const n of NAMES) {
-    const m = tokensTs.match(new RegExp(`name: '--color-avatar-${n}',\\s*value: '(#[0-9A-Fa-f]{6})',\\s*desc: '[^']*白字 ([\\d.]+):1'`));
+    const m = tokensTs.match(new RegExp(`name: '--color-avatar-${n}',\\s*value: '(?:var\\(--color[^,]+, )?(#[0-9A-Fa-f]{6})\\)?',\\s*desc: '[^']*白字 ([\\d.]+):1'`));
     assert.ok(m, `tokens.ts 找不到 --color-avatar-${n}，或 desc 沒寫白字對比`);
     assert.equal(m[1].toUpperCase(), tokens[n].hex, `tokens.ts 的 --color-avatar-${n} 是 ${m[1]}，core.scss 是 ${tokens[n].hex}`);
     assert.equal(m[2], f2(whiteContrast(tokens[n].hex)), `tokens.ts 的 --color-avatar-${n} 寫白字 ${m[2]}`);

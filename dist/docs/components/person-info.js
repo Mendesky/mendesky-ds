@@ -13,9 +13,19 @@ export const personInfoSpec = {
             title: '文字',
             columns: ['部位', '字級', '顏色', '對白底'],
             rows: [
-                ['姓名', '14 px，中粗', 'Text/Title #1c1c2e', '16.73'],
-                ['職稱、分機、備註', '12 px', 'Text/Body #686868', '5.57'],
-                ['單位標籤', '14 px', 'Text/Body #686868', '5.57'],
+                ['姓名', '`--font-size/md` 14 px，中粗', '`--text/title` #1c1c2e', '16.73'],
+                ['職稱、分機、備註', '`--font-size/sm` 12 px', '`--text/body` #686868', '5.57'],
+                ['單位標籤', '`--font-size/md` 14 px', '`--text/body` #686868', '5.57'],
+                ['頭像的字', '`--font-size/lg` 16 px（兩個字時）', '白字，底色 `--color/softblue/85` #2e7f8b', '白字對底色 4.64'],
+            ],
+        },
+        {
+            title: '距離',
+            columns: ['位置', '值'],
+            rows: [
+                ['頭像和右邊的文字', '`--spacing/sm` 12 px'],
+                ['標籤和標籤、標籤和姓名、姓名和備註', '`--spacing/xxs` 4 px'],
+                ['姓名和職稱', '`--spacing/xs` 8 px'],
             ],
         },
     ],

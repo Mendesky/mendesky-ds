@@ -972,7 +972,7 @@ export const DS_TOKENS: TokenGroup[] = [
       },
       {
         name: '--color-avatar-text-default',
-        value: '#2E7F8B',
+        value: 'var(--color\\/softblue\\/85, #2e7f8b)',
         desc: '文字頭像沒有指定色時的預設底色，白字 4.64:1',
       },
     ],
@@ -1136,6 +1136,11 @@ export const DS_TOKENS: TokenGroup[] = [
       {
         name: '--color\\/softblue\\/90',
         value: '#2a6e78',
+      },
+      {
+        name: '--color\\/softblue\\/85',
+        value: '#2e7f8b',
+        desc: '白字 4.64:1。底上要放白字時用這一階；80 只有 4.05',
       },
       {
         name: '--color\\/softblue\\/80',
