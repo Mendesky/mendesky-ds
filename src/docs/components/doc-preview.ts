@@ -20,7 +20,11 @@ export const docPreviewSpec: ComponentSpec = {
     },
     {
       type: 'info',
-      content: '使用 modal 堆疊服務登記自己，所以它算在 modal 堆疊裡：ESC 只關最上層、開啟時外層 modal 不會同時被關。',
+      content: '使用 modal 堆疊服務登記自己，所以它算在 modal 堆疊裡：ESC 只關最上層、開啟時外層 modal 不會同時被關。關閉的那一下 ESC、按住不放、淡出途中再按，都不會關到底下的視窗。',
+    },
+    {
+      type: 'info',
+      content: '打開時淡入 0.45 秒，關閉時淡出 0.3 秒；淡出途中可以馬上打開另一份。系統開了「減少動態」時直接開、直接關。Angular 版的淡出要另外設定，做法見元件的用法說明。',
     },
   ],
 };

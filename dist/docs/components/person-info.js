@@ -7,7 +7,7 @@ export const personInfoSpec = {
         { type: 'info', content: '只有姓名是必填。沒有的資料不要傳，那一段會直接省略，不留空位，也不要自己填「無」或「-」。' },
         { type: 'info', content: '分機只傳號碼，「分機」兩個字由元件加上，例如傳「123」會顯示「分機 123」。' },
         { type: 'info', content: '單位標籤照傳進來的順序排，從大到小放，例如先放分公司、再放組別。要顯示簡稱還是全名，由使用端決定。' },
-        { type: 'info', content: '行高和字重沒有對應的 token，直接寫數值：行高 1.35，姓名的字重是 500，其他是 400。' },
+        { type: 'info', content: '行高和字重沒有對應的 token，直接寫數值：文字的行高 1.35，頭像裡的字行高 1；姓名的字重是 500，其他是 400。' },
         { type: 'warning', content: '只放在頁面底、卡片底這類淺色底上（深色模式是對應的深底），也就是 `--surface/page`、`--surface/card`、`--surface/panel`、`--surface/subtle`、`--surface/strong`、`--surface/selected`。字的顏色是固定的，不跟著外層變。放進按鈕，滑過變成深色底時會看不清楚。' },
     ],
     customTables: [
