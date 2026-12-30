@@ -4,11 +4,11 @@ export const dialogSpec: ComponentSpec = {
   id: 'dialog',
   name: 'Dialog',
   group: '浮層元件',
-  when: '不可逆操作前確認（刪除、封存），或錯誤提示 alert（showCancel:false）。禁止自刻 modal 做確認。title 顏色固定使用 --text/title (#1c1c2e)，禁止 hardcode hex。Warning 只代表「紅色嚴重度」、不等於「刪除動作」：trash 圖示已與 propClass 解耦，僅真正刪除/移除實體才保留預設 Trash-Del，告知型 alert 與非刪除確認（取消封存、復原、送出、匯入）一律 confirmIcon=""。',
+  when: '不可逆操作前確認（刪除、封存），或錯誤提示 alert（showCancel:false）。禁止自刻 modal 做確認。title 顏色固定使用 --text/title（#1c1c2e，深色模式是 #eef1f5），禁止 hardcode hex。Warning 只代表「紅色嚴重度」、不等於「刪除動作」：trash 圖示已與 propClass 解耦，僅真正刪除/移除實體才保留預設 Trash-Del，告知型 alert 與非刪除確認（取消封存、復原、送出、匯入）一律 confirmIcon=""。',
   notes: [],
   anatomy: [
-    { name: '遮罩', description: '蓋住整個畫面，黑色 20% 加模糊（數值見下方 Dual-Blur 表）。對話框搬到頁面最外層顯示，不會被外層 modal 蓋住。點遮罩不會關閉對話框。' },
-    { name: '卡片', description: '在畫面正中，寬 320 px，圓角 10 px，白色 80% 加模糊。畫面太窄時左右至少各留 16 px；內容太高時卡片裡面捲動，上下至少各留 24 px。' },
+    { name: '遮罩', description: '蓋住整個畫面，黑色 20% 加模糊，深淺模式一樣（數值見下方 Dual-Blur 表）。對話框搬到頁面最外層顯示，不會被外層 modal 蓋住。點遮罩不會關閉對話框。' },
+    { name: '卡片', description: '在畫面正中，寬 320 px，圓角 10 px，白色 80% 加模糊；深色模式是不透明的 `--surface/card`（#1a1f26）。畫面太窄時左右至少各留 16 px；內容太高時卡片裡面捲動，上下至少各留 24 px。' },
     { name: '標題列', description: '左邊是 24 px 的圖示，顏色跟標題一樣：Warning 是圓圈裡一個驚嘆號（`Alert-Info`），Normal 是圓圈裡一個 i。對話框開著時換 `propClass`，圖示跟著換，位置不動。接著是 `header`，16 px、字重 500，不換行。下面一條分隔線。' },
     { name: '內容', description: '`content`，16 px，行高 22 px。只當純文字顯示，HTML 標籤會照原樣出現；字串裡的換行會照樣換行。' },
     { name: '按鈕列', description: '取消鈕在左、確認鈕在右，兩顆一樣寬。Warning 的確認鈕是紅色，左邊帶 `confirmIcon`，預設是垃圾桶；Normal 的確認鈕是藍色，沒有圖示，`confirmIcon` 不起作用。`showCancel` 設成 false 時只剩確認鈕，佔滿整列。' },
@@ -73,7 +73,7 @@ export const dialogSpec: ComponentSpec = {
         [
           '.dialog-card',
           'background',
-          'rgba(255, 255, 255, 0.8)',
+          'rgba(255, 255, 255, 0.8)；深色模式是不透明的 --surface/card（#1a1f26），Angular v0.31.1（含）以前的版本還沒有這個深色樣式',
         ],
         [
           '.dialog-card',
