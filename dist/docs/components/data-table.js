@@ -26,9 +26,9 @@ export const dataTableSpec = {
             rows: [
                 ['default', 'Color/Grey/90 #535353', '7.69', '6.92'],
                 ['muted', 'Text/Body #686868', '5.57', '5.01'],
-                ['info', 'Color/CalmBlue/80 #1a6489', '6.46', '5.81'],
+                ['info', 'Color/CalmBlue/80 #1a6489', '6.51', '5.85'],
                 ['warning', 'Color/Gold/90 #755c2c', '6.32', '5.68'],
-                ['error', 'Color/Red/90 #a53b3b', '6.35', '5.71'],
+                ['error', 'Color/Red/90 #a53b3b', '6.39', '5.74'],
             ],
         },
     ],
