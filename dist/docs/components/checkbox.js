@@ -11,5 +11,9 @@ export const checkboxSpec = {
         { type: 'info', content: '淺色的綠不用 Color/Green/70（#74ae3e），因為挖空的勾透出白底時，只有 2.67:1，達不到 WCAG 1.4.11 的 3:1。' },
         { type: 'info', content: '圖示與 #check-chip 共用同一組 registry：CheckBox／CheckBoxOn／CheckBoxMixed。' },
         { type: 'info', content: '放進「整組只停一次 Tab」的表格或工具列時，把 `tabIndex` 設成 -1，由外層管理焦點。設了之後 Tab 停不到它，外層一定要提供別的鍵盤走法。Vue 版還沒有這個屬性。' },
+        {
+            type: 'info',
+            content: '**鍵盤焦點**：勾選框外圍一圈 2px 的藍色焦點框，距離 2px；用滑鼠點不會出現。淺色模式是深一階的藍（calmblue/70 #2980ab）：對白 4.40:1、對頁面底 #eef1f5 3.89:1；深色模式用一般的焦點框藍 #4fbaef。Angular v0.32.0（含）以前是淺藍 #79d1fc，對白只有 1.70:1。Vue 版的顏色跟著本體的共用樣式，更新本體後才會變。',
+        },
     ],
 };

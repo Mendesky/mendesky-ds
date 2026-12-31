@@ -80,3 +80,14 @@ test('下拉選單箭頭用 --text/disabled，對輸入框底色淺色深色都 
   assert.ok(contrast(arrow.light, value(lightPart, 'input/background')) >= 3);
   assert.ok(contrast(arrow.dark, value(darkPart, 'input/background')) >= 3);
 });
+
+test('勾選框的焦點框：淺色 #2980ab 對白、對頁面底，深色 #4fbaef 對卡片底、頁面底，都 ≥ 3', () => {
+  const css = compile('checkbox');
+  assert.equal(decl(css, '.ds-checkbox .checkbox:focus-visible').outline, '2px solid var(--checkbox-focus)');
+  const light = resolve(decl(css, '.ds-checkbox .checkbox')['--checkbox-focus']).light;
+  assert.equal(light, '#2980ab');
+  for (const bg of ['surface/card', 'surface/page']) assert.ok(contrast(light, value(lightPart, bg)) >= 3, `淺色 ${bg}`);
+  const ring = darkPart.match(/^\s*--focus-ring-color:\s*(#[0-9a-f]{6});/m)[1];
+  for (const root of ['dark', 'auto']) assert.equal(decl(css, `.ds-checkbox:is([data-theme=${root}] *) .checkbox`)['--checkbox-focus'], `var(--focus-ring-color, ${ring})`);
+  for (const bg of ['surface/card', 'surface/page']) assert.ok(contrast(ring, value(darkPart, bg)) >= 3, `深色 ${bg}`);
+});

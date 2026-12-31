@@ -25,7 +25,7 @@ export const checkChipSpec: ComponentSpec = {
       '停用時 Tab 會跳過。',
       '放在 #check-chip-group 裡時，整組只停一次 Tab，組內用方向鍵移動，見該元件。',
     ],
-    focus: ['用鍵盤移到勾選標籤時，外圍出現 2 px 的淺藍色焦點框，距離標籤 2 px，顏色比 DS 共用的焦點框淺；用滑鼠點不會出現。'],
+    focus: ['用鍵盤移到勾選標籤時，外圍出現 2 px 的藍色焦點框，距離標籤 2 px；用滑鼠點不會出現。淺色模式是深一階的藍（calmblue/70 #2980ab）：對白 4.40:1、對頁面底 #eef1f5 3.89:1；深色模式用一般的焦點框藍 #4fbaef。Angular v0.32.0（含）以前是淺藍 #79d1fc，對白只有 1.70:1。'],
     screenReader: [
       '念出 text、按鈕角色，以及目前是否已選。勾選圖示不會被念出。',
       'text 單獨看不出意思時（例如好幾組都有「其他」），用 ariaLabel 給完整名稱。設了 ariaLabel 就不再念 text。',
