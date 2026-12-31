@@ -30,11 +30,11 @@
 
 ### 可以這樣做
 
-- 「⋯」選單、刪除鈕放尾端區，勾選框、拖曳把手放前置區。點它們不會順便開合，鍵盤也各自停得到。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=collapsible--with-actions&viewMode=story)）
-- 收合時用摘要放一行預覽、用數值放金額，使用者不用打開就知道裡面大概是什麼。摘要和數值會跟標題一起被念出來，寫成念得通的字。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=collapsible--with-actions&viewMode=story)）
+- 「⋯」選單、刪除鈕放尾端區，勾選框、拖曳把手放前置區。點它們不會順便開合，鍵盤也各自停得到。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=collapsible--with-actions&viewMode=story)）
+- 收合時用摘要放一行預覽、用數值放金額，使用者不用打開就知道裡面大概是什麼。摘要和數值會跟標題一起被念出來，寫成念得通的字。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=collapsible--with-actions&viewMode=story)）
 - 驗證有錯、搜尋命中這類要把某段打開的情況，由頁面改 `expanded`，元件會跟著打開。
-- 一頁裡外觀照「外觀」表挑：頁面上的大段落用區段，卡片裡用卡片。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=collapsible--appearances&viewMode=story)）
-- 箭頭要放右邊時，同一頁的收合區塊都設 `chevronPosition` 為 end。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=collapsible--chevron-end&viewMode=story)）
+- 一頁裡外觀照「外觀」表挑：頁面上的大段落用區段，卡片裡用卡片。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=collapsible--appearances&viewMode=story)）
+- 箭頭要放右邊時，同一頁的收合區塊都設 `chevronPosition` 為 end。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=collapsible--chevron-end&viewMode=story)）
 
 ### 不要這樣做
 
@@ -47,20 +47,20 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-collapsible`
 
 title（必填）· appearance: section|card|accent · chevronPosition: start|end · [disabled] · headingLevel: 1-6 · [(expanded)] · 投影 collapsibleLeading / collapsiblePrefix / collapsibleMeta / collapsibleSummary / collapsibleValue / collapsibleTrailing＋內容
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/collapsible--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/collapsible--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
 | `title` | `string` | `''` | 標題文字，放在標題按鈕裡，報讀軟體會念。必填。元件會拿掉 host 上的原生 title 屬性，滑過整個區塊不會跳出瀏覽器提示。 |
-| `appearance` | `'section' \| 'card' \| 'accent'` | `'section'` | 外觀。section 是頁面上的大段落（灰底整條、標題粗體）；card 是卡片或清單項目的標頭（沒有底色、滑過淺灰）；accent 是可以拖曳排序的段落（綠底白字）。 |
+| `appearance` | `'section' \| 'card' \| 'accent'` | `'section'` | 外觀。section 是頁面上的大段落（底色 --surface/strong 整條、標題粗體）；card 是卡片或清單項目的標頭（沒有底色，滑過是 --surface/subtle）；accent 是可以拖曳排序的段落（綠底白字）。 |
 | `chevronPosition` | `'start' \| 'end'` | `'start'` | 箭頭位置。start 在標題左邊；end 在標題按鈕的最右邊（摘要、數值後面）。同一頁用同一邊。 |
 | `disabled` | `boolean` | `false` | 停用。點了、按 Enter 或空白鍵都不開合，維持原來的開合；標題按鈕輸出 aria-disabled="true"，還停得到。 |
 | `headingLevel` | `1 \| 2 \| 3 \| 4 \| 5 \| 6 \| null` | `null` | 標題層級。有值時標題按鈕外面包一層 role="heading"，aria-level 就是這個值；null 不包。 |
@@ -113,7 +113,7 @@ firstOpen = true;
 - **注意**：頁面要控制開合時用 [(expanded)]，不要只用 [expanded]。只綁單向時，使用者收起來之後頁面的值還是 true；頁面再設 true，Angular 認為值沒變，不會重新打開。
 - 綠色外觀的尾端放 app-icon-btn 時，元件把圖示改成白色、平時透明底，滑過是白色淡底，propClass 用 SectionBtn 就好。
 - 綠色外觀的 collapsibleLeading 只放拖曳把手（app-icon 用 currentColor）。app-checkbox 放在綠底上看不清楚，要勾選就改用卡片外觀。
-- 卡片外觀的前置區、尾端區放 propClass="SectionBtn" 的 app-icon-btn 時，滑過用 --color/grey/20，比標頭滑過深一階。
+- 卡片外觀的前置區、尾端區放 propClass="SectionBtn" 的 app-icon-btn 時，滑過用 --surface/strong，比標頭滑過深一階。
 - 內容區用全域的 .ds-collapse，要載入本體的 core.scss 才有開合轉場與收合時的裁切。
 
 ## 無障礙

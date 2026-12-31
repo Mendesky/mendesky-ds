@@ -26,10 +26,10 @@
 
 ### 可以這樣做
 
-- `ariaLabel` 寫這段文字是什麼，例如「名稱」。不要寫動作，「編輯」兩個字元件會自己加。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=inline-edit--default&viewMode=story)）
-- 頁面要等伺服器成功才換新值時，等待期間設 `saving`，失敗時記得設回假並告訴使用者沒存成功。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=inline-edit--saving&viewMode=story)）
-- 用 `errorMessage` 擋不合格的內容，訊息寫清楚哪裡不對，例如「名稱不能空白」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=inline-edit--with-error&viewMode=story)）
-- 外層給顯示文字一個最大寬度，旁邊的按鈕才不會被長文字擠掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=inline-edit--long-text&viewMode=story)）
+- `ariaLabel` 寫這段文字是什麼，例如「名稱」。不要寫動作，「編輯」兩個字元件會自己加。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=inline-edit--default&viewMode=story)）
+- 頁面要等伺服器成功才換新值時，等待期間設 `saving`，失敗時記得設回假並告訴使用者沒存成功。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=inline-edit--saving&viewMode=story)）
+- 用 `errorMessage` 擋不合格的內容，訊息寫清楚哪裡不對，例如「名稱不能空白」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=inline-edit--with-error&viewMode=story)）
+- 外層給顯示文字一個最大寬度，旁邊的按鈕才不會被長文字擠掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=inline-edit--long-text&viewMode=story)）
 
 ### 不要這樣做
 
@@ -40,13 +40,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-inline-edit`
 
 [value] [ariaLabel] [placeholder] [size:S|M] [errorMessage] [saving] [disabled] [(editing)] · (commit: string) (cancel) (closed: key|blur) (draftChange: string) — 點文字原地變輸入框，Enter 或離開就送出，Esc 放棄
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/inline-edit--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/inline-edit--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -56,7 +56,7 @@
 | `ariaLabel` | `string` | `''` | 這段文字是什麼，例如「名稱」。一律要設：顯示時按鈕念成「編輯名稱，目前是…」，編輯時輸入框的名稱就是它。不要寫成「編輯名稱」，「編輯」元件會自己加。要寫 ariaLabel，不要寫 aria-label |
 | `placeholder` | `string` | `''` | value 是空的時候顯示的提示文字，也是輸入框的提示文字 |
 | `size` | `'S' \| 'M'` | `'S'` | 輸入框尺寸。顯示文字的最小高度跟著它（S 32px、M 36px），切換時那一列不會跳 |
-| `errorMessage` | `string` | `''` | 有值就擋住送出：按 Enter 或離開輸入框都不發 (commit)，輸入框留著並顯示這段訊息，報讀軟體也會念出這段訊息。Esc 照樣可以放棄。通常由 (draftChange) 算出來 |
+| `errorMessage` | `string` | `''` | 有值就擋住送出：按 Enter 或離開輸入框都不發 (commit)，輸入框留著並顯示這段訊息，送出被擋下時報讀軟體念出這段訊息；還沒送出時不主動念，移到輸入框時念得到。Esc 照樣可以放棄。通常由 (draftChange) 算出來 |
 | `saving` | `boolean` | `false` | 使用端正在存檔。顯示剛送出的文字加轉圈，這段時間進不了編輯，報讀軟體念「<ariaLabel>儲存中」；變回 false 後顯示 value。先換值、失敗才退回的使用端不用設 |
 | `disabled` | `boolean` | `false` | 停用：文字照常顯示，點了沒反應 |
 | `editing` | `boolean` | `false` | 是否在編輯中，可以用 [(editing)] 雙向綁定。入口不在文字上（例如從選單的「重新命名」進入）時設為 true。存檔中或停用時設 true 不會打開，元件會發 (editingChange) false 把它改回來（一建立就是 true 也一樣） |
@@ -170,7 +170,8 @@ onRenameClosed(id: string, reason: 'key' | 'blur') {
 - **報讀軟體**：顯示文字念成「編輯」加上 `ariaLabel`，再加目前的值，以及「按鈕」。例如「編輯名稱，目前是第一季，按鈕」。
 - **報讀軟體**：輸入框的名稱就是 `ariaLabel`。
 - **報讀軟體**：開始儲存時念出 `ariaLabel` 加「儲存中」，例如「名稱儲存中」。按鈕同時標成忙碌，轉圈本身不另外念。
-- **報讀軟體**：有錯誤訊息時按 Enter 或離開輸入框，送出被擋下，這時念出錯誤訊息。[Input](input.md) 自己的錯誤提示目前不會跟輸入框一起念，所以由這個元件念。使用者改字之後不重複念。
+- **報讀軟體**：有錯誤訊息時按 Enter 或離開輸入框，送出被擋下，這時念出錯誤訊息。打字途中出現錯誤不會馬上念，等送出被擋下才念。使用者改字之後不重複念。
+- **報讀軟體**：有錯誤時，焦點移到輸入框也會念出錯誤，並標成填錯，跟 [Input](input.md) 一樣。Angular v0.31.1（含）以前的版本，只有送出被擋下時才念。
 - **動態**：滑過與焦點的邊框用 150ms 淡入；使用者設了「減少動態」時直接出現。轉圈的動態照 [Spinner](spinner.md)。
 
 ### 網頁專屬

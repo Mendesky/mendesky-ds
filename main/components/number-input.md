@@ -39,13 +39,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-number-input`
 
 size: S|M|L · placeholder decimalPlaces min max step initialValue suffix errorMessage errorPosition: top|bottom · [disabled] [allowEmpty] · (valueChange: number|null) · (valueCommit: number|null)
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/number-input--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/number-input--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -61,7 +61,7 @@ size: S|M|L · placeholder decimalPlaces min max step initialValue suffix errorM
 | `suffix` | `string` | `''` | 數字後方的單位標籤，例如 "%" 或 "元"；空字串時隱藏 |
 | `allowEmpty` | `boolean` | `true` | false = 必填欄位不可清空：隱藏清除鈕，且鍵盤刪空後 blur 自動還原為上次值（畫面永遠等於後端）。用於後端無法持久化空值的欄位（如必填的金額） |
 | `disabled` | `boolean` | `false` | 禁用狀態 |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態 |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `(valueChange)` | `EventEmitter<number \| null>` |  | 值即時變更（每次 step / 打字 / 清空皆 emit）；用於即時計算總和顯示 |
 | `(valueCommit)` | `EventEmitter<number \| null>` |  | 使用者完成輸入後才 emit（debounce 600ms）；打 API 請接這個，不要接 (inputBlur)。觸發時機：⑴ 連點/連按 ↑↓ → 600ms 後（這 600ms 內點進輸入框就改成離開時才送，送的是離開當下的值；改回按 ↑↓ 前的值則不送）⑵ 失焦（blur flush）⑶ 元件銷毀（destroy flush）⑷ clearValue → 立即 emit null。 |
@@ -105,7 +105,8 @@ size: S|M|L · placeholder decimalPlaces min max step initialValue suffix errorM
 - **鍵盤**：增減鈕和清除鈕不在 Tab 順序裡，用鍵盤的人用方向鍵加減。
 - **焦點**：有焦點時外面一圈 2 px 的藍色焦點框。有 `errorMessage` 時沒有焦點框，只有紅框，看不出焦點在不在這一格。
 - **報讀軟體**：輸入框沒有標籤：元件沒有 `ariaLabel`，放進 [Field](field.md) 也不會連到欄位標題（見 [Field](field.md) 的無障礙說明），報讀軟體念不出這格要填什麼，頂多念出 `placeholder`（預設「0」）。
-- **報讀軟體**：錯誤訊息沒有連到輸入框，報讀軟體不會念出來。
+- **報讀軟體**：有 `errorMessage` 時，焦點移到輸入框會念出錯誤，並標成填錯；停用時不念。焦點已經在裡面時，錯誤出現或換字也會念。Angular v0.31.1（含）以前的版本，錯誤訊息沒有連到輸入框，不會念。
+- **報讀軟體**：焦點不在輸入框時，錯誤出現不會念。例如按下送出才一次檢查整張表單，或離開這一格才檢查：頁面要把焦點移到第一個填錯的欄位，或自己念一句總結。
 
 ### 網頁專屬
 

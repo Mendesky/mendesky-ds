@@ -8,10 +8,10 @@
 
 ### 可以這樣做
 
-- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=modal-shell--default&viewMode=story)）
-- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=modal-shell--search&viewMode=story)）
+- 把對話框的標題標成對話框標題。報讀軟體開窗就會念出來，使用者馬上知道開了什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=modal-shell--default&viewMode=story)）
+- 沒有標題的對話框設 ariaLabel，一兩個詞講清楚就好，例如「搜尋」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=modal-shell--search&viewMode=story)）
 - 多步驟這類會換標題的對話框，每一步的標題都可以標，只要同一時間只存在一個。
-- 送出中設 `busy`。Esc、點背景、卡片裡的 [Modal Close Button](modal-close-btn.md) 一起鎖住。請求成功、失敗都要把 `busy` 設回 false（寫在 finally）；請求可能懸著不回時加逾時。鎖住期間使用者關不掉視窗，沒設回的話只能重新整理頁面。自己放進卡片的「取消」按鈕外殼管不到，要自己擋；從外層轉放進來的 X 也接不上（見 [Modal Close Button](modal-close-btn.md)）。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=modal-shell--busy&viewMode=story)）
+- 送出中設 `busy`。Esc、點背景、卡片裡的 [Modal Close Button](modal-close-btn.md) 一起鎖住。請求成功、失敗都要把 `busy` 設回 false（寫在 finally）；請求可能懸著不回時加逾時。鎖住期間使用者關不掉視窗，沒設回的話只能重新整理頁面。自己放進卡片的「取消」按鈕外殼管不到，要自己擋；從外層轉放進來的 X 也接不上（見 [Modal Close Button](modal-close-btn.md)）。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=modal-shell--busy&viewMode=story)）
 
 ### 不要這樣做
 
@@ -20,27 +20,27 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-modal-shell`
 
 [isOpen] width maxHeight variant: default|search|floating-right · overflowVisible · darkBackdrop · canDismiss · busy · ariaLabel · ariaLabelledBy · (backdropClick) · (escapePress) · <ng-content>（標題加 appModalTitle）
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/modal-shell--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
 | 名稱 | 型別 | 預設 | 說明 |
 | --- | --- | --- | --- |
-| `isOpen` | `boolean` | `false` | 控制顯示 / 隱藏；false 時觸發 leave 動畫（0.45 秒）後移除 DOM。淡出期間：焦點留在原位；卡片裡的按鍵全部攔下，卡片裡的處理收不到，也不會冒泡到頁面的快速鍵。會攔的：一般按鍵（Enter、空白、Tab、方向鍵、字元、Esc、Backspace、Delete）不送出也不生效；Ctrl／Cmd＋V、X、Z、Shift＋Z、Y、Backspace、Delete、空白、Enter 不生效；macOS 上 Ctrl＋H、D、K、T、O（文字欄位的編輯鍵）也不生效。放行的：其他 Ctrl／Cmd 組合鍵照樣是瀏覽器的快速鍵（頁面收不到）；macOS 以外的 Ctrl＋H、D、K、T、O 是瀏覽器快速鍵，也放行。焦點已經在頁面上時不攔。輸入法組字時的按鍵也會攔下，但選字確定後送進輸入框的文字攔不住。關閉後焦點：開窗滿 0.45 秒才關的，淡出結束時還給那一刻的焦點元素（通常是開窗按鈕）；那一刻焦點已在卡片裡、或不滿 0.45 秒就關時，焦點在卡片裡的話卡片拿掉後落在 body，焦點不在卡片裡（例如還停在開窗按鈕）就不動。父層在淡出中把焦點移到別處，淡出結束時仍會被拉回那個元素（cdkTrapFocus 的現有行為） |
+| `isOpen` | `boolean` | `false` | 控制顯示 / 隱藏；false 時觸發 leave 動畫（0.45 秒）後移除 DOM。淡出期間：焦點留在原位；卡片裡的按鍵全部攔下，卡片裡的處理收不到，也不會冒泡到頁面的快速鍵。會攔的：一般按鍵（Enter、空白、Tab、方向鍵、字元、Esc、Backspace、Delete）不送出也不生效；Ctrl／Cmd＋V、X、Z、Shift＋Z、Y、Backspace、Delete、空白、Enter 不生效；macOS 上 Ctrl＋H、D、K、T、O（文字欄位的編輯鍵）也不生效。放行的：其他 Ctrl／Cmd 組合鍵照樣是瀏覽器的快速鍵（頁面收不到）；macOS 以外的 Ctrl＋H、D、K、T、O 是瀏覽器快速鍵，也放行。焦點已經在頁面上時不攔。輸入法組字時的按鍵也會攔下，但選字確定後送進輸入框的文字攔不住。關閉後焦點：開窗滿 0.45 秒才關的，淡出結束時還給那一刻的焦點元素（通常是開窗按鈕）；那一刻焦點已在卡片裡、或不滿 0.45 秒就關時，焦點在卡片裡的話卡片拿掉後落在 body，焦點不在卡片裡（例如還停在開窗按鈕）就不動。父層在淡出中把焦點移到別處，淡出結束時仍會被拉回那個元素（cdkTrapFocus 的現有行為）。例外：焦點在疊在上面的檔案檢視（app-doc-preview）裡時，進場播完先不把焦點移進卡片，等它關閉、焦點沒有回到卡片裡才移；淡出結束時也先不還，等它關閉再還給原本要還的元素。其他對話框（app-modal-shell、app-dialog）疊在上面時沒有這個例外 |
 | `width` | `string` | `'580px'` | 卡片寬度（任何 CSS 長度值） |
 | `maxHeight` | `string` | `'88vh'` | 卡片最大高度 |
 | `variant` | `'default' \| 'search' \| 'floating-right'` | `'default'` | default：垂直置中；search：上方對齊 14vh；floating-right：右下角浮層（dock 上方 84px），backdrop 透明 pointer-events: none |
 | `overflowVisible` | `boolean` | `false` | 讓卡片 overflow: visible，用於 stepper 浮在卡片上方的 wizard 模式 |
-| `darkBackdrop` | `boolean` | `false` | 加深 backdrop 為 rgba(15,23,42,0.5)，用於需高度聚焦的彈窗（如版本更新公告）；預設用標準淺色 backdrop |
+| `darkBackdrop` | `boolean` | `false` | 加深 backdrop 為 rgba(15,23,42,0.5)（深色模式是 rgba(0,0,0,0.7)），用於需高度聚焦的彈窗（如版本更新公告）；預設用標準淺色 backdrop（深色模式是 rgba(0,0,0,0.5)） |
 | `canDismiss` | `boolean` | `true` | 點 backdrop 是否可關（對齊 modal.dismissal）。dirty 時傳 false → backdrop 完全 inert（不 emit、不關）；只作用於 backdrop，ESC 不受此 gate。用法 [canDismiss]="!isDirty()"。busy 為 true 時以 busy 為準 |
 | `busy` | `boolean` | `false` | 送出中全部鎖住（對齊 modal.dismissal 的 savingLocked）。true 時按 Esc 不送 (escapePress)、點遮罩不送 (backdropClick)（canDismiss 是 true 也一樣）；放在卡片裡的 app-modal-close-btn 自動跟著鎖（aria-disabled，焦點在 X 上時留著；X 用 ng-content 或 ngTemplateOutlet 轉進來的接不上，見 app-modal-close-btn 的說明）。自己放進卡片的「取消」按鈕、當 X 用的其他按鈕不會自動鎖，要自己擋。設回 false 立刻恢復；busy 期間按下、結束時還按著的 Esc 連發不送，放開再按一次才送。使用端要保證 busy 一定會設回 false：請求成功、失敗都要（寫在 finally）；請求可能懸著不回時要有逾時。鎖住期間 Esc、取消、X、點背景都關不掉，沒設回的話使用者只能重新整理頁面。卡片不加 aria-busy（卡片裡的報讀區域有 aria-busy 的祖先時 Firefox＋NVDA 不念）。用法 [busy]="saving()" |
-| `frostedGlass` | `boolean` | `false` | 啟用卡片毛玻璃效果。預設不透明，需 opt-in 啟用 |
+| `frostedGlass` | `boolean` | `false` | 啟用卡片毛玻璃效果（深色模式一律是不透明的卡片底色）。預設不透明，需 opt-in 啟用 |
 | `animateContentHeight` | `boolean` | `false` | 內容高度變化時做動畫過渡。進場動畫結束後才啟用（避開開場）；尊重 prefers-reduced-motion。內容超過 max-height 時 card 固定高度、不觸發此動畫（改為 body 捲動） |
 | `(backdropClick)` | `EventEmitter<void>` |  | 點擊遮罩時觸發（canDismiss=true 而且 busy=false 才 emit）；父層決定是否關閉 |
 | `(escapePress)` | `EventEmitter<void>` |  | 按 ESC 時觸發（不受 canDismiss gate；busy=true 時不 emit）；父層決定直接關或彈二次確認 |

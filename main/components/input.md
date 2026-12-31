@@ -41,13 +41,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-input`
 
 size: S|M|L · placeholder type inputMode sanitize initialValue errorMessage errorPosition: top|bottom · [disabled] [readonly] · ariaLabel autocomplete name inputId · (valueChange) (blur) (passwordVisibilityChange)
 
-[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/input--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 9 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/input--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -59,7 +59,7 @@ size: S|M|L · placeholder type inputMode sanitize initialValue errorMessage err
 | `inputMode` | `InputMode` | `'text'` | 透傳至原生 inputmode，影響行動裝置鍵盤型態。'numeric' 跳出數字鍵盤（無符號）；'tel' 跳出電話鍵盤（含 + * #）。電話/手機/純數字欄位搭配 sanitize="digits" 一起用。 |
 | `sanitize` | `'none' \| 'digits'` | `'none'` | 輸入時自動過濾字元。'digits' = 只保留數字，非數字（英文、符號、連字號）在 input event 中即時被 strip，含 paste 情境；cursor 位置自動修正。 |
 | `initialValue` | `string` | `''` | 預填值；外部可透過此 Input 同步更新欄位內容（ngOnChanges 監聽） |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態並顯示在下方 |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態並顯示在下方。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `disabled` | `boolean` | `false` | 禁用狀態 |
 | `readonly` | `boolean` | `false` | 唯讀狀態：不可編輯、隱藏清空鈕，但文字維持正常色、可聚焦選取（展示型欄位用，如分享連結）。與 disabled 不同——disabled 文字轉淡灰且不可聚焦。 |
@@ -221,7 +221,8 @@ size: S|M|L · placeholder type inputMode sanitize initialValue errorMessage err
 - **報讀軟體**：沒設 ariaLabel、沒有欄位標題、也沒設 inputId，提示文字又是空的、是預設值 `Placeholder`、或輸入框是日期這類不拿提示文字的類型時，開發模式會在 console 警告。只在第一次渲染時檢查一次；用 `<label>` 直接包住元件也會被警告，這時改設 inputId。
 - **報讀軟體**：外層 [Field](field.md) 標了必填時，報讀軟體會念出必填。
 - **報讀軟體**：眼睛按鈕念「顯示密碼」，並念出按下（目前是明文）或未按下（目前是遮罩）。
-- **報讀軟體**：錯誤訊息目前不會跟輸入框一起念出，報讀軟體使用者聽不到哪裡填錯。
+- **報讀軟體**：有 `errorMessage` 時，焦點移到輸入框會念出錯誤，並標成填錯；停用時不念。焦點已經在裡面時，錯誤出現或換字也會念。Angular v0.31.1（含）、Vue 試做版 v0.4.0（含）以前的版本，錯誤訊息沒有連到輸入框，不會念。
+- **報讀軟體**：焦點不在輸入框時，錯誤出現不會念。例如按下送出才一次檢查整張表單，或離開這一格才檢查：頁面要把焦點移到第一個填錯的欄位，或自己念一句總結。
 
 ### 網頁專屬
 

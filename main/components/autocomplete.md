@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-autocomplete`
 
 size: S|M|L · placeholder options: AutocompleteOption[] value errorMessage errorPosition: top|bottom · [disabled] [singleSelect] [clearable] · (selectionChange)
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/autocomplete--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/autocomplete--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -22,7 +22,7 @@ size: S|M|L · placeholder options: AutocompleteOption[] value errorMessage erro
 | `placeholder` | `string` | `'Placeholder'` | 未選擇時的佔位文字 |
 | `options` | `AutocompleteOption[]` | `[]` | 所有可選項目 { value, label } |
 | `value` | `AutocompleteOption[]` | `[]` | 外部傳入已選項目（可選） |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態 |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `disabled` | `boolean` | `false` | 禁用狀態：不能輸入，已選項目的移除鈕也不能按 |
 | `singleSelect` | `boolean` | `false` | 單選模式：選新值直接取代舊值（不累加 chip） |

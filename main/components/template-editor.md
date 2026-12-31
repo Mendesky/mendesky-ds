@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-template-editor`
 
 contenteditable 富文字編輯器，%PascalCase% 範本變數渲染為藍色 badge。template variables minRows · placeholder errorMessage disabled · (templateChange) (textChange)
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/template-editor--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/template-editor--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -23,7 +23,7 @@ contenteditable 富文字編輯器，%PascalCase% 範本變數渲染為藍色 ba
 | `variableDefs` | `TemplateVarDef[]` | `[]` | 變數定義陣列；有 options 的變數渲染為可點擊的 select chip（.tpl--select），點擊展開 app-action-menu 供切換；沒有 options 的維持 readonly badge。def 查找含 parent-key fallback：variant chip（%Key\|N%，後綴允許英數）找不到 exact def 時繼承 %Key% 的 def（glance 變體不需逐一建 def，插入面板也不會被 variant 灌噪音）。defs 動態變更（語意簽章 key+options 數變化）時自動重渲染做 plain↔select 升降級；編輯中擱置、blur 後補渲染 |
 | `minRows` | `number` | `2` | 最小顯示行數（1 ≈ input 高度，4–5 ≈ textarea 高度） |
 | `placeholder` | `string` | `''` | 空白時顯示的佔位文字（CSS ::before 模擬） |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態（appErrorTooltip） |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態（appErrorTooltip）。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `disabled` | `boolean` | `false` | 禁用狀態（contenteditable="false"） |
 | `(templateChange)` | `EventEmitter<string>` |  | 使用者編輯後 emit 帶 %key% 標記的 template 字串 |
 | `(textChange)` | `EventEmitter<string>` |  | 使用者編輯後 emit 純文字（用於 filled 驗證） |

@@ -38,13 +38,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-select`
 
 options: SelectOption[]（{ value, label, disabled?, status?: { label } }）· placeholder size: S|M|L · [clearable] errorMessage errorPosition: top|bottom · truncate: end|middle · CVA 控制 value/isDisabled
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/select--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -53,7 +53,7 @@ options: SelectOption[]（{ value, label, disabled?, status?: { label } }）· p
 | `options` | `SelectOption[]` | `[]` | 選項列表：{ value, label, disabled?, status? }。status 是狀態標記 { label }，有值時這個選項的文字右邊顯示紅色驚嘆號，滑過顯示 label，報讀軟體把 label 接在文字後面念；選中這個選項後，選取框文字右邊也會顯示。 |
 | `placeholder` | `string` | `'請選擇'` | 未選中時的佔位文字 |
 | `size` | `'S' \| 'M' \| 'L'` | `'M'` | L=40px、M=36px、S=32px（觸發框高度） |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態 |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `clearable` | `boolean` | `false` | 為 true 時，select 有選中值的情況下右側顯示清除 icon（No-X-Cancel 16px）；點擊清除會將值設為 null |
 | `searchable` | `boolean` | `false` | 觸發區改成可輸入的搜尋框，邊打字邊篩選選項。清單打開時空白鍵是打字；要選定先按 ↓ 移到選項、再按 Enter，沒移到選項就按 Enter 只會關上清單。用注音、拼音選字中的按鍵交給輸入法，不會選定或關上清單 |
@@ -113,7 +113,7 @@ groupOptions: SelectOption[] = [
 - 狀態標記的型別 StatusMark 從 @mendesky/ds-angular 匯出，跟 app-tabs 的狀態標記是同一個型別。
 - 可輸入模式（[searchable]="true"）打開下拉、正在打字時，選取框的驚嘆號先藏起來；關上後再顯示。選項上的驚嘆號照常顯示。
 - 停用的選項或選取框，驚嘆號跟停用的文字一樣變灰。
-- 下拉清單的選項顏色跟 app-menu-item、app-autocomplete 的選項、app-result-list 的列共用同一組 --option/* token（2026-12-14 提案 C）：滑過、鍵盤移到是中藍底白字（--option/hover），按下深一階（--option/pressed）。選取框目前的值在下拉清單裡標成最深藍底白字（--option/selected），鍵盤移到別的選項也留著；它再被滑過、移到、按下時底色不變，改畫 2px 內框。目前的值是停用的選項時照停用的樣子。選項上的驚嘆號在這些有底色的狀態跟著字變白。強制色彩模式（Windows 高對比）下滑過、移到、按下改畫系統醒目色內框，目前的值用系統選取色實心底。
+- 下拉清單的選項顏色跟 app-menu-item、app-autocomplete 的選項、app-result-list 的列共用同一組 --option/* token（2026-12-14 提案 C）：滑過、鍵盤移到是中藍底白字（--option/hover），按下深一階（--option/pressed）。選取框目前的值在下拉清單裡標成最深藍底白字（--option/selected，深色模式是淺藍底深藍字），鍵盤移到別的選項也留著；它再被滑過、移到、按下時底色不變，改畫 2px 內框。目前的值是停用的選項時照停用的樣子。選項上的驚嘆號在這些有底色的狀態跟著字變白。強制色彩模式（Windows 高對比）下滑過、移到、按下改畫系統醒目色內框，目前的值用系統選取色實心底。
 - **注意**：標記的文字只有滑鼠滑過驚嘆號才看得到；下拉清單裡用方向鍵移動時，報讀軟體也念不到選項上的標記。用了標記，選中後的畫面一定要另外寫出原因。
 - status 只有 label 改變時，選項也會重畫；內容完全相同的新陣列不會重畫。
 - 長名稱被切掉時（2026-12-22）：選項與選取框都畫「…」。只有真的被切掉時，滑過選項（整列）、方向鍵移到選項、滑過選取框（整格，含箭頭與留白）、用鍵盤移到選取框才顯示全名（提示在上方，上方放不下改下方）；沒被切掉的不顯示。滑鼠點選取框拿到的焦點不顯示，要滑過才出現。清單打開時選取框不顯示提示；滑到狀態標記的驚嘆號時只留標記的提示，畫面上同時最多一個提示。可輸入模式（searchable）的選取框是輸入框，不畫「…」、沒有全名提示（2026-12-23）。停用的選取框不顯示全名提示：停用的原因由使用端包在外層的提示說明，兩個一起出現會疊在一起。裁中間時開頭與結尾都看得到，報讀軟體照樣念全名（2026-12-23）。
@@ -185,7 +185,9 @@ const departmentOptions: SelectOption[] = [
 - **報讀軟體**：選取框沒有自己的名稱：元件沒有 `ariaLabel`，放進 [Field](field.md) 也不會連到欄位標題（見 [Field](field.md) 的無障礙說明），報讀軟體念不出這格要選什麼。可輸入模式的輸入框頂多念出 `placeholder`（預設「請選擇」）。
 - **報讀軟體**：清單裡的選項沒有連到選取框，用方向鍵移動時報讀軟體念不到選項。
 - **報讀軟體**：`truncate` 設成 middle 時，報讀軟體念的是完整名稱，不是畫面上裁過的字。
-- **報讀軟體**：錯誤訊息沒有連到選取框，報讀軟體不會念出來。
+- **報讀軟體**：有 `errorMessage` 時，焦點移到選取框會念出錯誤，並標成填錯；停用時不念。焦點已經在裡面時，錯誤出現或換字也會念。Angular v0.31.1（含）、Vue 試做版 v0.4.0（含）以前的版本，錯誤訊息沒有連到選取框，不會念。
+- **報讀軟體**：焦點不在選取框時，錯誤出現不會念。例如按下送出才一次檢查整張表單，或離開這一格才檢查：頁面要把焦點移到第一個填錯的欄位，或自己念一句總結。
+- **報讀軟體**：選中的選項有狀態標記、又有錯誤時，先念標記文字，再念錯誤。
 - **動態**：下拉清單的選項換色有 0.15 秒的過渡。使用者在系統裡開了「減少動態」，就直接換色。
 
 ### 網頁專屬

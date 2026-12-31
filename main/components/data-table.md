@@ -34,9 +34,9 @@
 
 ### 可以這樣做
 
-- 數字靠右，並且第一次點就從大排到小。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=data-table--default&viewMode=story)）
-- 欄位很多時用群組表頭分段，並在下方放圖例。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=data-table--bands&viewMode=story)）
-- 篩選到沒有結果時，直接在空白處放「清除條件」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=data-table--empty&viewMode=story)）
+- 數字靠右，並且第一次點就從大排到小。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=data-table--default&viewMode=story)）
+- 欄位很多時用群組表頭分段，並在下方放圖例。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=data-table--bands&viewMode=story)）
+- 篩選到沒有結果時，直接在空白處放「清除條件」。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=data-table--empty&viewMode=story)）
 - 現在輪到使用者做的格子加上點狀底線，鍵盤進到這一列時也先停在那裡。
 - 批次按鈕寫出真的會改到幾筆。選了 3 筆、只有 2 筆能改，就寫 2。
 
@@ -51,13 +51,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-data-table`
 
 ariaLabel（必填）· [columns]（必填）· [rows] · [rowKey]（必填）· state: ready|loading|empty|error · density: S|M|L · [sort] · [bands] · loadingRows · emptyMessage · errorTitle errorDescription [retrying] · [legend] · (sortChange) · (retry)
 
-[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/data-table--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 8 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/data-table--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

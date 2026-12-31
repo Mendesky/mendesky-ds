@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-upload-dropzone`
 
 上傳拖放區標準元件，含動畫插畫 + 檔案類型/大小驗證。所有上傳介面統一使用。
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/upload-dropzone--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/upload-dropzone--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -22,7 +22,7 @@
 | `maxSize` | `number` | `20` | 單一檔案大小上限（MB） |
 | `disabled` | `boolean` | `false` | 停用狀態，停用時拖放區不可點擊，插畫仍顯示但不可互動 |
 | `disabledHint` | `string` | `''` | 停用時顯示的提示文字，取代主說明文字 |
-| `errorMessage` | `string` | `''` | 欄位驗證錯誤訊息；有值時顯示 tooltip（位置見 errorPosition，預設下方）＋ 框線轉錯誤紅（--border/error，與 app-input 錯誤框線同 token；hover/drag-over 期間錯誤紅優先）。空字串 = 無錯誤狀態（2026-07-08 一致化） |
+| `errorMessage` | `string` | `''` | 欄位驗證錯誤訊息；有值時顯示 tooltip（位置見 errorPosition，預設下方）＋ 框線轉錯誤紅（--border/error，與 app-input 錯誤框線同 token；hover/drag-over 期間錯誤紅優先）。空字串 = 無錯誤狀態（2026-07-08 一致化）。報讀軟體移到這裡時念這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤提示位置。欄位錯誤統一預設在下方；只有版面放不下（下方緊接其他內容會被遮住）時才改 top（2026-10-14 定案） |
 | `fileSelected` | `EventEmitter<File[]>` |  | 選到有效檔案後 emit（陣列，支援多檔同時拖入或點選；每個檔案均已通過大小與類型驗證） |
 | `fileError` | `EventEmitter<string>` |  | 檔案驗證失敗時 emit 錯誤訊息字串 |

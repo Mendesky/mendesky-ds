@@ -14,7 +14,7 @@
 
 ### 可以這樣做
 
-- 同一個位置固定放同樣的管道、同樣的順序，沒有的也畫出來。使用者掃過一整欄時，才看得出誰缺了哪一個。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=channel-icon--list&viewMode=story)）
+- 同一個位置固定放同樣的管道、同樣的順序，沒有的也畫出來。使用者掃過一整欄時，才看得出誰缺了哪一個。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=channel-icon--list&viewMode=story)）
 
 ### 不要這樣做
 
@@ -23,13 +23,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-channel-icon`
 
 channel: line|email（必填）· state: on|off|unset · label（必填）· size: 16|20|24|32|36|48 · [showLabel]
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/channel-icon--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/channel-icon--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-inline-confirm`
 
 label / description / checkLabel · requirement: required|optional · [(confirmed)] model signal · <ng-content select="[inlineConfirmDetails]"> 投影 bullets
 
-[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/inline-confirm--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 5 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/inline-confirm--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -27,8 +27,8 @@ label / description / checkLabel · requirement: required|optional · [(confirme
 | `fullWidth` | `boolean` | `false` | 勾選按鈕撐滿父層寬度 |
 | `hideRequiredIcon` | `boolean` | `false` | 隱藏 required 模式的 Alert-Info icon（已有其他警示元素時使用） |
 | `disabled` | `boolean` | `false` | 整個元件 disabled（前置條件未滿足時） |
-| `error` | `boolean` | `false` | 驗證失敗時切換為警示色框（var(--button/error)）；各 inline-confirm 獨立綁定，不共用外框 |
-| `errorMessage` | `string` | `''` | 欄位驗證錯誤訊息；有值時顯示 tooltip（位置見 errorPosition，預設下方；空字串 = 不顯示）。與 error prop 通常一起使用。 |
+| `error` | `boolean` | `false` | 驗證失敗時切換為警示色框（var(--border/error)）；各 inline-confirm 獨立綁定，不共用外框。單獨設也會讓報讀軟體念「無效」，但沒有原因，請一起設 errorMessage |
+| `errorMessage` | `string` | `''` | 欄位驗證錯誤訊息；有值時顯示 tooltip（位置見 errorPosition，預設下方；空字串 = 不顯示）。與 error prop 通常一起使用。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念。 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤提示位置。欄位錯誤統一預設在下方；只有版面放不下（下方緊接其他內容會被遮住）時才改 top（2026-10-14 定案） |
 
 #### 程式碼範例

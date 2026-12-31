@@ -35,11 +35,11 @@
 - 跟這組單選不同類的動作，例如排序選單裡的「還原預設」，放在最後一列，上面用一條分隔線隔開，分隔線標成 role="separator"。
 - 刪除、封存這類危險動作，`tone` 設成 `danger`，文字也要寫清楚會做什麼，不要只靠紅色讓人看出危險。
 - 選項暫時不能用時設 `disabled`。停用的選項在選單裡鍵盤還停得到，用報讀軟體的人也聽得到有這一項。
-- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=menu-item--disabled&viewMode=story)）
-- 選項下方不想放字時，把原因寫在 `disabledReason`：滑過或用方向鍵移到才出現在右側。滑鼠、鍵盤、觸控、報讀軟體都拿得到原因。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=menu-item--disabled-reason&viewMode=story)）
-- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
+- 停用時把原因寫在 `description`，例如「先完成上一步才能使用」。原因一直顯示在選項下方，不用滑過或點了才看得到；報讀軟體也會在名稱之後念出來。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=menu-item--disabled&viewMode=story)）
+- 選項下方不想放字時，把原因寫在 `disabledReason`：滑過或用方向鍵移到才出現在右側。滑鼠、鍵盤、觸控、報讀軟體都拿得到原因。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=menu-item--disabled-reason&viewMode=story)）
+- 點了會在選單旁邊打開面板、選單要繼續開著的選項，設 `opensPanel`，並用 `panelOpen` 跟著面板開關。這樣才有右箭頭，點了也不會關選單。點擊要切換面板：關著就打開，開著就關，使用者再按一次才關得掉。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=menu-item--opens-panel&viewMode=story)）
 - 按了以後選單內容會換掉、要留在選單裡的選項，設 `keepMenuOpen`，例如 [Action Menu](action-menu.md) 載入失敗時的「重試」：按了選單不關，回到載入中的骨架。一般動作不要設，執行完就該關選單。
-- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=menu-item--details&viewMode=story)）
+- 幾個選項名稱看起來很像，使用者要先知道差在哪裡才選得對時，用 `details` 分幾點寫出差異，例如每一種匯出格式包含哪些欄位、適合拿去做什麼。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=menu-item--details&viewMode=story)）
 - 要在文字後面標出類型或狀態，就把 [Label](label.md) 放進自訂內容。透明底的標籤（LightWhite、GreyOutline、Transparent），底色換掉時字會自動換成項目的字色，不用自己寫滑過、選中的樣式。
 
 ### 不要這樣做
@@ -56,13 +56,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-menu-item`
 
 label（必填）· description · icon · tone: neutral|danger · [disabled] · disabledReason · [selected]: boolean|null（null＝一般動作）· opensPanel: 'dialog'|null · [panelOpen] · [keepMenuOpen]（點了不關選單） · [details]: string[]（補充說明面板） · (itemClick) · 文字後面可投影 app-label
 
-[在範例網站看全部 15 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 15 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/menu-item--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -72,7 +72,7 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 | `description` | `string` | `''` | 顯示在文字下方的說明。有值時文字變成粗體標題（一般項目是深色，tone 是 danger 時維持紅字），說明用灰色（--text/body，跟一般文字同色；--text/body-light 在白底只有 3.07:1，小字不夠）；一行最寬 16em（約 16 個字），超過就換行。內層按鈕用 aria-describedby 指向它，不算進名稱。停用時用它寫原因。空字串不顯示。 |
 | `icon` | `string` | `''` | 文字左邊的圖示，填 DS 圖示名稱（例如 Trash-Del、Archive）。顏色跟著文字走，報讀軟體不念。空字串不顯示。 |
 | `tone` | `MenuItemTone` | `'neutral'` | 'neutral' \| 'danger'。danger 是紅字的危險動作。滑過、鍵盤移到、面板開著時是紅底白字（--option/danger-hover），按下再深一階（--option/danger-pressed）。 |
-| `disabled` | `boolean` | `false` | 停用。內層按鈕用 aria-disabled="true"，不用原生 disabled，所以在選單裡方向鍵還停得到；點了、按 Enter 都不會發 itemClick，選單也不會關。整項換成灰 50（--color/grey/50），標題不加粗；原因寫在 description，或不想在選項下方放字時寫在 disabledReason（滑過才顯示）。 |
+| `disabled` | `boolean` | `false` | 停用。內層按鈕用 aria-disabled="true"，不用原生 disabled，所以在選單裡方向鍵還停得到；點了、按 Enter 都不會發 itemClick，選單也不會關。整項換成灰 50（--color/grey/50，深色模式是 --text/disabled），標題不加粗；原因寫在 description，或不想在選項下方放字時寫在 disabledReason（滑過才顯示）。 |
 | `disabledReason` | `string` | `''` | 停用的原因，用提示框顯示，選項下方不放字。disabled 為 true 而且這裡有字時：滑鼠滑過、用方向鍵移到這一項時，選項右側 8px 出現提示框（右邊放不下換到左側；窄畫面兩側都放不下時放在選項下方，下方也放不下放上方，不蓋住選項自己，會暫時蓋住相鄰的選項；白底 #686868 字，5.57:1，長原因最寬 520px 換行，窄畫面不超過視窗寬）；觸控裝置點一下出現（手指、觸控筆都算，選單不關），點別處或 4 秒後關；iPad 接鍵盤、觸控板時滑過、方向鍵移到也看得到。同一時間只顯示一個停用原因：滑鼠停在一項、再用方向鍵移到別項時，原本那個關掉。變成停用並帶原因時，滑鼠停在這一項上、或用方向鍵移到的焦點還在這一項上，原因會接著出現，不用移開再回來；用手指或觸控筆點了這一項、這一項才變成停用時，不會自己跳出來，再點一下才顯示。用滑鼠點開選單、焦點被放到這一項時不出現，要滑過。報讀軟體念名稱、「停用」，接著從 aria-describedby 念原因（有 description 時說明在前）。這時不顯示補充說明面板（details），兩個浮層會疊在同一側。選單關掉時提示框一起移除。外觀跟一般停用一樣。沒停用時設了也沒作用。選單外（例如篩選面板的排序區）也一樣有作用。 |
 | `selected` | `boolean \| null` | `null` | 不設（null）是一般動作；設成 true／false 就是一組單選裡的一個值，true 是選中（最深藍實心底白字，深色模式是淺藍底深藍字，不加打勾）；選中的項目再滑過、鍵盤移到、按下時底色不變，改畫 2px 內框。在 app-action-menu 裡輸出 role="menuitemradio" 與 aria-checked；在選單外輸出 aria-pressed。 |
 | `opensPanel` | `MenuItemPanel \| null` | `null` | 點了會在旁邊打開面板時設 'dialog'（面板裡是按鈕、輸入框這類一般內容）。右邊加 RightArrow 箭頭，內層按鈕輸出 aria-haspopup 與 aria-expanded。在 app-action-menu 裡點了不關選單，焦點留在這一項；焦點在上面時按右方向鍵也會發 itemClick。面板已經開著時按右方向鍵不發，改成把焦點移進面板（面板要用 fixedMode 加固定座標打開、ancestorAnchorEl 指回這一項）。 |
@@ -185,7 +185,7 @@ label（必填）· description · icon · tone: neutral|danger · [disabled] ·
 - **注意**：要聽 (itemClick)，不要在 app-menu-item 上聽 (click)。停用的項目沒有用原生 disabled，裡面按鈕的 click 事件照樣會冒到外框，(click) 在停用時也會觸發。
 - 狀態顏色跟 app-select 的下拉選項、app-autocomplete 的選項、app-result-list 的列共用同一組 --option/* token（2026-12-14 提案 C）：滑過、鍵盤移到是中藍底白字（--option/hover），按下深一階（--option/pressed），選中是最深藍底白字（--option/selected；深色模式是淺藍底深藍字，--option/text-on-selected）。鍵盤移到時除了中藍底，外側的焦點框照舊畫；選中的項目再滑過、鍵盤移到、按下時，底色不變，改畫 2px 內框（--option/selected-hover-ring）。強制色彩模式（Windows 高對比）下滑過、鍵盤移到、按下改畫系統醒目色內框，選中用系統選取色實心底，兩者分得出來。
 - 在 app-action-menu 裡，焦點跟著滑鼠，選單裡永遠只有一列有底色（2026-12-14 選定，跟 Windows、Mac 內建選單一樣）。滑鼠移到可用的項目，焦點就移過去，按 Enter 執行的就是看到的那一項；停用的項目不搶焦點，滑鼠移出選單焦點留在原處；焦點不在選單裡時（例如 autoFocusFirst 設 false、焦點留在錨點輸入框）不搶；焦點在選單裡的欄位時也不搶（輸入框、多行輸入框、下拉、日期欄位、可編輯區；勾選框和單選鈕不算）。捲動時滑鼠停著不動不算移動。「鍵盤移到」的底色和外側焦點框只在最後一次操作是鍵盤時才有：用滑鼠點開選單時第一項有焦點但不塗色，Safari 也一樣。滑鼠停在一項上改按方向鍵時，只有鍵盤移到的那一項有底色，滑鼠下那一項不算滑過，滑鼠一動就恢復。報讀軟體會念出滑鼠移到的那一項。選單外的 app-menu-item 照舊：鍵盤焦點的底色看瀏覽器的鍵盤焦點（:focus-visible），焦點不跟著滑鼠。
-- 投影進來的 app-label：透明底的（LightWhite、Transparent、GreyOutline）字直接畫在項目的底色上，字色來自 CSS 變數 --text/body、--text/title、--text/body-light。滑過、鍵盤移到、按下、選中、面板開著時元件把這三個變數改成底色上的字色，標籤字跟著變：白色，深色模式選中時是深藍。標籤的編號也跟著反白，圓形用這個字色（--label-dot-bg）、數字用項目的底色（--label-dot-text）；停用時改成灰 50，跟標題一樣。有自己底色的標籤（White、Grey16、Grey25、Green 這類）字色跟自己的底配，不會跟著變。自訂內容用這三個變數的字也一樣會變；寫死顏色的不會變。
+- 投影進來的 app-label：透明底的（LightWhite、Transparent、GreyOutline）字直接畫在項目的底色上，字色來自 CSS 變數 --text/body、--text/title、--text/body-light。滑過、鍵盤移到、按下、選中、面板開著時元件把這三個變數改成底色上的字色，標籤字跟著變：白色，深色模式選中時是深藍。標籤的編號也跟著反白，圓形用這個字色（--label-dot-bg）、數字用項目的底色（--label-dot-text）。停用時字改成灰 50，跟標題一樣，編號不變。有自己底色的標籤（White、Grey16、Grey25、Green 這類）字色跟自己的底配，不會跟著變。自訂內容用這三個變數的字也一樣會變；寫死顏色的不會變。
 - ancestorAnchorEl 要的是元素，不是元件。用 viewChild('exportItem', { read: ElementRef }) 取到 ElementRef，傳它的 nativeElement（app-menu-item 的元素）；不傳的話，點面板裡面會把外面的選單當成點外面關掉，再按一次「匯出」也會先關掉面板、放開時又打開。
 - 補充說明面板由外層的 app-action-menu 畫，搬到 body 底下，所以一個選單同時只有一塊。面板寬 320px，放在選單右邊隔 8px、頂端對齊那一列；右邊放不下改放左邊，下面放不下往上移。左右都放不下 320px 時放在空間大的那邊、縮窄到放得下，不到 200px 就不顯示；面板不蓋住選單，疊放層級跟選單一樣。頁面捲動、選單移動或視窗大小改變時跟著重新對齊。點面板算點在選單裡：選單不關，底下的東西也不會被點到，焦點留在選單的那一項。觸控裝置上不顯示（條件是 (hover: none) and (pointer: coarse)），所以一定要知道的事不要只寫在 details。
 - 文字後面的自訂內容放在內層按鈕裡、沒有 aria-hidden，報讀軟體會把它接在 label 後面一起念進名稱，例如「項目 C 圖片 已封存」。

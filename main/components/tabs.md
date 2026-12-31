@@ -31,14 +31,14 @@
 
 ### 可以這樣做
 
-- 狀態標記的 `label` 寫成看得懂的短句，例如「需處理」「資料不完整」。滑過圖示時顯示它，報讀軟體也念它；只放顏色，用報讀軟體或分不清紅綠的人會不知道有標記。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=tabs--with-status&viewMode=story)）
+- 狀態標記的 `label` 寫成看得懂的短句，例如「需處理」「資料不完整」。滑過圖示時顯示它，報讀軟體也念它；只放顏色，用報讀軟體或分不清紅綠的人會不知道有標記。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=tabs--with-status&viewMode=story)）
 - 用了狀態標記，下方內容區一定要寫出原因。標記的文字只有滑鼠滑過圖示才看得到；用鍵盤或手機的人選到這個頁籤後，要能在內容裡看到為什麼有標記。
-- 「新增一組」這類跟頁籤有關、但本身不是頁籤的按鈕，放進尾端自訂內容。它不會被當成頁籤念，方向鍵也不會停在它上面。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=tabs--with-trailing&viewMode=story)）
+- 「新增一組」這類跟頁籤有關、但本身不是頁籤的按鈕，放進尾端自訂內容。它不會被當成頁籤念，方向鍵也不會停在它上面。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=tabs--with-trailing&viewMode=story)）
 - 頁籤的文字盡量短，一兩個詞就好。內容的完整標題寫在下方內容區裡。
-- 小標籤只放一兩個、每個兩三個字。它會讓頁籤變寬，頁籤列更容易放不下。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=tabs--pill-with-tags&viewMode=story)）
-- 名稱前面要放編號這類短文字時，用前置小標籤，White 加全圓角。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=tabs--pill-with-prefix&viewMode=story)）
+- 小標籤只放一兩個、每個兩三個字。它會讓頁籤變寬，頁籤列更容易放不下。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=tabs--pill-with-tags&viewMode=story)）
+- 名稱前面要放編號這類短文字時，用前置小標籤，White 加全圓角。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=tabs--pill-with-prefix&viewMode=story)）
 - 頁籤平分寬度時，代表全部的那一顆設 `contentWidth` 和 `dividerAfter`：它照內容寬，後面畫一條線跟一顆顆的項目分開。
-- 膠囊外觀的尾端動作用 32px 圓形圖示按鈕，一律設 `ariaLabel` 和 `tooltip`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/iframe.html?id=tabs--pill-overflow&viewMode=story)）
+- 膠囊外觀的尾端動作用 32px 圓形圖示按鈕，一律設 `ariaLabel` 和 `tooltip`。（範例：[Angular 版](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/iframe.html?id=tabs--pill-overflow&viewMode=story)）
 
 ### 不要這樣做
 
@@ -51,13 +51,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-tabs`
 
 items: TabItem[]（必填；{ value, label, disabled?, status?: { label }, tags?: TabTag[], prefixTags?: TabTag[], contentWidth?, dividerAfter? }，TabTag＝{ text, color, shape? }）· [value] · ariaLabel（必填）· panelId · appearance（underline／pill）· layout（content／equal）· (valueChange) · 最後一個頁籤右邊可投影按鈕
 
-[在範例網站看全部 11 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/tabs--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 11 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/tabs--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -67,7 +67,7 @@ items: TabItem[]（必填；{ value, label, disabled?, status?: { label }, tags?
 | `value` | `string \| number \| null` | `null` | 選中的頁籤的 value。null 是都沒選中，這時 Tab 會停在第一個沒停用的頁籤。元件不會自己改這個值，要在 (valueChange) 裡改。 |
 | `ariaLabel` | `string` | `''` | 頁籤列的名稱，輸出成 role="tablist" 的 aria-label，報讀軟體會念。必填。 |
 | `panelId` | `string` | `''` | 內容外框的 id。給了的話每個頁籤輸出 aria-controls 指向它；內容外框要自己標 role="tabpanel"、id 設成同一個值，aria-labelledby 綁 selectedTabId。空字串不輸出。 |
-| `appearance` | `'underline' \| 'pill'` | `'underline'` | 外觀。underline 是底線樣式：選中的頁籤深藍字加底線。pill 是膠囊：頁籤放在半透明白底的圓角托盤裡，選中的頁籤深灰底白字，沒有底線。兩種外觀的鍵盤、報讀、捲動行為一樣。 |
+| `appearance` | `'underline' \| 'pill'` | `'underline'` | 外觀。underline 是底線樣式：選中的頁籤深藍字加底線（深色模式是淺藍）。pill 是膠囊：頁籤放在半透明白底的圓角托盤裡（深色模式的托盤是不透明的 --surface/panel），選中的頁籤深灰底白字，沒有底線。兩種外觀的鍵盤、報讀、捲動行為一樣。 |
 | `layout` | `'content' \| 'equal'` | `'content'` | 頁籤寬度。content 是每顆照內容寬、靠左，膠囊托盤也跟著內容寬。equal 是撐滿元件本身的寬度（膠囊托盤也撐滿；元件放進 flex 外層時多寬由使用端決定，見使用說明），頁籤平分寬度、文字置中，尾端的自訂內容靠右；設了 contentWidth 的那顆照內容寬，其他平分剩下的。外層變窄時，平分後比文字窄的那顆照內容寬；全部照內容寬還放不下，就跟 content 一樣左右捲動。兩種外觀都適用。 |
 | `(valueChange)` | `EventEmitter<string \| number>` |  | 選中另一個頁籤時觸發，帶出那個頁籤的 value：點擊、Enter、空白鍵、左右方向鍵、Home、End 都會觸發。用鍵盤選頁籤不會觸發 click 事件，要知道選了哪個一律接這個輸出。點已選中的頁籤、點停用的頁籤不觸發。 |
 
@@ -161,7 +161,7 @@ groups: TabItem[] = [
 - 小標籤的顏色：透明底的 LightWhite、Transparent、GreyOutline 在膠囊選中的深灰底上會自動變白字。要有底色的標籤用 White（白底灰框），選中時也分得出標籤範圍。不要用 Grey80：它跟選中的深灰底同一個顏色，選中時看不出標籤。也不要用 Grey70：白字對比只有 4.12:1。名稱前面的標籤建議用 White：平常、滑過、選中時字對自己的白底都是 5.57:1（停用的頁籤標籤會變淡，停用不受對比下限限制）。
 - 膠囊外觀裡，可以點、沒選中的頁籤，LightWhite 標籤的字從淺灰 #939393 改成跟名稱一樣的 #686868：淺灰字在半透明托盤上不管什麼底色都不到 4.5:1。停用的頁籤維持淺灰再變淡，看得出不能點（停用的元件不受對比下限限制）；選中的頁籤照舊變白。這條只改膠囊外觀，底線外觀的 LightWhite 維持淺灰。停用頁籤的標籤變淡 50%，兩種外觀都一樣。
 - 名稱前面第一個標籤是全圓角時（膠囊外觀），頁籤左內距縮成 3px。有框的標籤（例如 White）在字級 14px 時，標籤離頁籤外緣左、上都是 4px，兩個圓弧同心；沒框的標籤上面多 1px。這時選中頁籤的焦點框改畫在頁籤外面、留 1px 縫，用跟沒選中一樣的 calmblue/70：白框往內畫會貼著標籤。只看第一個標籤的形狀，不看顏色。layout="equal" 時平分寬度的頁籤例外：標籤和名稱一起置中，標籤不貼左緣，左內距照一般 12px；焦點框照樣畫在頁籤外面，不影響平分的寬度。設了 contentWidth 的那顆照內容寬，左內距照舊 3px。放不下、退回內容寬時，平分的頁籤左內距仍是 12px。
-- **注意**：膠囊頁籤放在不比 #E4E4E4 深的底上。托盤只有 10% 的白，底色會透上來：沒選中的名稱 #686868 在 #E4E4E4 上剛好 4.5:1，再深就不到。#E7E7E7 剛好過（名稱 4.59:1、沒選中的焦點框 3.63:1）。沒選中的焦點框用 calmblue/70 #2980ab，比其他元件的焦點框深一階，要到 #D0D0D0 才降到 3:1。
+- **注意**：膠囊頁籤放在不比 #E4E4E4 深的底上。托盤只有 10% 的白，底色會透上來：沒選中的名稱 #686868 在 #E4E4E4 上剛好 4.5:1，再深就不到。#E7E7E7 剛好過（名稱 4.59:1、沒選中的焦點框 3.63:1）。沒選中的焦點框用 calmblue/70 #2980ab，比一般的焦點框深一階，要到 #D0D0D0 才降到 3:1。
 - **注意**：每個頁籤是 span role="tab"，不是原生 button：按鈕裡的字瀏覽器不讓人反白，Safari 連 user-select 都不理。Enter（按下就選）、空白鍵（放開才選、按下不捲頁面）由元件自己處理，並擋掉預設行為；外層的 keydown 處理要略過頁籤時，看 event.defaultPrevented，不要只看是不是 button。用 button[role=tab] 或 HTMLButtonElement 的屬性找頁籤的程式要改。
 - 選中那顆頁籤的字可以反白複製（滑到字上是 I 字形游標）；點它本來就不會切換。沒選中的頁籤不能反白，點一下就是切換，連點兩下、三下也只是切過去、不會選到字：要複製它的字，先點過去再反白。頁籤之間的空隙、頁籤列的內距也不能反白，在空白處點兩下不會選到字；要反白選中那顆的字，從字上開始拖。複製出來不含報讀用的停頓逗號；名稱前面有標籤時，前置標籤和名稱之間、名稱和後面的標籤之間會複製出換行。膠囊外觀選中的頁籤反白時，用 calmblue/20 淺藍底、標題色的字（瀏覽器預設的半透明藍疊在深灰上，白字只有約 2.9:1），頁籤裡的小標籤也一樣；強制色彩模式下改用系統色 Canvas 底、CanvasText 字，跟著使用者的高對比主題走（選中的頁籤設了 forced-color-adjust: none，不另外設的話反白會照樣是寫死的淺藍）。底線外觀用瀏覽器預設的反白顏色。
 - 用滑鼠點頁籤時，Safari 也會把焦點給頁籤（原生按鈕在 Safari 點了不給焦點），三種瀏覽器一致。

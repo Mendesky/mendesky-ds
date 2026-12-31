@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-textarea`
 
 size: M|L · placeholder errorMessage errorPosition: top|bottom · [disabled] [autoResize] · (valueChange) (blur)
 
-[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/textarea--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 6 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/textarea--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -20,7 +20,7 @@ size: M|L · placeholder errorMessage errorPosition: top|bottom · [disabled] [a
 | --- | --- | --- | --- |
 | `size` | `TextareaSize` | `'L'` | 'M' \| 'L' |
 | `placeholder` | `string` | `'Placeholder'` | 佔位文字 |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態並顯示在下方 |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時切換 error 狀態並顯示在下方。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤 tooltip 顯示方向（浮動，不佔版面） |
 | `disabled` | `boolean` | `false` | 禁用狀態（禁止 resize） |
 | `autoResize` | `boolean` | `false` | 高度隨內容自動撐開（禁用手動 resize handle）。適用於系統組合的長文字，如由多段範本拼成的說明內容 |

@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.31.1）
+### Angular（v0.32.0）
 
 `app-date-picker`
 
 mode: year|month|period|day · size: S|M|L · minYear maxYear · [maxDate] [clearable] [emptyLabel] · ariaLabel · month/period/day 模式點標題年份展開年份清單快速跳年 · CVA 控制 value
 
-[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.31.1/components/?path=/docs/date-picker--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 7 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/date-picker--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
@@ -29,7 +29,7 @@ mode: year|month|period|day · size: S|M|L · minYear maxYear · [maxDate] [clea
 | `ariaLabel` | `string` | `''` | 報讀軟體念的欄位名稱。直接寫在有 label 的 app-field 裡不用設，會自動念欄位標題；沒有欄位標題、或包在別的元件裡時才設（例如篩選列的開始、結束日期）。設了就只用它，不用欄位標題。按鈕念「名稱＋目前文字」，清除鈕念「清除＋名稱」；名稱跟按鈕上的文字一樣時（例如提示文字就寫「開始日期」）只念一次。同一個欄位裡放兩個（例如日期區間的開始與結束）時兩個都要設，不然兩顆清除鈕會念一樣的名稱。要寫 ariaLabel，不要寫 aria-label：aria-label 會留在外框上，按鈕還是念不出欄位名稱。 |
 | `emptyLabel` | `string` | `''` | 空值時顯示的「實心」語意文字（深色，非灰色 placeholder）。用於空值本身有明確業務語意的情境（如開始日期空＝「審核通過後開始」）；點擊仍可開面板選日期。空字串時退回一般 placeholder 行為。 |
 | `maxMonth` | `number \| null` | `null` | 不允許選超過此月份，需搭配 maxYear 一起用：maxYear 那一年，超過它的月份不能選；期別格是起始月超過它的那一期不能選。null 表示無限制。注意與 maxYear／maxDate 是不同層級的限制，勿誤以為 maxYear 已涵蓋 |
-| `errorMessage` | `string` | `''` | 錯誤訊息；有值時欄位顯示錯誤樣式，並以錯誤提示顯示訊息 |
+| `errorMessage` | `string` | `''` | 錯誤訊息；有值時欄位顯示錯誤樣式，並以錯誤提示顯示訊息。報讀軟體移到欄位時念「無效」和這段訊息；焦點在裡面時，訊息出現或換字也會念 |
 | `errorPosition` | `'top' \| 'bottom'` | `'bottom'` | 錯誤提示顯示在欄位上方或下方 |
 | `yearOnly` | `boolean` | `false` | 已淘汰，請改用 mode="year"；為 true 時等同 mode="year" |
 
@@ -129,7 +129,7 @@ mode: year|month|period|day · size: S|M|L · minYear maxYear · [maxDate] [clea
 - **焦點**：正在看的這一年沒有能選的格子時（例如上限早於這一年），焦點留在選擇器，不會移進面板。這時按 Tab、Shift+Tab、Enter 或空白鍵會關閉面板，↑、↓ 沒有作用，只用鍵盤到不了「上一年」，要用滑鼠點。
 - **焦點**：焦點在「上一年」或「下一年」上，按到上下限讓它停用時，焦點移到「選擇年份」，不會掉出面板。
 - **焦點**：面板開著時又打開對話框（[Dialog](dialog.md)、[Modal Shell](modal-shell.md)、[Doc Preview 文件預覽](doc-preview.md)），面板先關閉，焦點回到選擇器。面板浮在所有視窗上面，不關會蓋在對話框上。
-- **焦點**：[Dialog](dialog.md)、[Modal Shell](modal-shell.md) 打開後會接手焦點，下一個 Esc 關的是對話框。[Doc Preview 文件預覽](doc-preview.md) 不移焦點，焦點留在預覽底下的選擇器：這時按 ↓、Enter 或空白鍵會再打開面板，面板蓋在預覽上面，下一個 Esc 關的是面板。
+- **焦點**：[Dialog](dialog.md)、[Modal Shell](modal-shell.md)、[Doc Preview 文件預覽](doc-preview.md) 打開後會接手焦點：下一個 Esc 關的是對話框，↓、Enter、空白鍵都不會再打開面板。對話框關閉後，焦點回到選擇器。Angular v0.31.1（含）以前的版本，[Doc Preview 文件預覽](doc-preview.md) 不接手焦點，焦點留在預覽底下的選擇器，按 ↓、Enter 或空白鍵會再打開面板，蓋在預覽上面。
 - **報讀軟體**：選擇器念「名稱＋目前文字」，例如「完成日期 114 年 3 月 15 日」。目前文字是值；沒有值時是空值文字，再沒有就是提示文字（預設依模式是「選擇年度」「選擇月份」「選擇期別」「選擇日期」）。名稱跟目前文字一樣時（例如提示文字就寫「開始日期」），只念一次。
 - **報讀軟體**：名稱先用 `ariaLabel`，沒設時用直接包住它的 [Field](field.md) 標題；兩個都沒有時，只念目前文字。只認直接包住它的 [Field](field.md)：把它包進別的元件、再把那個元件放進 [Field](field.md)，就念不到標題，這時由那個元件把名稱傳給 `ariaLabel`。
 - **報讀軟體**：直接包住它的 [Field](field.md) 標了必填時，報讀軟體也會念出必填。
