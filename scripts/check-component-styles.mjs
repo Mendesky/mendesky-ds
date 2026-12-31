@@ -4,7 +4,7 @@
 // 允許的最上層：.ds-<名稱> 開頭的選擇器、@keyframes、裡面只有 .ds-<名稱> 規則的 @media。一份都沒掃到也算失敗。
 //
 // 另外擋下還沒有深色值的 token（說明裡標 darkPending 的）：深色時它會留下淺色的值，元件會跟背景黏在一起或看不清楚。
-// 要用的話，先給元件自己的變數，再在深色規則裡換掉那個變數（例：button.scss 的 --btn-filled-neutral-active）；
+// 要用的話，先給元件自己的變數，再用同一個選擇器寫深色規則換掉那個變數（例：button.scss 的 --btn-filled-neutral-active）；
 // 有理由維持淺色值的，列進 PENDING_ALLOWED 並寫理由。只看用到的 token，寫死的色碼不在這裡檢查。
 //
 // 用法：node scripts/check-component-styles.mjs [樣式資料夾，預設 styles/components]
@@ -78,26 +78,42 @@ export function pendingTokens(source) {
   return [...source.matchAll(/name: '--([^']+)',(?:(?!name:)[\s\S])*?darkPending: true/g)].map((m) => m[1].replaceAll('\\', ''));
 }
 
-/** 攤平成 [{ selector, name, value }]，@media 往裡面看、@keyframes 的每一格也看 */
-function declarations(css) {
+/** 攤平成 [{ selector, name, value, within }]，@media 往裡面看、@keyframes 的每一格也看；within 是外面包的 @規則 */
+function declarations(css, within = []) {
   return topLevelBlocks(css).flatMap(({ prelude, body }) => {
-    if (prelude.startsWith('@')) return declarations(body);
+    if (prelude.startsWith('@')) return declarations(body, [...within, prelude.replace(/\s+/g, '').toLowerCase()]);
     return body.split(';').filter((d) => d.includes(':')).map((d) => {
       const i = d.indexOf(':');
-      return { selector: prelude, name: d.slice(0, i).trim(), value: d.slice(i + 1).trim() };
+      return { selector: prelude, name: d.slice(0, i).trim(), value: d.slice(i + 1).trim(), within };
     });
   });
 }
 
-/** 列出用到還沒有深色值的 token、又沒有在深色換掉的地方。深色要 dark、auto 兩種都寫 */
+/** 深色規則可以包在哪些 @media 裡。別的條件（例如 print、淺色）不保證深色時生效，不算換掉 */
+const THEME_MEDIA = {
+  dark: ['@mediascreen'],
+  auto: ['@mediascreen', '@mediascreenand(prefers-color-scheme:dark)', '@media(prefers-color-scheme:dark)'],
+};
+
+/**
+ * 列出用到還沒有深色值的 token、又沒有在深色換掉的地方。深色要 dark、auto 兩種都寫。
+ * 換掉的規則要跟原本的是同一個選擇器，只多了 :is([data-theme='…'] *)：
+ * 選擇器不同就比不出誰蓋過誰，例如比較長的 .btn--xs.btn--filled 會蓋過深色的 .btn。
+ */
 function pendingUses(css, pending) {
   const all = declarations(css);
-  const redefined = (theme) => new Set(all.filter((d) => d.name.startsWith('--') && new RegExp(`\\[data-theme=["']?${theme}["']?\\]`).test(d.selector)).map((d) => d.name));
+  const redefined = (theme) => {
+    const wrap = new RegExp(`:is\\(\\[data-theme=["']?${theme}["']?\\]\\s\\*\\)`);
+    return new Set(all
+      .filter((d) => d.name.startsWith('--') && d.within.every((w) => THEME_MEDIA[theme].includes(w)))
+      .flatMap((d) => d.selector.split(',').filter((sel) => wrap.test(sel)).map((sel) => `${sel.replace(wrap, '').trim()} ${d.name}`)));
+  };
   const [dark, auto] = [redefined('dark'), redefined('auto')];
   return all.flatMap(({ selector, name, value }) => {
     const inTheme = selector.includes('[data-theme=');
-    if (!inTheme && dark.has(name) && auto.has(name)) return [];
-    const used = [...value.matchAll(/var\(\s*--([^,)\s]+)/g)].map((m) => m[1].replaceAll('\\', ''));
+    const swapped = selector.split(',').map((sel) => `${sel.trim()} ${name}`).every((key) => dark.has(key) && auto.has(key));
+    if (!inTheme && swapped) return [];
+    const used = [...value.matchAll(/var\(\s*--([^,)\s]+)/gi)].map((m) => m[1].replaceAll('\\', ''));
     return used.filter((t) => pending.includes(t)).map((token) => ({ token, selector, name }));
   });
 }
@@ -120,7 +136,7 @@ export function checkComponentStyles(dir, { pending = [], allowed = {} } = {}) {
     const uses = pendingUses(css, pending);
     const ok = allowed[file] ?? {};
     for (const { token, selector, name } of uses.filter((u) => !(u.token in ok))) {
-      failures.push(`${file}：${selector} 的 ${name} 用了還沒有深色值的 --${token}：換一個有深色值的，或用元件自己的變數，並在 data-theme 的 dark、auto 都換掉`);
+      failures.push(`${file}：${selector} 的 ${name} 用了還沒有深色值的 --${token}：換一個有深色值的，或用元件自己的變數，並用同一個選擇器在 data-theme 的 dark、auto 都換掉`);
     }
     for (const token of Object.keys(ok).filter((t) => !uses.some((u) => u.token === t))) {
       failures.push(`${file}：PENDING_ALLOWED 的 ${token} 已經不需要，請拿掉`);
