@@ -26,5 +26,13 @@ export const docPreviewSpec: ComponentSpec = {
       type: 'info',
       content: '打開時淡入 0.45 秒，關閉時淡出 0.3 秒；淡出途中可以馬上打開另一份。系統開了「減少動態」時直接開、直接關。Angular 版的淡出要另外設定，做法見元件的用法說明。',
     },
+    {
+      type: 'info',
+      content: '圖片後面固定是白色，深色模式也一樣。去背的簽名、印章是深色線條，直接放在深色底上看不清楚。',
+    },
+    {
+      type: 'info',
+      content: '深色模式：遮罩是黑色 50%，內容區和導覽列是 `--surface/panel`，載入骨架是 `--surface/strong` 配 `--border/primary-dark` 的閃光條。這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。',
+    },
   ],
 };
