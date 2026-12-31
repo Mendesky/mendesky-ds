@@ -8,6 +8,10 @@ export const stepperSpec = {
             type: 'info',
             content: '深色模式：橫向的完成是亮綠字（`--text/success`）、目前是藍底深字、還沒做是 `--text/body-light`。左側導覽目前那一項是 `--button/neutral-darker-hover`（#6c7683）底白字，滑過、按下底色不變，裡面加白線（1px、2px）：再深一階會跟頁面黏在一起。這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。',
         },
+        {
+            type: 'info',
+            content: '用鍵盤移到可以點的步驟時，外圍出現藍色焦點框，用滑鼠點的不出現。焦點框有圓角：橫向完成的步驟 4px（Angular v0.31.1（含）以前是直角），左側導覽跟著膠囊。',
+        },
     ],
     customTables: [],
 };

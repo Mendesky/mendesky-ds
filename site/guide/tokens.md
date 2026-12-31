@@ -32,6 +32,7 @@
 - 色票用 `--color/色系/階`。例如 `--color/grey/20`、`--color/calmblue/60`。
 - 少數 token 沒有斜線，例如 `--sidebar-width`、`--ease-enter`、`--color-primary`。
 - 圓角 token 的拼字是 `radious`（例如 `--radious/md`）。照原樣寫。
+- 焦點框都要有圓角。元件本身有圓角時跟著它；沒有圓角的用 `--radious/sm`（4px）。焦點框的圓角跟著元素的 `border-radius` 走，所以寫在拿到焦點的元素上。平常要維持直角的，只在 `:focus-visible` 時加。
 
 ### 寫進 CSS 要跳脫斜線
 
