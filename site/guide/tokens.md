@@ -143,12 +143,14 @@ Figma 小於 16px 的字級，實作用 `1em`。原因與字型 class 見[字型
 ## 深色模式
 
 ::: warning 產品先不要打開深色
-Angular v0.32.0 起，元件都有深色樣子，只剩兩個還沒做好：
+Angular v0.32.0 起，元件都有深色樣子，目前知道還沒做好的有兩個：
 
-- <ComponentLink id="data-table" />：表格的底還是白色，上面的字已經變淺，只有 1.95:1，看不清楚。
-- <ComponentLink id="reorder-handle" />：選單打開時，握把的底還是淺灰，圖示對底只有 1.58:1。平常和滑過沒有問題。
+- <ComponentLink id="data-table" />：表格的底還是白色，欄名和次要的字已經變淺，只有 1.95:1，看不清楚。
+- <ComponentLink id="reorder-handle" />：選單打開時，握把的底還是淺灰，圖示對底只有 1.58:1。平常、滑過、按下、焦點都沒有問題。
 
 另外，<ComponentLink id="rich-text-editor" /> 的文件內容自己帶的文字顏色不會跟著變，有幾色在深色底上看不清楚。這三件事解決之前，產品先不要打開深色。
+
+有 15 個元件只量過平常的樣子，滑過、按下、焦點還沒在深色下量過：<ComponentLink id="avatar" />、<ComponentLink id="check-chip-group" />、<ComponentLink id="ctrl-bar" />、<ComponentLink id="empty-state" />、<ComponentLink id="file-list" />、<ComponentLink id="footer" />、<ComponentLink id="inline-add" />、<ComponentLink id="keycap" />、<ComponentLink id="list-tag" />、<ComponentLink id="modal-close-btn" />、<ComponentLink id="option-card-group" />、<ComponentLink id="person-info" />、<ComponentLink id="reorder-status" />、<ComponentLink id="spinner" />、<ComponentLink id="toast-container" />。
 
 v0.31.1（含）以前的版本，選單、浮層、頁籤、編輯器等元件也還沒全部做好。
 :::
