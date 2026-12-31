@@ -3,7 +3,11 @@
 @use '../mixins' as mx;
 
 .ds-button {
+  /* 灰底按鈕的底：深淺兩套，跟 Angular 版同值。深色滑過變亮一階；深色的值在檔案最後 */
   .btn {
+    --btn-filled-neutral: var(--button\/neutral-darker-hover, #686868);
+    --btn-filled-neutral-hover: var(--button\/neutral-darkest-actived, #535353);
+    --btn-filled-neutral-active: var(--button\/black, #333333);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -79,9 +83,20 @@
   .btn--filled-danger:active { background: #812e2e; } /* Red 100，白字 8.88:1 */
 
   /* neutral 白字，底色 2026-12-31 深一階（使用者選 B）：平常 5.57:1、滑過 7.69:1、按下 12.63:1。原本 #7d7d7d 配 #f1f3f5 只有 3.70:1 */
-  .btn--filled-neutral { background: var(--button\/neutral-darker-hover, #686868); color: var(--text\/on-fill, #ffffff); }
-  .btn--filled-neutral:hover  { background: var(--button\/neutral-darkest-actived, #535353); }
-  .btn--filled-neutral:active { background: var(--button\/black, #333333); }
+  .btn--filled-neutral { background: var(--btn-filled-neutral); color: var(--text\/on-fill, #ffffff); }
+  .btn--filled-neutral:hover  { background: var(--btn-filled-neutral-hover); }
+  .btn--filled-neutral:active { background: var(--btn-filled-neutral-active); }
+  /* 透明底的標籤（LightWhite、Transparent、GreyOutline）字畫在按鈕的底上：換成白字，編號反白，跟選單項目同一套做法。
+     不換的話，淺色的灰字 #686868 跟底同色。有自己底色的標籤會自己還原，不受影響 */
+  .btn--filled-neutral:not(:disabled):not([aria-disabled="true"]) {
+    --text\/body: var(--text\/on-fill, #ffffff);
+    --text\/body-light: var(--text\/on-fill, #ffffff);
+    --label-dot-bg: var(--text\/on-fill, #ffffff);
+    --label-dot-text: var(--btn-filled-neutral);
+
+    &:hover { --label-dot-text: var(--btn-filled-neutral-hover); }
+    &:active { --label-dot-text: var(--btn-filled-neutral-active); }
+  }
 
   /* ── tonal ───────────────────────────────── */
   .btn--tonal-primary { background: #f1f3f5; color: #686868; }
@@ -319,4 +334,20 @@
 
 @keyframes btn-spin {
   to { transform: rotate(360deg); }
+}
+
+/* 深色：白字對平常 #5f6873 5.65:1、滑過 #6c7683 4.61:1、按下 #4b5461 7.66:1。
+   主題的條件寫在 :is() 裡，規則仍然是 .ds-button 開頭，不會漏到元件外面 */
+@mixin neutral-dark {
+  --btn-filled-neutral: var(--button\/neutral-dark, #5f6873);
+  --btn-filled-neutral-hover: var(--button\/neutral-darker-hover, #6c7683);
+  --btn-filled-neutral-active: var(--button\/neutral-darkest-actived, #4b5461);
+}
+
+@media screen {
+  .ds-button:is([data-theme='dark'] *) .btn { @include neutral-dark; }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .ds-button:is([data-theme='auto'] *) .btn { @include neutral-dark; }
 }

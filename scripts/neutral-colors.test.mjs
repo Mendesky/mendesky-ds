@@ -13,7 +13,7 @@ const core = readFileSync(path.join(root, 'styles/core.scss'), 'utf8');
 const [lightPart, darkPart] = core.split('@mixin dark-theme');
 
 const decl = (css, selector) => {
-  const at = css.split('}').find((r) => r.split('{')[0].split(',').includes(selector));
+  const at = css.split('}').find((r) => r.split('{').at(-2)?.split(',').includes(selector));
   assert.ok(at, `找不到規則 ${selector}`);
   return Object.fromEntries(at.split('{').pop().split(';').filter(Boolean).map((d) => d.split(/:(.*)/s).map((x) => x.trim())));
 };
@@ -37,18 +37,38 @@ const contrast = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-test('灰底按鈕：白字，平常 #686868、滑過 #535353、按下 #333333，淺色深色對比都 ≥ 4.5', () => {
+test('灰底按鈕：白字，淺色 #686868、#535353、#333333，深色 #5f6873、#6c7683、#4b5461，對比都 ≥ 4.5', () => {
   const css = compile('button');
   const base = '.ds-button .btn--filled-neutral';
   const text = resolve(decl(css, base).color);
-  for (const [state, light] of Object.entries({ '': '#686868', ':hover': '#535353', ':active': '#333333' })) {
-    const bg = resolve(decl(css, base + state).background);
-    assert.equal(bg.light, light, `${state || '平常'} 底色`);
-    for (const mode of ['light', 'dark']) assert.ok(contrast(text[mode], bg[mode]) >= 4.5, `${state || '平常'} ${mode} 對比 ${contrast(text[mode], bg[mode]).toFixed(2)}`);
+  const vars = (selector) => {
+    const d = decl(css, selector);
+    return ['', '-hover', '-active'].map((k) => d[`--btn-filled-neutral${k}`]);
+  };
+  // 深色的備用值是深色的值，跟淺色的 token 不同，所以分開解
+  const darkValue = (v) => {
+    const [, name, hex] = v.match(/^var\(--([^,]+),\s*(#[0-9a-f]{6})\)$/i);
+    assert.equal(hex, value(darkPart, name.replaceAll('\\', '')), `--${name} 的深色備用值，或這個 token 沒有深色值`);
+    return hex;
+  };
+  const light = vars('.ds-button .btn').map((v) => resolve(v).light);
+  assert.deepEqual(light, ['#686868', '#535353', '#333333']);
+  for (const root of ['.ds-button:is([data-theme=dark] *) .btn', '.ds-button:is([data-theme=auto] *) .btn']) {
+    const dark = vars(root).map(darkValue);
+    assert.deepEqual(dark, ['#5f6873', '#6c7683', '#4b5461'], root);
+    dark.forEach((bg) => assert.ok(contrast(text.dark, bg) >= 4.5, `深色 ${bg} ${contrast(text.dark, bg).toFixed(2)}`));
   }
-  // 帶說明時，標題和說明跟著按鈕的白字；停用、停用但可點的不套
-  const withDesc = `${base}.btn--has-desc:not(:disabled):not([aria-disabled=true])`;
-  for (const part of ['.btn__text', '.btn__desc']) assert.equal(decl(css, `${withDesc} ${part}`).color, 'inherit', `${part} 跟著按鈕的白字`);
+  light.forEach((bg) => assert.ok(contrast(text.light, bg) >= 4.5, `淺色 ${bg} ${contrast(text.light, bg).toFixed(2)}`));
+  for (const [state, k] of [['', ''], [':hover', '-hover'], [':active', '-active']]) {
+    const d = decl(css, base + state);
+    assert.equal(d.background, `var(--btn-filled-neutral${k})`, `${state || '平常'} 底色`);
+    if (state) assert.equal(d.color, undefined, `${state} 不另外換字色`);
+  }
+  // 帶說明時標題和說明跟著白字；透明底的標籤也換白字。停用、停用但可點的不套
+  const on = ':not(:disabled):not([aria-disabled=true])';
+  for (const part of ['.btn__text', '.btn__desc']) assert.equal(decl(css, `${base}.btn--has-desc${on} ${part}`).color, 'inherit', `${part} 跟著按鈕的白字`);
+  const label = decl(css, base + on);
+  for (const name of ['--text\\/body', '--text\\/body-light', '--label-dot-bg']) assert.equal(resolve(label[name]).name, 'text/on-fill', name);
 });
 
 test('下拉選單箭頭用 --text/disabled，對輸入框底色淺色深色都 ≥ 3', () => {
