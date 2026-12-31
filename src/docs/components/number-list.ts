@@ -26,6 +26,10 @@ export const numberListSpec: ComponentSpec = {
       type: 'warn',
       content: '寫版面測試要自己設定視窗寬度：截斷／換行／手機排法都看 media query（視窗寬），不是元件寬。',
     },
+    {
+      type: 'info',
+      content: '**鍵盤焦點**：按鈕的框貼著按鈕畫，label、text 被截斷時可以用鍵盤移到，框畫在裡面；都是 4px 圓角。淺色模式用深一階的藍（calmblue/70 #2980ab）：列滑過變灰時，一般的焦點框藍 #3a9ccd 在 #dedede 上只有 2.29:1，深一階的是 3.27:1，對白 4.40:1。深色模式用一般的焦點框藍 #4fbaef，在最亮的列底 #2d343e 上 5.74:1。Angular v0.32.0（含）以前是瀏覽器內建的外框。',
+    },
   ],
   customTables: [],
 };
