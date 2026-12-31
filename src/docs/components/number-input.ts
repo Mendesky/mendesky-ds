@@ -30,7 +30,8 @@ export const numberInputSpec: ComponentSpec = {
     focus: ['有焦點時外面一圈 2 px 的藍色焦點框。有 `errorMessage` 時沒有焦點框，只有紅框，看不出焦點在不在這一格。'],
     screenReader: [
       '輸入框沒有標籤：元件沒有 `ariaLabel`，放進 #field 也不會連到欄位標題（見 #field 的無障礙說明），報讀軟體念不出這格要填什麼，頂多念出 `placeholder`（預設「0」）。',
-      '錯誤訊息沒有連到輸入框，報讀軟體不會念出來。',
+      '有 `errorMessage` 時，焦點移到輸入框會念出錯誤，並標成填錯；停用時不念。焦點已經在裡面時，錯誤出現或換字也會念。Angular v0.31.1（含）以前的版本，錯誤訊息沒有連到輸入框，不會念。',
+      '焦點不在輸入框時，錯誤出現不會念。例如按下送出才一次檢查整張表單，或離開這一格才檢查：頁面要把焦點移到第一個填錯的欄位，或自己念一句總結。',
     ],
     aria: ['輸入框是 type="text" 加 inputmode="numeric"。增減鈕和清除鈕分別標 aria-label「增加」「減少」「清除」，tabindex="-1"。'],
   },
