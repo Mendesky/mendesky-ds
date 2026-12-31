@@ -11,6 +11,8 @@
   /* ── Base ── */
   /* 可點範圍＝圖示＋四周 2px＋1px 透明邊：m 為 30px，s、l 為 26、34px，都大於 WCAG 2.5.8 的 24px */
   .checkbox {
+    /* 焦點框（2026-12-31 使用者同意）：深一階的藍，白底 4.40:1、頁面底 3.89:1；原本的淺藍 #79d1fc 在白底只有 1.70:1。深色在檔尾換 */
+    --checkbox-focus: var(--color\/calmblue\/70, #2980ab);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -36,7 +38,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--color\/calmblue\/40, #79d1fc);
+      outline: 2px solid var(--checkbox-focus);
       outline-offset: 2px;
     }
 
@@ -65,4 +67,15 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+}
+
+/* 深色模式：跟其他元件共用的焦點框同色 */
+@mixin focus-dark { --checkbox-focus: var(--focus-ring-color, #4fbaef); }
+
+@media screen {
+  .ds-checkbox:is([data-theme='dark'] *) .checkbox { @include focus-dark; }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .ds-checkbox:is([data-theme='auto'] *) .checkbox { @include focus-dark; }
 }
