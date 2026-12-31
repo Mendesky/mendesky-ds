@@ -3,8 +3,12 @@
 // 這些樣式不像 Angular 的元件樣式那樣自動限定在元件內，跑到 .ds-<名稱> 外面的規則會影響整個頁面。
 // 允許的最上層：.ds-<名稱> 開頭的選擇器、@keyframes、裡面只有 .ds-<名稱> 規則的 @media。一份都沒掃到也算失敗。
 //
+// 另外擋下還沒有深色值的 token（說明裡標 darkPending 的）：深色時它會留下淺色的值，元件會跟背景黏在一起或看不清楚。
+// 要用的話，先給元件自己的變數，再在深色規則裡換掉那個變數（例：button.scss 的 --btn-filled-neutral-active）；
+// 有理由維持淺色值的，列進 PENDING_ALLOWED 並寫理由。只看用到的 token，寫死的色碼不在這裡檢查。
+//
 // 用法：node scripts/check-component-styles.mjs [樣式資料夾，預設 styles/components]
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as sass from 'sass';
@@ -57,7 +61,48 @@ function selectorsOutside(css, root) {
   return outside;
 }
 
-export function checkComponentStyles(dir) {
+/** 可以用還沒有深色值的 token 的地方：檔名 → { token: 理由 }。不再用到的要拿掉，留著也算失敗 */
+export const PENDING_ALLOWED = {
+  'label.scss': {
+    'label/kanban-draft': '看板狀態的底色，深色值還沒定；標籤的字色固定跟這個底配，深色時對比不變',
+    'label/kanban-opened': '看板狀態的底色，深色值還沒定；標籤的字色固定跟這個底配，深色時對比不變',
+    'label/kanban-dealclosed': '看板狀態的底色，深色值還沒定；標籤的字色固定跟這個底配，深色時對比不變',
+    'label/kanban-archiving': '看板狀態的底色，深色值還沒定；標籤的字色固定跟這個底配，深色時對比不變',
+    'label/kanban-archived': '看板狀態的底色，深色值還沒定；標籤的字色固定跟這個底配，深色時對比不變',
+  },
+  'select-panel.scss': { 'button/normal': '原本就有，這份共用樣式還沒支援深色' },
+};
+
+/** 說明裡標「還沒有深色值」的 token 名稱（不含開頭的 --，斜線不跳脫） */
+export function pendingTokens(source) {
+  return [...source.matchAll(/name: '--([^']+)',(?:(?!name:)[\s\S])*?darkPending: true/g)].map((m) => m[1].replaceAll('\\', ''));
+}
+
+/** 攤平成 [{ selector, name, value }]，@media 往裡面看、@keyframes 的每一格也看 */
+function declarations(css) {
+  return topLevelBlocks(css).flatMap(({ prelude, body }) => {
+    if (prelude.startsWith('@')) return declarations(body);
+    return body.split(';').filter((d) => d.includes(':')).map((d) => {
+      const i = d.indexOf(':');
+      return { selector: prelude, name: d.slice(0, i).trim(), value: d.slice(i + 1).trim() };
+    });
+  });
+}
+
+/** 列出用到還沒有深色值的 token、又沒有在深色換掉的地方。深色要 dark、auto 兩種都寫 */
+function pendingUses(css, pending) {
+  const all = declarations(css);
+  const redefined = (theme) => new Set(all.filter((d) => d.name.startsWith('--') && new RegExp(`\\[data-theme=["']?${theme}["']?\\]`).test(d.selector)).map((d) => d.name));
+  const [dark, auto] = [redefined('dark'), redefined('auto')];
+  return all.flatMap(({ selector, name, value }) => {
+    const inTheme = selector.includes('[data-theme=');
+    if (!inTheme && dark.has(name) && auto.has(name)) return [];
+    const used = [...value.matchAll(/var\(\s*--([^,)\s]+)/g)].map((m) => m[1].replaceAll('\\', ''));
+    return used.filter((t) => pending.includes(t)).map((token) => ({ token, selector, name }));
+  });
+}
+
+export function checkComponentStyles(dir, { pending = [], allowed = {} } = {}) {
   const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.scss') && !f.startsWith('_')).sort() : [];
   if (files.length === 0) return { checked: 0, failures: [`${dir} 裡沒有任何元件樣式`] };
   const failures = [];
@@ -72,19 +117,32 @@ export function checkComponentStyles(dir) {
     }
     const outside = selectorsOutside(css, root);
     if (outside.length) failures.push(`${file}：規則不在 ${root} 底下：${outside.join(', ')}`);
+    const uses = pendingUses(css, pending);
+    const ok = allowed[file] ?? {};
+    for (const { token, selector, name } of uses.filter((u) => !(u.token in ok))) {
+      failures.push(`${file}：${selector} 的 ${name} 用了還沒有深色值的 --${token}：換一個有深色值的，或用元件自己的變數，並在 data-theme 的 dark、auto 都換掉`);
+    }
+    for (const token of Object.keys(ok).filter((t) => !uses.some((u) => u.token === t))) {
+      failures.push(`${file}：PENDING_ALLOWED 的 ${token} 已經不需要，請拿掉`);
+    }
   }
+  for (const file of Object.keys(allowed).filter((f) => !files.includes(f))) failures.push(`PENDING_ALLOWED 的 ${file} 不存在，請拿掉`);
   return { checked: files.length, failures };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'styles', 'components'));
-  const { checked, failures } = checkComponentStyles(dir);
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const dir = path.resolve(process.argv[2] ?? path.join(root, 'styles', 'components'));
+  const pending = pendingTokens(readFileSync(path.join(root, 'src/docs/foundations/tokens.ts'), 'utf8'));
+  // 一個都沒讀到，多半是說明檔的寫法改了：不能當成通過
+  const { checked, failures } = checkComponentStyles(dir, { pending, allowed: process.argv[2] ? {} : PENDING_ALLOWED });
+  if (pending.length === 0) failures.push('tokens.ts 裡讀不到任何 darkPending 的 token');
   if (failures.length) {
     console.error(`元件樣式檢查失敗：`);
     for (const f of failures) console.error(`  - ${f}`);
     // 用 exitCode 而不是 process.exit：輸出接到管線時，process.exit 會截斷還沒寫完的訊息
     process.exitCode = 1;
   } else {
-    console.log(`元件樣式檢查通過：${checked} 份都能編譯，規則都在各自的 .ds-<名稱> 底下`);
+    console.log(`元件樣式檢查通過：${checked} 份都能編譯，規則都在各自的 .ds-<名稱> 底下，沒有用到還沒有深色值的 token（例外見 PENDING_ALLOWED）`);
   }
 }
