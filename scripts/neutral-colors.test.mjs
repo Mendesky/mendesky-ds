@@ -1,5 +1,5 @@
-// 灰底又帶說明的按鈕、下拉選單箭頭（2026-12-31）：共用樣式用的 token 與對比。
-// 原本說明字對灰底只有 1.34:1。這裡編譯 styles/components 的樣式、讀 styles/core.scss 的 token；Angular 元件另有自己的測試。
+// 灰底按鈕、下拉選單箭頭（2026-12-31）：共用樣式用的 token 與對比。
+// 原本灰底按鈕的字只有 3.70:1，帶說明時說明字只有 1.34:1。這裡編譯 styles/components 的樣式、讀 styles/core.scss 的 token；Angular 元件另有自己的測試。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -37,16 +37,18 @@ const contrast = (a, b) => {
   return (x + 0.05) / (y + 0.05);
 };
 
-test('灰底又帶說明的按鈕：白字，平常 #686868、滑過 #535353、按下 #333333，淺色深色對比都 ≥ 4.5', () => {
+test('灰底按鈕：白字，平常 #686868、滑過 #535353、按下 #333333，淺色深色對比都 ≥ 4.5', () => {
   const css = compile('button');
-  const base = '.ds-button .btn--filled-neutral.btn--has-desc:not(:disabled):not([aria-disabled=true])';
+  const base = '.ds-button .btn--filled-neutral';
   const text = resolve(decl(css, base).color);
   for (const [state, light] of Object.entries({ '': '#686868', ':hover': '#535353', ':active': '#333333' })) {
     const bg = resolve(decl(css, base + state).background);
     assert.equal(bg.light, light, `${state || '平常'} 底色`);
     for (const mode of ['light', 'dark']) assert.ok(contrast(text[mode], bg[mode]) >= 4.5, `${state || '平常'} ${mode} 對比 ${contrast(text[mode], bg[mode]).toFixed(2)}`);
   }
-  for (const part of ['.btn__text', '.btn__desc']) assert.equal(decl(css, `${base} ${part}`).color, 'inherit', `${part} 跟著按鈕的白字`);
+  // 帶說明時，標題和說明跟著按鈕的白字；停用、停用但可點的不套
+  const withDesc = `${base}.btn--has-desc:not(:disabled):not([aria-disabled=true])`;
+  for (const part of ['.btn__text', '.btn__desc']) assert.equal(decl(css, `${withDesc} ${part}`).color, 'inherit', `${part} 跟著按鈕的白字`);
 });
 
 test('下拉選單箭頭用 --text/disabled，對輸入框底色淺色深色都 ≥ 3', () => {

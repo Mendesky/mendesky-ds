@@ -78,9 +78,10 @@
   .btn--filled-danger:hover  { background: #a53b3b; } /* Red 90，白字 6.39:1 */
   .btn--filled-danger:active { background: #812e2e; } /* Red 100，白字 8.88:1 */
 
-  .btn--filled-neutral { background: #7d7d7d; color: #f1f3f5; }
-  .btn--filled-neutral:hover  { background: #686868; }
-  .btn--filled-neutral:active { background: #535353; }
+  /* neutral 白字，底色 2026-12-31 深一階（使用者選 B）：平常 5.57:1、滑過 7.69:1、按下 12.63:1。原本 #7d7d7d 配 #f1f3f5 只有 3.70:1 */
+  .btn--filled-neutral { background: var(--button\/neutral-darker-hover, #686868); color: var(--text\/on-fill, #ffffff); }
+  .btn--filled-neutral:hover  { background: var(--button\/neutral-darkest-actived, #535353); }
+  .btn--filled-neutral:active { background: var(--button\/black, #333333); }
 
   /* ── tonal ───────────────────────────────── */
   .btn--tonal-primary { background: #f1f3f5; color: #686868; }
@@ -198,35 +199,17 @@
     color: inherit;
   }
 
-  /* filled primary 是深藍底、filled success 是深綠底、filled danger 是深紅底：雙行模式的標題和說明平常、按下也跟滑過一樣用按鈕的白字。
-     用上面預設的深色標題、灰色說明，深藍底上不到 4.5:1；深綠 #538227 上標題只有 3.66:1、說明 1.49:1；深紅 #c94848 上標題只有 3.59:1、說明 1.52:1。停用照舊（灰底，標題深色）。 */
+  /* filled primary 是深藍底、filled success 是深綠底、filled danger 是深紅底、filled neutral 是深灰底：雙行模式的標題和說明平常、按下也跟滑過一樣用按鈕的白字。
+     用上面預設的深色標題、灰色說明，深藍底上不到 4.5:1；深綠 #538227 上標題只有 3.66:1、說明 1.49:1；深紅 #c94848 上標題只有 3.59:1、說明 1.52:1；深灰 #686868 上標題只有 3.00:1、說明 1.81:1。停用照舊（灰底，標題深色）。 */
   .btn--filled-primary.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__text,
   .btn--filled-primary.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__desc,
   .btn--filled-success.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__text,
   .btn--filled-success.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__desc,
   .btn--filled-danger.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__text,
-  .btn--filled-danger.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__desc {
+  .btn--filled-danger.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__desc,
+  .btn--filled-neutral.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__text,
+  .btn--filled-neutral.btn--has-desc:not(:disabled):not([aria-disabled="true"]) .btn__desc {
     color: inherit;
-  }
-
-  /* filled neutral 帶說明時：標題和說明用白字，底色比一般的 filled neutral 深一階（2026-12-31 使用者選 B）。
-     平常 #686868 白字 5.57:1、滑過 #535353 7.69:1、按下 #333333 12.63:1。原本 #7d7d7d 上標題 4.07:1、說明 1.34:1。停用、載入中照舊。 */
-  .btn--filled-neutral.btn--has-desc:not(:disabled):not([aria-disabled="true"]) {
-    background: var(--button\/neutral-darker-hover, #686868);
-    color: var(--text\/on-fill, #ffffff);
-
-    .btn__text,
-    .btn__desc {
-      color: inherit;
-    }
-
-    &:hover {
-      background: var(--button\/neutral-darkest-actived, #535353);
-    }
-
-    &:active {
-      background: var(--button\/black, #333333);
-    }
   }
 
   /* ── Loading state ── */
