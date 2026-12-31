@@ -46,3 +46,7 @@ variant: Dot|Line|Text · [active] text · (dotClick)
   (dotClick)="currentIndex = i"
 ></app-carousel-dot>
 ```
+
+## 注意事項
+
+- 用鍵盤移到圓點上時，點擊區外緣出現藍色焦點框，全圓角，跟圓點的形狀一致；用滑鼠點的不出現。圓點常放在淺灰底上，淺色模式用深一階的藍（calmblue/70 #2980ab）：對白 4.40:1、對 #F1F3F5 3.96:1；深色模式用一般的焦點框藍 #4fbaef。Angular v0.31.1（含）以前是瀏覽器內建的方形外框。
