@@ -84,3 +84,5 @@ Tiptap base 富文字編輯器。toolbar（標題/粗體/斜體/底線/刪除線
 - 需要圖片上傳與範本變數的欄位，可在此 base 外包一層 wrapper，封裝自己的 draft 格式、圖片上傳、template var panel；範本變數 chip 支援打 %% inline autocomplete、打字 %Key% 自動轉 chip（手寫 InputRule + nodePasteRule，未知 key 不轉）、chip 可拖曳重排（ProseMirror draggable + Dropcursor）
 - **注意**：tableStructureEditing 的「選單開啟時列/欄範圍高亮」必須用 ProseMirror Decoration 實作（rte-table-highlight.plugin），不可改用 classList——PM 管理的 cell DOM 上手動加 class 會被 wrapper 的 %% autocomplete plugin 在 blur 觸發的重繪連 nodeview 一起抹掉（2026-07-25 實證：class 加 5 次結束 0、無 remove）；且 component 單測無 wrapper 測不出，須真 app 目視
 - **注意**：RTE 文字色票 hex 為寫死值（contenteditable inline style 無法套 CSS var），與 DS token 為手動同步；SSOT 是各框架實作裡的色票常數 TEXT_COLORS（檔案位置見框架說明），改色時同步兩件事：(a) 該常數（component 與貼上顏色吸附的 snapPasteColor 都由它推導，改一處即生效）(b) 元件測試裡的色票斷言
+- **注意**：文件內容裡的文字顏色不會跟著深色模式換，深色底上有幾色看不清楚：一般底上紅 4.32、藍 4.05、紫 3.68、灰 4.44，表格標題列上除了黃以外都低於 4.5:1。從網頁或文件貼上、自己帶黑色的字只有 1.18:1。產品開深色之前要先處理。
+- 深色模式：框線、底、佔位字跟 [Textarea](textarea.md) 相同；輸入中的框線是 `--text/body-light`（7.13:1），淺色是 `--border/primary-darker`。表格的操作選單滑過是 `--surface/strong`，刪除那一項滑過是 20% 的紅，淺色是 10%。這一頁寫的深色模式樣式，Angular v0.31.1（含）以前的版本還沒有全部做好。
