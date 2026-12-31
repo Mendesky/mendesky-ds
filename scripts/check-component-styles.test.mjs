@@ -82,6 +82,26 @@ test('只換 dark、沒換 auto，或深色規則裡自己又用了它 → 失�
   assert.equal(checkPending(`${VIA} ${inTheme('dark', 'var(--button\\/black)')} ${inTheme('auto')}`).length, 1);
 });
 
+test('深色換掉之後，別的選擇器又設回還沒有深色值的 token → 失敗，指出那個選擇器', () => {
+  const themes = `${inTheme('dark')} ${inTheme('auto')}`;
+  const failures = checkPending(`${VIA} .ds-thing.is-small { --thing-press: var(--button\\/black); } ${themes}`);
+  assert.equal(failures.length, 1);
+  assert.match(failures[0], /\.ds-thing\.is-small 的 --thing-press/);
+  assert.equal(checkPending(`.ds-thing, .ds-thing.is-small { --thing-press: var(--button\\/black); } ${themes}`).length, 1);
+});
+
+test('深色規則不保證深色時生效（列印、淺色、:not）→ 不算換掉，失敗', () => {
+  for (const media of ['print', '(prefers-color-scheme: light)', 'screen and (max-width: 600px)']) {
+    assert.equal(checkPending(`${VIA} @media ${media} { ${inTheme('dark')} ${inTheme('auto')} }`).length, 1, media);
+  }
+  assert.equal(checkPending(`${VIA} ${inTheme('auto')} .ds-thing:not([data-theme='dark'] *) { --thing-press: #4b5461; }`).length, 1);
+  assert.deepEqual(checkPending(`${VIA} @media screen { ${inTheme('dark')} } @media screen and (prefers-color-scheme: dark) { ${inTheme('auto')} }`), []);
+});
+
+test('大寫的 VAR() 也抓得到', () => {
+  assert.equal(checkPending('.ds-thing { color: VAR(--button\\/black); }').length, 1);
+});
+
 test('列為例外 → 通過；例外已經用不到、或檔案不存在 → 失敗', () => {
   assert.deepEqual(checkPending(USE, { 'thing.scss': { 'button/black': '理由' } }), []);
   assert.match(checkPending('.ds-thing { color: red; }', { 'thing.scss': { 'button/black': '理由' } })[0], /已經不需要/);
