@@ -386,13 +386,13 @@ export const DS_TOKENS: TokenGroup[] = [
         name: '--button\\/neutral-darker-hover',
         value: '#686868',
         dark: '#6c7683',
-        desc: '中性 hover',
+        desc: '中性更深：灰色按鈕滑過；淺色模式的灰底按鈕（filled neutral）平常',
       },
       {
         name: '--button\\/neutral-darkest-actived',
         value: '#535353',
         dark: '#4b5461',
-        desc: '中性 active',
+        desc: '中性最深：灰色按鈕按下；淺色模式的灰底按鈕（filled neutral）滑過',
       },
       {
         name: '--button\\/black',
