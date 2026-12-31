@@ -18,6 +18,10 @@ export const uploadDropzoneSpec: ComponentSpec = {
       type: 'warn',
       content: "acceptedTypes 需包含點號，如 '.pdf'，不要寫 'pdf'。",
     },
+    {
+      type: 'info',
+      content: '**鍵盤焦點**：整個上傳區外面畫一圈 DS 的焦點框，離邊緣 2px，圓角跟著上傳區（8px）。Angular v0.32.0（含）以前是瀏覽器內建的外框。',
+    },
   ],
   customTables: [],
 };
