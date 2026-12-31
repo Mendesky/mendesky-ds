@@ -57,3 +57,4 @@ size: S|M|L · background: white|grey · label text number1 number2 avatarText a
 - **「label＋text＋按鈕」的列（`.nl-row--labeled`）**：條件＝有 label、有按鈕，且沒有 number1／number2／avatar／subview。寬度 768px 以上：放不下折成兩行時，按鈕靠下對齊「text 那一行」並往上補 2px（不卡在兩行中間；text 自己也換成多行時對齊最後一行）。手機（`bp.tablet-down`，小於 768px）改兩行格線：第一行 label 獨佔整列，第二行 text＋按鈕。沒有 label 的列不受影響，維持置中。
 - **手機（小於 768px）按鈕只留圖示**（S 寬 24px、M 寬 28px），文字隱藏；按鈕名稱由 `aria-label`（檢視／下載／編輯／刪除）提供給螢幕閱讀器。所有使用此元件的畫面都適用，含 [File List](file-list.md) 的消費端（2026-10-13 使用者選定「全部畫面一起改」）。
 - **注意**：寫版面測試要自己設定視窗寬度：截斷／換行／手機排法都看 media query（視窗寬），不是元件寬。
+- **鍵盤焦點**：按鈕的框貼著按鈕畫，label、text 被截斷時可以用鍵盤移到，框畫在裡面；都是 4px 圓角。淺色模式用深一階的藍（calmblue/70 #2980ab）：列滑過變灰時，一般的焦點框藍 #3a9ccd 在 #dedede 上只有 2.29:1，深一階的是 3.27:1，對白 4.40:1。深色模式用一般的焦點框藍 #4fbaef，在最亮的列底 #2d343e 上 5.74:1。Angular v0.32.0（含）以前是瀏覽器內建的外框。
