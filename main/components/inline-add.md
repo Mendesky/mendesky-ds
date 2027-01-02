@@ -6,13 +6,13 @@
 
 ## 用法
 
-### Angular（v0.32.0）
+### Angular（v0.32.1）
 
 `app-inline-add`
 
 [buttonText] [placeholder] [ariaLabel] [size:S|M] · (add: string) — ghost 觸發鈕原地變 inline 輸入框，Enter 提交
 
-[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.0/components/?path=/docs/inline-add--%E8%AA%AA%E6%98%8E)
+[在範例網站看全部 4 個範例](https://mendesky.github.io/mendesky-ds-angular/v0.32.1/components/?path=/docs/inline-add--%E8%AA%AA%E6%98%8E)
 
 #### 屬性
 
